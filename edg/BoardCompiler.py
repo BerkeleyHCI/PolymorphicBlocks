@@ -1,5 +1,6 @@
 import os
 import inspect
+import warnings
 from contextlib import suppress
 from typing import Type, Optional
 
@@ -18,18 +19,26 @@ def compile_board(
     target_dir: Optional[str] = None,
     *,
     generate: bool = True,
-    prettify_serialized_json: bool = True,
+    prettify_compiled_json: bool = True,
 ) -> CompiledDesign:
-    """Compiles a board and writes the results in a sub-directory with the name of the design class.
-    If target_dir is not specified, defaults to the directory of the design file.
+    """Compiles a board and writes the results into the target directory and purges old compiled artifacts.
+    If target_dir is not specified, defaults to (design file dir)/(design class name).
     If generate is false, results are not written out.
     """
     if generate:
         if target_dir is None:
             designfile = inspect.getfile(design)
             target_dir = os.path.join(os.path.dirname(designfile), design.__name__)
+        elif isinstance(target_dir, tuple):
+            warnings.warn(
+                "(target_dir, target_name) tuple is deprecated, use direct target path",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            target_dir = target_dir[0]
     else:
-        assert target_dir is None
+        if target_dir is not None:
+            raise ValueError("target_dir cannot be specified if generate is False")
 
     if target_dir is not None:
         target_name = design.__name__
@@ -94,7 +103,7 @@ def compile_board(
 
         with open(compiled_json_filename, "w", encoding="utf-8") as compiled_json_file:
             compiled_json_str = compiled_json.model_dump_json(indent=2, exclude_none=True)
-            if prettify_serialized_json:
+            if prettify_compiled_json:
                 compiled_json_str = CompiledDesignExportTransform.prettify_serialized_json(compiled_json_str)
             compiled_json_file.write(compiled_json_str)
 
