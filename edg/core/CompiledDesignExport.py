@@ -156,7 +156,7 @@ class CompiledDesignExportTransform(
                     if port_doc is not None:
                         port_value.doc = port_doc.text_leaf
         else:
-            block_doc = None
+            block_doc_str = None
 
         return CompiledBlock(
             path=self._path_to_path(context.path),
