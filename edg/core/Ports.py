@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-import itertools
 from abc import abstractmethod
-from functools import cached_property, cache
+from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List
 
 from deprecated import deprecated
@@ -133,7 +132,6 @@ class Port(BasePort, Generic[PortLinkType]):
     bridge_type: Optional[Type[PortBridge]] = None
 
     @classmethod
-    @cache
     def empty(cls: Type[SelfType]) -> SelfType:
         """Automatically generated empty constructor, that creates a port with all parameters None."""
         # This is kind of a really nasty hack that overwrites initializers :s
