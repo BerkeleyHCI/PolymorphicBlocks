@@ -136,8 +136,7 @@ class Port(BasePort, Generic[PortLinkType]):
         """Automatically generated empty constructor, that creates a port with all parameters None."""
         # This is kind of a really nasty hack that overwrites initializers :s
         new_model = cls()
-        new_model._clear_initializers()
-        new_model._block_context = None
+        new_model._clear_to_empty()
         return new_model
 
     def __init__(self) -> None:
@@ -156,11 +155,12 @@ class Port(BasePort, Generic[PortLinkType]):
         self._parameters: List[ConstraintExpr] = []
         self._ports: List[Port] = []
 
-    def _clear_initializers(self) -> None:
+    def _clear_to_empty(self) -> None:
         for param in self._parameters:
             param.initializer = None
         for port in self._ports:
-            port._clear_initializers()
+            port._clear_to_empty()
+        self._block_context = None
 
     @override
     def _cloned_from(self: SelfType, other: SelfType) -> None:
