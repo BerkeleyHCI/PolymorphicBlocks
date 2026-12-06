@@ -248,8 +248,8 @@ class Port(BasePort, Generic[PortLinkType]):
     @override
     def _build_ref_map(self, ref_map: Refable.RefMapType, prefix: edgir.LocalPath) -> None:
         super()._build_ref_map(ref_map, prefix)
-        ref_map[self.is_connected()] = edgir.localpath_concat(prefix, edgir.IS_CONNECTED)
-        ref_map[self.name()] = edgir.localpath_concat(prefix, edgir.NAME)
+        ref_map[self._is_connected] = edgir.localpath_concat(prefix, edgir.IS_CONNECTED)
+        ref_map[self._name] = edgir.localpath_concat(prefix, edgir.NAME)
         for param in self._parameters:
             param._build_ref_map(ref_map, edgir.localpath_concat(prefix, self._name_of(param)))
         for port in self._ports:
@@ -281,14 +281,14 @@ class Port(BasePort, Generic[PortLinkType]):
             cloned_port._cloned_from(replace_port)
         return cloned
 
-    @cached_property
+    @cached_property  # required to be identity equal for ref_map
     def _is_connected(self) -> BoolExpr:
         return BoolExpr()._bind(IsConnectedBinding(self))
 
     def is_connected(self) -> BoolExpr:
         return self._is_connected
 
-    @cached_property
+    @cached_property  # required to be identity equal for ref_map
     def _name(self) -> StringExpr:
         return StringExpr()._bind(NameBinding(self))
 

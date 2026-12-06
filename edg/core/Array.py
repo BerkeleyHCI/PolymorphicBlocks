@@ -288,7 +288,7 @@ class Vector(BaseVector, Generic[VectorType]):
         self._requests.append((suggested_name, allocated))
         return allocated
 
-    @cached_property
+    @cached_property  # required to be identity equal for ref_map
     def _length(self) -> IntExpr:
         return IntExpr()._bind(LengthBinding(self))
 
@@ -299,7 +299,7 @@ class Vector(BaseVector, Generic[VectorType]):
     def allocated(self) -> ArrayStringExpr:
         return self.requested()
 
-    @cached_property
+    @cached_property  # required to be identity equal for ref_map
     def _requested(self) -> ArrayStringExpr:
         return ArrayStringExpr()._bind(AllocatedBinding(self))
 

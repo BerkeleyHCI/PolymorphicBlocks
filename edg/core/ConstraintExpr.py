@@ -488,7 +488,7 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         return self._upper
 
     def center(self) -> FloatExpr:
-        return (self._lower + self._upper) / 2
+        return (self.lower() + self.upper()) / 2
 
     @classmethod
     def _create_range_float_binary_op(
