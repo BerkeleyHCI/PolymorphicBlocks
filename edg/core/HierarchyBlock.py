@@ -128,6 +128,7 @@ class BlockPrototype(Generic[BlockPrototypeType]):
     This class is automatically created on Block instantiations by the BlockMeta metaclass __init__ hook."""
 
     def __init__(self, tpe: Type[BlockPrototypeType], args: Tuple[Any, ...], kwargs: Dict[str, Any]) -> None:
+        assert issubclass(tpe, Block)
         self._tpe = tpe
         self._args = args
         self._kwargs = kwargs

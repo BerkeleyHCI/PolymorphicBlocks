@@ -2,6 +2,8 @@ import re
 import warnings
 from abc import abstractmethod
 from typing import Any, Optional, Dict, Tuple, Mapping
+
+from deprecated import deprecated
 from typing_extensions import override
 import math
 
@@ -522,6 +524,7 @@ class DigitalCapacitor(DiscreteApplication, KiCadImportableBlock):
         return self
 
 
+@deprecated("abstract block used directly in packing")
 class CombinedCapacitorElement(Capacitor):  # to avoid an abstract part error
     @override
     def contents(self) -> None:
@@ -536,9 +539,7 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     def __init__(self, *, extend_upper: BoolLike = False) -> None:
         super().__init__()
 
-        self.elements = self.PackedPart(
-            PackedBlockArray(CombinedCapacitorElement(capacitance=RangeExpr(), voltage=RangeExpr()))
-        )
+        self.elements = self.PackedPart(PackedBlockArray(Capacitor(capacitance=RangeExpr(), voltage=RangeExpr())))
         self.pos = self.PackedExport(self.elements.ports_array(lambda x: x.pos))
         self.neg = self.PackedExport(self.elements.ports_array(lambda x: x.neg))
         self.capacitances = self.PackedParameter(self.elements.params_array(lambda x: x.capacitance))

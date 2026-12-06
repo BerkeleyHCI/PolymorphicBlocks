@@ -1,5 +1,6 @@
 from typing import Mapping, Tuple, List, NamedTuple
 
+from deprecated import deprecated
 from typing_extensions import override
 
 from ..electronics_interfaces import *
@@ -30,6 +31,7 @@ class Opamp(Analog, KiCadInstantiableBlock, Block):
         self.out = self.Port(AnalogSource.empty())
 
 
+@deprecated("abstract block used directly in packing")
 class OpampElement(Opamp):
     """Packed opamp element"""
 
@@ -42,7 +44,7 @@ class MultipackOpamp(MultipackDevice, MultipackBlock):
 
     def __init__(self) -> None:
         super().__init__()
-        self.elements = self.PackedPart(PackedBlockArray(OpampElement()))
+        self.elements = self.PackedPart(PackedBlockArray(Opamp()))
         self.pwr = self.PackedExport(self.elements.ports_array(lambda x: x.pwr))
         self.gnd = self.PackedExport(self.elements.ports_array(lambda x: x.gnd))
         self.inp = self.PackedExport(self.elements.ports_array(lambda x: x.inp))

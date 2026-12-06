@@ -41,24 +41,7 @@ class DesignTop(Block):
     def refinements(self) -> Refinements:
         """Defines top-level refinements.
         Subclasses should define refinements by stacking new refinements on a super().refinements() call."""
-
-        # Include all the packing refinements as instance refinements
-        def make_packing_refinement(
-            multipack_part: Union[Block, PackedBlockAllocate], path: DesignPath
-        ) -> Tuple[DesignPath, Type[Block]]:
-            if isinstance(multipack_part, Block):
-                return path, type(multipack_part)
-            elif isinstance(multipack_part, PackedBlockAllocate):
-                assert multipack_part.parent._elt_sample is not None
-                return path, type(multipack_part.parent._elt_sample)
-            else:
-                raise TypeError
-
-        return Refinements(
-            instance_refinements=[
-                make_packing_refinement(multipack_part, path) for multipack_part, path in self._packed_blocks.items()
-            ]
-        )
+        return Refinements()
 
     def multipack(self) -> None:
         """Defines multipack packing rules, by defining multipack devices and providing packing connections.
