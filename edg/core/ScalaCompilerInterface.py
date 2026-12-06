@@ -138,9 +138,7 @@ class ScalaCompilerInstance:
                 [str(java_bin), "-jar", jar_path], stdin=subprocess.PIPE, stdout=subprocess.PIPE
             )
 
-    def compile(
-        self, block: Type[Block], refinements: Refinements = Refinements(), *, ignore_errors: bool = False
-    ) -> CompiledDesign:
+    def compile(self, block: Type[Block], *, ignore_errors: bool = False) -> CompiledDesign:
         from ..hdl_server.__main__ import process_request
 
         self.check_started()

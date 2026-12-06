@@ -24,7 +24,7 @@ class TestResistor(Resistor):
         self.assign(self.actual_resistance, self.resistance)
 
 
-class AmplifierTestTop(Block):
+class AmplifierTestTop(DesignTop):
     def __init__(self) -> None:
         super().__init__()
         self.dut = self.Block(Amplifier(amplification=Range.from_tolerance(2, 0.05)))
@@ -34,18 +34,19 @@ class AmplifierTestTop(Block):
         self.dummyref = self.Block(DummyAnalogSource()).connected(self.dut.reference)
         self.dummyout = self.Block(DummyAnalogSink()).connected(self.dut.output)
 
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(
+            class_refinements=[
+                (Opamp, TestOpamp),
+                (Resistor, TestResistor),
+            ]
+        )
+
 
 class OpampCircuitTest(unittest.TestCase):
     def test_opamp_amplifier(self) -> None:
-        compiled = ScalaCompiler.compile(
-            AmplifierTestTop,
-            refinements=Refinements(
-                class_refinements=[
-                    (Opamp, TestOpamp),
-                    (Resistor, TestResistor),
-                ]
-            ),
-        )
+        compiled = ScalaCompiler.compile(AmplifierTestTop)
 
         self.assertEqual(compiled.get_value(["dut", "r1", "resistance"]), Range.from_tolerance(100e3, 0.01))
         self.assertEqual(compiled.get_value(["dut", "r2", "resistance"]), Range.from_tolerance(100e3, 0.01))
