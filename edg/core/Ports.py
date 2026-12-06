@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import itertools
 from abc import abstractmethod
+from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List
 
 from deprecated import deprecated
@@ -42,7 +42,10 @@ class BasePort(HasMetadata, NamingContainer, metaclass=InitializerContextMeta):
     def __init__(self) -> None:
         """Abstract Base Class for ports"""
         self._parent: Optional[PortParentTypes]  # refined from Optional[Refable] in base LibraryElement
-        self._block_context: Optional["Refable"]  # set by metaclass, as lexical scope available pre-binding
+        # set by metaclass, as lexical scope available pre-binding
+        # None if truly context-independent (empty() only, for now)
+        # TODO: should all unbound Ports be context-independent? they may carry initializers referencing local params
+        self._block_context: Optional["Refable"]
         self._initializer_args: Tuple[Tuple[Any, ...], Dict[str, Any]]  # set by metaclass
         self._block_context = builder._current_block()
 
@@ -133,7 +136,7 @@ class Port(BasePort, Generic[PortLinkType]):
         """Automatically generated empty constructor, that creates a port with all parameters None."""
         # This is kind of a really nasty hack that overwrites initializers :s
         new_model = cls()
-        new_model._clear_initializers()
+        new_model._clear_to_empty()
         return new_model
 
     def __init__(self) -> None:
@@ -152,14 +155,12 @@ class Port(BasePort, Generic[PortLinkType]):
         self._parameters: List[ConstraintExpr] = []
         self._ports: List[Port] = []
 
-        self._is_connected = BoolExpr()._bind(IsConnectedBinding(self))
-        self._name = StringExpr()._bind(NameBinding(self))
-
-    def _clear_initializers(self) -> None:
+    def _clear_to_empty(self) -> None:
         for param in self._parameters:
             param.initializer = None
         for port in self._ports:
-            port._clear_initializers()
+            port._clear_to_empty()
+        self._block_context = None
 
     @override
     def _cloned_from(self: SelfType, other: SelfType) -> None:
@@ -250,8 +251,8 @@ class Port(BasePort, Generic[PortLinkType]):
     @override
     def _build_ref_map(self, ref_map: Refable.RefMapType, prefix: edgir.LocalPath) -> None:
         super()._build_ref_map(ref_map, prefix)
-        ref_map[self.is_connected()] = edgir.localpath_concat(prefix, edgir.IS_CONNECTED)
-        ref_map[self.name()] = edgir.localpath_concat(prefix, edgir.NAME)
+        ref_map[self._is_connected] = edgir.localpath_concat(prefix, edgir.IS_CONNECTED)
+        ref_map[self._name] = edgir.localpath_concat(prefix, edgir.NAME)
         for param in self._parameters:
             param._build_ref_map(ref_map, edgir.localpath_concat(prefix, self._name_of(param)))
         for port in self._ports:
@@ -283,8 +284,16 @@ class Port(BasePort, Generic[PortLinkType]):
             cloned_port._cloned_from(replace_port)
         return cloned
 
+    @cached_property  # required to be identity equal for ref_map
+    def _is_connected(self) -> BoolExpr:
+        return BoolExpr()._bind(IsConnectedBinding(self))
+
     def is_connected(self) -> BoolExpr:
         return self._is_connected
+
+    @cached_property  # required to be identity equal for ref_map
+    def _name(self) -> StringExpr:
+        return StringExpr()._bind(NameBinding(self))
 
     def name(self) -> StringExpr:
         return self._name

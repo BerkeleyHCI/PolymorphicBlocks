@@ -303,7 +303,7 @@ class PmosChargerReverseProtection(PowerConditioner, KiCadSchematicBlock, Block)
         return self.pwr_in
 
 
-class SoftPowerGate(PowerSwitch, KiCadSchematicBlock, Block):  # migrate from the multimater
+class SoftPowerGate(PowerSwitch, KiCadSchematicBlock, Block):
     """A high-side PFET power gate that has a button to power on, can be latched on by an external signal,
     and provides the button output as a signal.
     """
