@@ -212,8 +212,7 @@ class TableFet(PartsTableSelector, BaseTableFet):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            super()._row_filter(row)
-            and row[self.CHANNEL] == self.get(self.channel)
+            row[self.CHANNEL] == self.get(self.channel)
             and (self.get(self.drain_voltage) * self.get(self.drain_voltage_margin)).fuzzy_in(row[self.VDS_RATING])
             and self.get(self.drain_current).fuzzy_in(row[self.IDS_RATING])
             and self.get(self.gate_voltage).fuzzy_in(row[self.VGS_RATING])
@@ -221,6 +220,7 @@ class TableFet(PartsTableSelector, BaseTableFet):
             and row[self.RDS_ON].fuzzy_in(self.get(self.rds_on))
             and row[self.GATE_CHARGE].fuzzy_in(self.get(self.gate_charge))
             and self.get(self.power).fuzzy_in(row[self.POWER_RATING])
+            and super()._row_filter(row)
         )
 
     @override
@@ -291,8 +291,7 @@ class TableSwitchFet(PartsTableSelector, SwitchFet, BaseTableFet):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:  # here this is just a pre-filter step
         return (
-            super()._row_filter(row)
-            and row[self.CHANNEL] == self.get(self.channel)
+            row[self.CHANNEL] == self.get(self.channel)
             and self.get(self.drain_voltage).fuzzy_in(row[self.VDS_RATING])
             and self.get(self.drain_current).fuzzy_in(row[self.IDS_RATING])
             and self.get(self.gate_voltage).fuzzy_in(row[self.VGS_RATING])
@@ -300,6 +299,7 @@ class TableSwitchFet(PartsTableSelector, SwitchFet, BaseTableFet):
             and row[self.RDS_ON].fuzzy_in(self.get(self.rds_on))
             and row[self.GATE_CHARGE].fuzzy_in(self.get(self.gate_charge))
             and self.get(self.power).fuzzy_in(row[self.POWER_RATING])
+            and super()._row_filter(row)
         )
 
     @override

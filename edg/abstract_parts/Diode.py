@@ -127,13 +127,13 @@ class TableDiode(PartsTableSelector, Diode):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            super()._row_filter(row)
-            and (self.get(self.reverse_voltage) * self.get(self.reverse_voltage_margin)).fuzzy_in(
+            (self.get(self.reverse_voltage) * self.get(self.reverse_voltage_margin)).fuzzy_in(
                 row[self.VOLTAGE_RATING]
             )
             and self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
             and row[self.FORWARD_VOLTAGE].fuzzy_in(self.get(self.voltage_drop))
             and row[self.REVERSE_RECOVERY].fuzzy_in(self.get(self.reverse_recovery_time))
+            and super()._row_filter(row)
         )
 
     @override

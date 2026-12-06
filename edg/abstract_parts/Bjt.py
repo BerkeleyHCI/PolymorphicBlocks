@@ -136,14 +136,14 @@ class TableBjt(PartsTableSelector, Bjt):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            super()._row_filter(row)
-            and row[self.CHANNEL] == self.get(self.channel)
+            row[self.CHANNEL] == self.get(self.channel)
             and (self.get(self.collector_voltage) * self.get(self.collector_voltage_margin)).fuzzy_in(
                 row[self.VCE_RATING]
             )
             and self.get(self.collector_current).fuzzy_in(row[self.ICE_RATING])
             and row[self.GAIN].fuzzy_in(self.get(self.gain))
             and self.get(self.power).fuzzy_in(row[self.POWER_RATING])
+            and super()._row_filter(row)
         )
 
     @override

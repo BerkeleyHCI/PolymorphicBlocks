@@ -232,9 +232,9 @@ class TableCapacitor(PartsTableSelector, Capacitor):
             derated_voltage = self.get(self.voltage) * self.get(self.voltage_margin)
 
         return (
-            super()._row_filter(row)
-            and derated_voltage.fuzzy_in(row[self.VOLTAGE_RATING])
+            derated_voltage.fuzzy_in(row[self.VOLTAGE_RATING])
             and self._row_filter_capacitance(row)
+            and super()._row_filter(row)
         )
 
     def _row_filter_capacitance(self, row: PartsTableRow) -> bool:
@@ -277,8 +277,10 @@ class TableDeratingCapacitor(TableCapacitor):
 
     @override
     def _row_filter_capacitance(self, row: PartsTableRow) -> bool:
-        # post-derating capacitance filtering is in _table_postprocess
-        return Range.exact(row[self.NOMINAL_CAPACITANCE]).fuzzy_in(self.get(self.single_nominal_capacitance))
+        # do a quick pre-filtering on capacitance, for efficiency
+        return (row[self.CAPACITANCE] * Range(self.DERATE_LOWEST, self.MAX_PARALLEL_COUNT)).intersects(
+            self.get(self.capacitance)
+        ) and Range.exact(row[self.NOMINAL_CAPACITANCE]).fuzzy_in(self.get(self.single_nominal_capacitance))
 
     @override
     def _table_postprocess(self, table: PartsTable) -> PartsTable:

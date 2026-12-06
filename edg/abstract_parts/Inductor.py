@@ -160,12 +160,12 @@ class TableInductor(PartsTableSelector, Inductor):
             filter_fn = None
 
         return (
-            super()._row_filter(row)
-            and row[self.INDUCTANCE].fuzzy_in(self.get(self.inductance))
+            row[self.INDUCTANCE].fuzzy_in(self.get(self.inductance))
             and self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
             and row[self.DC_RESISTANCE].fuzzy_in(self.get(self.resistance_dc))
             and self.get(self.frequency).fuzzy_in(row[self.FREQUENCY_RATING])
             and (filter_fn is None or filter_fn(row))
+            and super()._row_filter(row)
         )
 
     @override

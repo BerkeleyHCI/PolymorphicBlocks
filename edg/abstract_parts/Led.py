@@ -61,7 +61,7 @@ class TableLed(PartsTableSelector, Led):
 
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
-        return super()._row_filter(row) and (not self.get(self.color) or row[self.COLOR] == self.get(self.color))
+        return (not self.get(self.color) or row[self.COLOR] == self.get(self.color)) and super()._row_filter(row)
 
     @override
     def _row_generate(self, row: PartsTableRow) -> None:
