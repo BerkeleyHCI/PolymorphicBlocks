@@ -6,7 +6,7 @@ from deprecated import deprecated
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import InitParamBinding
+from .Binding import InitParamBinding, ParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
@@ -216,7 +216,8 @@ class MultipackBlock(Block):
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
             assert type(self_param) == type(packed_param), "packed_assign parameters must be of the same type"
-            block_parent = packed_param._context
+            assert isinstance(packed_param.binding, ParamBinding)
+            block_parent = packed_param.binding.parent
             assert isinstance(block_parent, Block)
             self._packed_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParamArray):
@@ -264,7 +265,8 @@ class MultipackBlock(Block):
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
             assert type(packed_param) == type(self_param), "unpacked_assign parameters must be of the same type"
-            block_parent = packed_param._context
+            assert isinstance(packed_param.binding, ParamBinding)
+            block_parent = packed_param.binding.parent
             assert isinstance(block_parent, Block)
             self._unpacked_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParam):
