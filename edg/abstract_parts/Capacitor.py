@@ -1,6 +1,7 @@
 import re
 import warnings
 from abc import abstractmethod
+from functools import cached_property
 from typing import Any, Optional, Dict, Tuple, Mapping
 from typing_extensions import override
 import math
@@ -218,19 +219,22 @@ class TableCapacitor(PartsTableSelector, Capacitor):
         self.assign(self.actual_voltage_rating, row[self.VOLTAGE_RATING])
         self.assign(self.actual_capacitance, row[self.CAPACITANCE])
 
-    @override
-    def _row_filter(self, row: PartsTableRow) -> bool:
+    @cached_property
+    def _row_filter_derated_voltage(self) -> Range:
         if not math.isnan(self.get(self.voltage_rating_derating)):
-            derated_voltage = self.get(self.voltage) / self.get(self.voltage_rating_derating)
             warnings.warn(
                 f"voltage_rating_derating is deprecated and should be replaced with voltage_margin which has inverted semantics",
                 DeprecationWarning,
             )
             # 2.0 must be sync'd up with the default value
             assert self.get(self.voltage_margin) == 2.0, "cannot use both voltage_rating_derating and voltage_margin"
+            return self.get(self.voltage) / self.get(self.voltage_rating_derating)
         else:
-            derated_voltage = self.get(self.voltage) * self.get(self.voltage_margin)
+            return self.get(self.voltage) * self.get(self.voltage_margin)
 
+    @override
+    def _row_filter(self, row: PartsTableRow) -> bool:
+        derated_voltage = self._row_filter_derated_voltage
         return (
             derated_voltage.fuzzy_in(row[self.VOLTAGE_RATING])
             and self._row_filter_capacitance(row)
