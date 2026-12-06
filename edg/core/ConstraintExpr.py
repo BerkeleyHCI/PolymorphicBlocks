@@ -475,19 +475,11 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
     def hull(self, other: Union[RangeLike, FloatLike]) -> RangeExpr:
         return self._create_binary_op(self._to_expr_type(other), self, RangeSetOp.hull)
 
-    @cached_property
-    def _lower(self) -> FloatExpr:
+    def lower(self) -> FloatExpr:
         return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.min))
 
-    def lower(self) -> FloatExpr:
-        return self._lower
-
-    @cached_property
-    def _upper(self) -> FloatExpr:
-        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
-
     def upper(self) -> FloatExpr:
-        return self._upper
+        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
 
     def center(self) -> FloatExpr:
         return (self.lower() + self.upper()) / 2
