@@ -54,6 +54,7 @@ message LibraryRequest {
 message LibraryResponse {
   edgir.schema.Library.NS.Val element = 1;
   Refinements refinements = 3;  // only valid if element is a top-level block
+  repeated edgir.ref.LocalPath packed_block_targets = 4;  // only valid if element is a top-level block
 }
 
 
