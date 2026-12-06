@@ -1,7 +1,9 @@
 import os
 import inspect
 from contextlib import suppress
-from typing import Type, Optional, Tuple
+from typing import Type, Optional
+
+from deprecated import deprecated
 
 from . import edgir
 from .core import Block, ScalaCompiler, CompiledDesign, CompiledDesignExportTransform
@@ -12,10 +14,25 @@ from .electronics_model.BomBackend import GenerateBom
 
 
 def compile_board(
-    design: Type[Block], target_dir_name: Optional[Tuple[str, str]], *, prettify_serialized_json: bool = True
+    design: Type[Block],
+    target_dir: Optional[str] = None,
+    *,
+    generate: bool = True,
+    prettify_serialized_json: bool = True,
 ) -> CompiledDesign:
-    if target_dir_name is not None:
-        target_dir, target_name = target_dir_name
+    """Compiles a board and writes the results in a sub-directory with the name of the design class.
+    If target_dir is not specified, defaults to the directory of the design file.
+    If generate is false, results are not written out.
+    """
+    if generate:
+        if target_dir is None:
+            designfile = inspect.getfile(design)
+            target_dir = os.path.join(os.path.dirname(designfile), design.__name__)
+    else:
+        assert target_dir is None
+
+    if target_dir is not None:
+        target_name = design.__name__
         if not os.path.exists(target_dir):
             os.makedirs(target_dir)
         assert os.path.isdir(target_dir), f"target_dir {target_dir} to compile_board must be directory"
@@ -41,7 +58,7 @@ def compile_board(
     compiled = ScalaCompiler.compile(design, ignore_errors=True)
     compiled.append_values(RefdesRefinementPass().run(compiled))
 
-    if target_dir_name is not None:  # always dump the proto even if there is an error
+    if target_dir is not None:  # always dump the proto even if there is an error
         with open(design_filename, "wb") as raw_file:
             raw_file.write(compiled.design.SerializeToString())
 
@@ -57,7 +74,7 @@ def compile_board(
     assert len(svgpcb_all) == 1
     compiled_json = CompiledDesignExportTransform(compiled).transform()
 
-    if target_dir_name is not None:
+    if target_dir is not None:
         for path, netlist in netlist_all:
             path_str = edgir.local_path_to_str_list(path)
             if not path_str:
@@ -84,16 +101,8 @@ def compile_board(
     return compiled
 
 
-def compile_board_inplace(
-    design: Type[Block], generate: bool = True, *, prettify_serialized_json: bool = True
-) -> CompiledDesign:
+@deprecated("use compile_board with no target_dir, defaults to design file directory")
+def compile_board_inplace(design: Type[Block], generate: bool = True) -> CompiledDesign:
     """Compiles a board and writes the results in a sub-directory
     where the module containing the top-level is located"""
-    designfile = inspect.getfile(design)
-    if generate:
-        target_dir_name = (os.path.join(os.path.dirname(designfile), design.__name__), design.__name__)
-    else:
-        target_dir_name = None
-    compiled = compile_board(design, target_dir_name, prettify_serialized_json=prettify_serialized_json)
-
-    return compiled
+    return compile_board(design, generate=generate)

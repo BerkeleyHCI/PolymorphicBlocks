@@ -5,9 +5,9 @@ from edg import *
 
 
 def run_test_board(design: Type[Block]) -> None:
-    from edg import compile_board_inplace
+    from edg import compile_board
 
-    compile_board_inplace(design, prettify_serialized_json=False)  # prettification is expensive
+    compile_board(design, prettify_serialized_json=False)  # prettification is expensive
 
     dirname = os.path.join(os.path.dirname(inspect.getfile(design)), design.__name__)
     ref_net_filenames = [f for f in os.listdir(dirname) if f.startswith(design.__name__) and f.endswith(".net.ref")]
