@@ -240,7 +240,7 @@ class CompiledDesignExportTransform(
         )
 
     @staticmethod
-    def postprocess_serialized_json(json_str: str) -> str:
+    def prettify_serialized_json(json_str: str) -> str:
         # post-process the json string to compactify the param dict and range lists
         # compress range lists onto one line
         json_str = re.sub(

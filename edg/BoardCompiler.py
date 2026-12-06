@@ -11,7 +11,9 @@ from .electronics_model.RefdesRefinementPass import RefdesRefinementPass
 from .electronics_model.BomBackend import GenerateBom
 
 
-def compile_board(design: Type[Block], target_dir_name: Optional[Tuple[str, str]]) -> CompiledDesign:
+def compile_board(
+    design: Type[Block], target_dir_name: Optional[Tuple[str, str]], *, prettify_serialized_json: bool = True
+) -> CompiledDesign:
     if target_dir_name is not None:
         target_dir, target_name = target_dir_name
         if not os.path.exists(target_dir):
@@ -74,16 +76,17 @@ def compile_board(design: Type[Block], target_dir_name: Optional[Tuple[str, str]
                 svgpcb_file.write(svgpcb_all[0][1])
 
         with open(compiled_json_filename, "w", encoding="utf-8") as compiled_json_file:
-            compiled_json_file.write(
-                CompiledDesignExportTransform.postprocess_serialized_json(
-                    compiled_json.model_dump_json(indent=2, exclude_none=True)
-                )
-            )
+            compiled_json_str = compiled_json.model_dump_json(indent=2, exclude_none=True)
+            if prettify_serialized_json:
+                compiled_json_str = CompiledDesignExportTransform.prettify_serialized_json(compiled_json_str)
+            compiled_json_file.write(compiled_json_str)
 
     return compiled
 
 
-def compile_board_inplace(design: Type[Block], generate: bool = True) -> CompiledDesign:
+def compile_board_inplace(
+    design: Type[Block], generate: bool = True, *, prettify_serialized_json: bool = True
+) -> CompiledDesign:
     """Compiles a board and writes the results in a sub-directory
     where the module containing the top-level is located"""
     designfile = inspect.getfile(design)
@@ -91,6 +94,6 @@ def compile_board_inplace(design: Type[Block], generate: bool = True) -> Compile
         target_dir_name = (os.path.join(os.path.dirname(designfile), design.__name__), design.__name__)
     else:
         target_dir_name = None
-    compiled = compile_board(design, target_dir_name)
+    compiled = compile_board(design, target_dir_name, prettify_serialized_json=prettify_serialized_json)
 
     return compiled
