@@ -8,168 +8,159 @@ This is where we keep shared types that we reuse and don't have a
 good place for.
 """
 
-from collections import abc as _abc
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-from google.protobuf.internal import containers as _containers
-from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
-import builtins as _builtins
+import builtins
+import collections.abc
+import google.protobuf.descriptor
+import google.protobuf.internal.containers
+import google.protobuf.internal.enum_type_wrapper
+import google.protobuf.message
 import sys
-import typing as _typing
+import typing
 
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
-@_typing.final
-class Metadata(_message.Message):
+@typing.final
+class Metadata(google.protobuf.message.Message):
     """* Arbitrary metadata stored in tree form."""
 
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-    @_typing.final
-    class Members(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
+    @typing.final
+    class Members(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-        @_typing.final
-        class NodeEntry(_message.Message):
-            DESCRIPTOR: _descriptor.Descriptor
-            KEY_FIELD_NUMBER: _builtins.int
-            VALUE_FIELD_NUMBER: _builtins.int
-            key: _builtins.str
+        @typing.final
+        class NodeEntry(google.protobuf.message.Message):
+            DESCRIPTOR: google.protobuf.descriptor.Descriptor
+            KEY_FIELD_NUMBER: builtins.int
+            VALUE_FIELD_NUMBER: builtins.int
+            key: builtins.str
 
-            @_builtins.property
+            @property
             def value(self) -> Global___Metadata: ...
-            def __init__(self, *, key: _builtins.str = ..., value: Global___Metadata | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
+            def __init__(self, *, key: builtins.str = ..., value: Global___Metadata | None = ...) -> None: ...
+            def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+            def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
-            def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
+        NODE_FIELD_NUMBER: builtins.int
 
-            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        @property
+        def node(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, Global___Metadata]: ...
+        def __init__(self, *, node: collections.abc.Mapping[builtins.str, Global___Metadata] | None = ...) -> None: ...
+        def ClearField(self, field_name: typing.Literal["node", b"node"]) -> None: ...
 
-        NODE_FIELD_NUMBER: _builtins.int
-
-        @_builtins.property
-        def node(self) -> _containers.MessageMap[_builtins.str, Global___Metadata]: ...
-        def __init__(self, *, node: _abc.Mapping[_builtins.str, Global___Metadata] | None = ...) -> None: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["node", b"node"]
-
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-    UNKNOWN_FIELD_NUMBER: _builtins.int
-    KNOWN_FIELD_NUMBER: _builtins.int
-    MEMBERS_FIELD_NUMBER: _builtins.int
-    TEXT_LEAF_FIELD_NUMBER: _builtins.int
-    BIN_LEAF_FIELD_NUMBER: _builtins.int
-    SOURCE_LOCATOR_FIELD_NUMBER: _builtins.int
-    ERROR_FIELD_NUMBER: _builtins.int
-    known: _builtins.str
-    text_leaf: _builtins.str
-    bin_leaf: _builtins.bytes
+    UNKNOWN_FIELD_NUMBER: builtins.int
+    KNOWN_FIELD_NUMBER: builtins.int
+    MEMBERS_FIELD_NUMBER: builtins.int
+    TEXT_LEAF_FIELD_NUMBER: builtins.int
+    BIN_LEAF_FIELD_NUMBER: builtins.int
+    SOURCE_LOCATOR_FIELD_NUMBER: builtins.int
+    ERROR_FIELD_NUMBER: builtins.int
+    known: builtins.str
+    text_leaf: builtins.str
+    bin_leaf: builtins.bytes
     "* I wanted to split binary and text data, since we might\n    just want to dump a raw file/image/datasheet in here\n    for safekeeping.\n\n    Mixing up binary and textual formats is just a recipe\n    for trouble.\n    "
 
-    @_builtins.property
+    @property
     def unknown(self) -> Global___Empty: ...
-    @_builtins.property
+    @property
     def members(self) -> Global___Metadata.Members: ...
-    @_builtins.property
+    @property
     def source_locator(self) -> Global___SourceLocator:
         """Defined formats
         Note: key should be the message definition name (eg, SourceLocator)
         TODO: how to handle multiple metadata of a given type?
         """
 
-    @_builtins.property
+    @property
     def error(self) -> Global___Error: ...
     def __init__(
         self,
         *,
         unknown: Global___Empty | None = ...,
-        known: _builtins.str = ...,
+        known: builtins.str = ...,
         members: Global___Metadata.Members | None = ...,
-        text_leaf: _builtins.str = ...,
-        bin_leaf: _builtins.bytes = ...,
+        text_leaf: builtins.str = ...,
+        bin_leaf: builtins.bytes = ...,
         source_locator: Global___SourceLocator | None = ...,
         error: Global___Error | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "bin_leaf",
-        b"bin_leaf",
-        "error",
-        b"error",
-        "known",
-        b"known",
-        "members",
-        b"members",
-        "meta",
-        b"meta",
-        "source_locator",
-        b"source_locator",
-        "text_leaf",
-        b"text_leaf",
-        "type",
-        b"type",
-        "unknown",
-        b"unknown",
-    ]
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "bin_leaf",
+            b"bin_leaf",
+            "error",
+            b"error",
+            "known",
+            b"known",
+            "members",
+            b"members",
+            "meta",
+            b"meta",
+            "source_locator",
+            b"source_locator",
+            "text_leaf",
+            b"text_leaf",
+            "type",
+            b"type",
+            "unknown",
+            b"unknown",
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "bin_leaf",
+            b"bin_leaf",
+            "error",
+            b"error",
+            "known",
+            b"known",
+            "members",
+            b"members",
+            "meta",
+            b"meta",
+            "source_locator",
+            b"source_locator",
+            "text_leaf",
+            b"text_leaf",
+            "type",
+            b"type",
+            "unknown",
+            b"unknown",
+        ],
+    ) -> None: ...
+    @typing.overload
+    def WhichOneof(
+        self, oneof_group: typing.Literal["meta", b"meta"]
+    ) -> typing.Literal["members", "text_leaf", "bin_leaf", "source_locator", "error"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["type", b"type"]) -> typing.Literal["unknown", "known"] | None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "bin_leaf",
-        b"bin_leaf",
-        "error",
-        b"error",
-        "known",
-        b"known",
-        "members",
-        b"members",
-        "meta",
-        b"meta",
-        "source_locator",
-        b"source_locator",
-        "text_leaf",
-        b"text_leaf",
-        "type",
-        b"type",
-        "unknown",
-        b"unknown",
-    ]
+Global___Metadata: typing_extensions.TypeAlias = Metadata
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_meta: _TypeAlias = _typing.Literal[
-        "members", "text_leaf", "bin_leaf", "source_locator", "error"
-    ]
-    _WhichOneofArgType_meta: _TypeAlias = _typing.Literal["meta", b"meta"]
-    _WhichOneofReturnType_type: _TypeAlias = _typing.Literal["unknown", "known"]
-    _WhichOneofArgType_type: _TypeAlias = _typing.Literal["type", b"type"]
-
-    @_typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_meta) -> _WhichOneofReturnType_meta | None: ...
-    @_typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_type) -> _WhichOneofReturnType_type | None: ...
-
-Global___Metadata: _TypeAlias = Metadata
-
-@_typing.final
-class SourceLocator(_message.Message):
+@typing.final
+class SourceLocator(google.protobuf.message.Message):
     """* Definitions for structured metadata formats
 
     * For locating source data
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     class _SourceType:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
 
     class _SourceTypeEnumTypeWrapper(
-        _enum_type_wrapper._EnumTypeWrapper[SourceLocator._SourceType.ValueType], _builtins.type
+        google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[SourceLocator._SourceType.ValueType], builtins.type
     ):
-        DESCRIPTOR: _descriptor.EnumDescriptor
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         UNKNOWN: SourceLocator._SourceType.ValueType
         DEFINITION: SourceLocator._SourceType.ValueType
         "source defining this class, would be present in library"
@@ -182,81 +173,80 @@ class SourceLocator(_message.Message):
     "source defining this class, would be present in library"
     INSTANTIATION: SourceLocator.SourceType.ValueType
     "source of instantiation, would be present in design"
-    FILE_PACKAGE_FIELD_NUMBER: _builtins.int
-    LINE_OFFSET_FIELD_NUMBER: _builtins.int
-    COL_OFFSET_FIELD_NUMBER: _builtins.int
-    SOURCE_TYPE_FIELD_NUMBER: _builtins.int
-    file_package: _builtins.str
+    FILE_PACKAGE_FIELD_NUMBER: builtins.int
+    LINE_OFFSET_FIELD_NUMBER: builtins.int
+    COL_OFFSET_FIELD_NUMBER: builtins.int
+    SOURCE_TYPE_FIELD_NUMBER: builtins.int
+    file_package: builtins.str
     "package name (portable, not tied to an absolute path) that locates the file"
-    line_offset: _builtins.int
+    line_offset: builtins.int
     "line number"
-    col_offset: _builtins.int
+    col_offset: builtins.int
     "character offset within the line"
     source_type: Global___SourceLocator.SourceType.ValueType
 
     def __init__(
         self,
         *,
-        file_package: _builtins.str = ...,
-        line_offset: _builtins.int = ...,
-        col_offset: _builtins.int = ...,
+        file_package: builtins.str = ...,
+        line_offset: builtins.int = ...,
+        col_offset: builtins.int = ...,
         source_type: Global___SourceLocator.SourceType.ValueType = ...,
     ) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "col_offset",
-        b"col_offset",
-        "file_package",
-        b"file_package",
-        "line_offset",
-        b"line_offset",
-        "source_type",
-        b"source_type",
-    ]
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "col_offset",
+            b"col_offset",
+            "file_package",
+            b"file_package",
+            "line_offset",
+            b"line_offset",
+            "source_type",
+            b"source_type",
+        ],
+    ) -> None: ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+Global___SourceLocator: typing_extensions.TypeAlias = SourceLocator
 
-Global___SourceLocator: _TypeAlias = SourceLocator
-
-@_typing.final
-class Error(_message.Message):
+@typing.final
+class Error(google.protobuf.message.Message):
     """* Used to communicate results of analysis / checking passes.
     Limited to Block and Link objects.
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    MESSAGE_FIELD_NUMBER: _builtins.int
-    TRACEBACK_FIELD_NUMBER: _builtins.int
-    SOURCE_FIELD_NUMBER: _builtins.int
-    message: _builtins.str
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    MESSAGE_FIELD_NUMBER: builtins.int
+    TRACEBACK_FIELD_NUMBER: builtins.int
+    SOURCE_FIELD_NUMBER: builtins.int
+    message: builtins.str
     "free-form error message"
-    traceback: _builtins.str
+    traceback: builtins.str
     "full traceback  TODO: should there be a structured stack trace?"
 
-    @_builtins.property
-    def source(self) -> _containers.RepeatedCompositeFieldContainer[Global___SourceLocator]:
+    @property
+    def source(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___SourceLocator]:
         """source locator, eg line of failing constraint"""
 
     def __init__(
         self,
         *,
-        message: _builtins.str = ...,
-        traceback: _builtins.str = ...,
-        source: _abc.Iterable[Global___SourceLocator] | None = ...,
+        message: builtins.str = ...,
+        traceback: builtins.str = ...,
+        source: collections.abc.Iterable[Global___SourceLocator] | None = ...,
     ) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "message", b"message", "source", b"source", "traceback", b"traceback"
-    ]
+    def ClearField(
+        self, field_name: typing.Literal["message", b"message", "source", b"source", "traceback", b"traceback"]
+    ) -> None: ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+Global___Error: typing_extensions.TypeAlias = Error
 
-Global___Error: _TypeAlias = Error
-
-@_typing.final
-class Empty(_message.Message):
+@typing.final
+class Empty(google.protobuf.message.Message):
     """* Placeholder until I figure out how to import properly"""
 
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     def __init__(self) -> None: ...
 
-Global___Empty: _TypeAlias = Empty
+Global___Empty: typing_extensions.TypeAlias = Empty
