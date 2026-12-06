@@ -150,13 +150,9 @@ class ScalaCompilerInstance:
         assert self.process.stdout is not None
         request_serializer = BufferSerializer[edgrpc.CompilerRequest](self.process.stdin)
 
-        block_obj = block()
-        request = edgrpc.CompilerRequest(design=edgir.Design(contents=builder.elaborate_toplevel(block_obj)))
-        if isinstance(block_obj, DesignTop):
-            refinements = block_obj.refinements() + refinements
-        refinements.populate_proto(request.refinements)
-
         # write the initial request to the compiler process
+        request = edgrpc.CompilerRequest()
+        request.top.target.name = block._static_def_name()
         request_serializer.write(request)
 
         # until the compiler gives back the response, this acts as the HDL server,

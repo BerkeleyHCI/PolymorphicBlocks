@@ -10,7 +10,6 @@ This no longer uses gRPC to avoid complexity of sockets.
 import builtins
 import collections.abc
 from .. import edgir
-from .. import edgrpc
 import google.protobuf.descriptor
 import google.protobuf.internal.containers
 import google.protobuf.message
@@ -59,20 +58,13 @@ Global___ErrorRecord: typing_extensions.TypeAlias = ErrorRecord
 @typing.final
 class CompilerRequest(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
-    DESIGN_FIELD_NUMBER: builtins.int
-    REFINEMENTS_FIELD_NUMBER: builtins.int
+    TOP_FIELD_NUMBER: builtins.int
 
     @property
-    def design(self) -> edgir.schema_pb2.Design: ...
-    @property
-    def refinements(self) -> edgrpc.hdl_pb2.Refinements: ...
-    def __init__(
-        self, *, design: edgir.schema_pb2.Design | None = ..., refinements: edgrpc.hdl_pb2.Refinements | None = ...
-    ) -> None: ...
-    def HasField(
-        self, field_name: typing.Literal["design", b"design", "refinements", b"refinements"]
-    ) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["design", b"design", "refinements", b"refinements"]) -> None: ...
+    def top(self) -> edgir.ref_pb2.LibraryPath: ...
+    def __init__(self, *, top: edgir.ref_pb2.LibraryPath | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["top", b"top"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["top", b"top"]) -> None: ...
 
 Global___CompilerRequest: typing_extensions.TypeAlias = CompilerRequest
 

@@ -122,7 +122,7 @@ class CanTestCase(unittest.TestCase):
 
     def test_logic_overconnect(self) -> None:
         with self.assertRaises(UnconnectableError):
-            ScalaCompiler.compile(CanLogicOverconnectTest)
+            CanLogicOverconnectTest()
 
     def test_logic_frequency(self) -> None:
         ScalaCompiler.compile(CanLogicFrequencyTest)
@@ -136,7 +136,7 @@ class CanTestCase(unittest.TestCase):
 
     def test_bad_connect(self) -> None:
         with self.assertRaises(UnconnectableError):
-            ScalaCompiler.compile(CanBadConnectTest)
+            CanBadConnectTest()
 
     def test_diff_frequency(self) -> None:
         ScalaCompiler.compile(CanDiffFrequencyTest)

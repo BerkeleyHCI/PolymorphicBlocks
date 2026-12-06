@@ -5,6 +5,7 @@ import edgrpc.compiler.{compiler => edgcompiler}
 import edgrpc.compiler.compiler.{CompilerRequest, CompilerResult}
 import edgrpc.hdl.{hdl => edgrpc}
 import edg.wir.{DesignPath, IndirectDesignPath, Refinements}
+import edgir.schema.schema
 
 import java.io.{PrintWriter, StringWriter}
 
@@ -54,8 +55,12 @@ object CompilerServerMain {
 
   def compile(request: CompilerRequest, library: PythonInterfaceLibrary): CompilerResult = {
     try {
-      val refinements = Refinements(request.getRefinements)
-      val compiler = new Compiler(request.getDesign, library, refinements)
+      val (block, refinementsPb) = library
+        .getDesignTop(request.getTop)
+        .mapErr(msg => s"invalid top-level design: $msg")
+        .get
+      val compiler =
+        new Compiler(schema.Design(contents = Some(block)), library, Refinements(refinementsPb))
       val compiled = compiler.compile()
       val errors = compiler.getErrors() ++ new DesignAssertionCheck(compiler).map(compiled) ++
         new DesignStructuralValidate().map(compiled) ++ new DesignRefsValidate().validate(compiled)
