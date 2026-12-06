@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from abc import abstractmethod
+from functools import cached_property
 from typing import Generic, Any, TYPE_CHECKING, Tuple, Type, Optional, Union, Iterable, overload, NoReturn
 
 from deprecated import deprecated
@@ -448,8 +449,6 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         if initializer is not None and not isinstance(initializer, RangeExpr):
             initializer = self._to_expr_type(initializer)
         super().__init__(initializer)
-        self._lower = FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.min))
-        self._upper = FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
 
     def _initializer_to(self, target: ConstraintExpr) -> BoolExpr:
         # must also handle initializer mode (subset, superset) here
@@ -474,8 +473,16 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
     def hull(self, other: Union[RangeLike, FloatLike]) -> RangeExpr:
         return self._create_binary_op(self._to_expr_type(other), self, RangeSetOp.hull)
 
+    @cached_property
+    def _lower(self) -> FloatExpr:
+        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.min))
+
     def lower(self) -> FloatExpr:
         return self._lower
+
+    @cached_property
+    def _upper(self) -> FloatExpr:
+        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
 
     def upper(self) -> FloatExpr:
         return self._upper

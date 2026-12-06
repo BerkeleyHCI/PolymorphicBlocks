@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import itertools
 from abc import abstractmethod
+from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List
 
 from deprecated import deprecated
@@ -152,9 +153,6 @@ class Port(BasePort, Generic[PortLinkType]):
         self._parameters: List[ConstraintExpr] = []
         self._ports: List[Port] = []
 
-        self._is_connected = BoolExpr()._bind(IsConnectedBinding(self))
-        self._name = StringExpr()._bind(NameBinding(self))
-
     def _clear_initializers(self) -> None:
         for param in self._parameters:
             param.initializer = None
@@ -283,8 +281,16 @@ class Port(BasePort, Generic[PortLinkType]):
             cloned_port._cloned_from(replace_port)
         return cloned
 
+    @cached_property
+    def _is_connected(self) -> BoolExpr:
+        return BoolExpr()._bind(IsConnectedBinding(self))
+
     def is_connected(self) -> BoolExpr:
         return self._is_connected
+
+    @cached_property
+    def _name(self) -> StringExpr:
+        return StringExpr()._bind(NameBinding(self))
 
     def name(self) -> StringExpr:
         return self._name

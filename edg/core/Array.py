@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import itertools
 from abc import abstractmethod
+from functools import cached_property
 from typing import (
     Generic,
     Any,
@@ -130,9 +131,6 @@ class Vector(BaseVector, Generic[VectorType]):
         self._elts: Optional[Dict[str, VectorType]] = None  # concrete elements, for boundary ports
         self._elt_next_index = 0
         self._requests: List[Tuple[Optional[str], BasePort]] = []  # used to track request / request_vector for ref_map
-
-        self._length = IntExpr()._bind(LengthBinding(self))
-        self._requested = ArrayStringExpr()._bind(AllocatedBinding(self))
 
     @override
     def __repr__(self) -> str:
@@ -290,12 +288,20 @@ class Vector(BaseVector, Generic[VectorType]):
         self._requests.append((suggested_name, allocated))
         return allocated
 
+    @cached_property
+    def _length(self) -> IntExpr:
+        return IntExpr()._bind(LengthBinding(self))
+
     def length(self) -> IntExpr:
         return self._length
 
     @deprecated(reason="renamed to requested")
     def allocated(self) -> ArrayStringExpr:
         return self.requested()
+
+    @cached_property
+    def _requested(self) -> ArrayStringExpr:
+        return ArrayStringExpr()._bind(AllocatedBinding(self))
 
     def requested(self) -> ArrayStringExpr:
         return self._requested
