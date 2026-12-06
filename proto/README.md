@@ -7,5 +7,5 @@ To rebuild protos, run in this directory:
 
 ```
 python -m grpc_tools.protoc --proto_path=. --python_out=../edg --mypy_out=../edg edgir/*.proto edgrpc/*.proto
-protol --in-place --python-out ../edg protoc --proto-path=. edgir/*.proto edgrpc/*.proto
+protol --in-place --python-out ../edg protoc --protoc-path "python -m grpc_tools.protoc" --proto-path=. edgir/*.proto edgrpc/*.proto
 ```
