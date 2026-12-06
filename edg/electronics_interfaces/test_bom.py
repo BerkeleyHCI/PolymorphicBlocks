@@ -30,8 +30,8 @@ class TestPnpRotOffset(FootprintBlock):
 
 class BomTestCase(unittest.TestCase):
     @staticmethod
-    def generate_bom(design: Type[Block], refinements: Refinements = Refinements()) -> List[Dict[str, str]]:
-        compiled = ScalaCompiler.compile(design, refinements)
+    def generate_bom(design: Type[Block]) -> List[Dict[str, str]]:
+        compiled = ScalaCompiler.compile(design)
         compiled.append_values(RefdesRefinementPass().run(compiled))
         boms = GenerateBom().run(compiled)
         assert len(boms) == 1
