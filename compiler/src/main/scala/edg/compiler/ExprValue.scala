@@ -91,6 +91,10 @@ object FloatValue {
   def apply(value: Double): FloatValue = FloatValue(value.toFloat) // convenience method
 }
 case class FloatValue(value: Float) extends FloatPromotable {
+  override def equals(obj: Any): Boolean = obj match {
+    case FloatValue(other) => value == other || value.isNaN && other.isNaN // NaN treated as equal
+    case _ => false
+  }
   override def toFloat: Float = value
   override def toLit: lit.ValueLit = Literal.Floating(value)
   override def toStringValue: String = value.toString
@@ -112,6 +116,11 @@ object RangeValue {
 case class RangeValue(lower: Float, upper: Float) extends RangeType {
   require(lower <= upper, s"malformed range ($lower, $upper)")
 
+  override def equals(obj: Any): Boolean = obj match {
+    case RangeValue(other_lower, other_upper) => (lower == other_lower && upper == other_upper) ||
+      (lower.isNaN && upper.isNaN && other_lower.isNaN && other_upper.isNaN) // NaN treated as equal
+    case _ => false
+  }
   override def toLit: lit.ValueLit = Literal.Range(lower, upper)
   override def toStringValue: String = s"($lower, $upper)"
 }
