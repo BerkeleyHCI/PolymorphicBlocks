@@ -273,21 +273,21 @@ class ArrayBinding(Binding):
 
 
 class UnaryOpBinding(Binding):
+    _OP_MAP = {
+        NumericOp.negate: edgir.UnaryExpr.NEGATE,
+        NumericOp.invert: edgir.UnaryExpr.INVERT,
+        BoolOp.op_not: edgir.UnaryExpr.NOT,
+        RangeSetOp.min: edgir.UnaryExpr.MIN,
+        RangeSetOp.max: edgir.UnaryExpr.MAX,
+        RangeSetOp.center: edgir.UnaryExpr.CENTER,
+        RangeSetOp.width: edgir.UnaryExpr.WIDTH,
+    }
+
     @override
     def __repr__(self) -> str:
         return f"UnaryOp({self.op}, ...)"
 
     def __init__(self, src: ConstraintExpr, op: Union[NumericOp, BoolOp, RangeSetOp]):
-        self.op_map = {
-            NumericOp.negate: edgir.UnaryExpr.NEGATE,
-            NumericOp.invert: edgir.UnaryExpr.INVERT,
-            BoolOp.op_not: edgir.UnaryExpr.NOT,
-            RangeSetOp.min: edgir.UnaryExpr.MIN,
-            RangeSetOp.max: edgir.UnaryExpr.MAX,
-            RangeSetOp.center: edgir.UnaryExpr.CENTER,
-            RangeSetOp.width: edgir.UnaryExpr.WIDTH,
-        }
-
         super().__init__()
         self.src = src
         self.op = op
@@ -298,11 +298,27 @@ class UnaryOpBinding(Binding):
 
     @override
     def populate_expr_proto(self, pb: edgir.ValueExpr, expr: ConstraintExpr, ref_map: Refable.RefMapType) -> None:
-        pb.unary.op = self.op_map[self.op]
+        pb.unary.op = self._OP_MAP[self.op]
         self.src._populate_expr_proto(pb.unary.val, ref_map)
 
 
 class UnarySetOpBinding(Binding):
+    _OP_MAP = {
+        NumericOp.negate: edgir.UnarySetExpr.NEGATE,
+        NumericOp.invert: edgir.UnarySetExpr.INVERT,
+        NumericOp.sum: edgir.UnarySetExpr.SUM,
+        BoolOp.op_and: edgir.UnarySetExpr.ALL_TRUE,
+        BoolOp.op_or: edgir.UnarySetExpr.ANY_TRUE,
+        BoolOp.op_not: edgir.UnarySetExpr.NEGATE,
+        EqOp.all_equal: edgir.UnarySetExpr.ALL_EQ,
+        EqOp.all_unique: edgir.UnarySetExpr.ALL_UNIQUE,
+        RangeSetOp.min: edgir.UnarySetExpr.MINIMUM,
+        RangeSetOp.max: edgir.UnarySetExpr.MAXIMUM,
+        RangeSetOp.intersection: edgir.UnarySetExpr.INTERSECTION,
+        RangeSetOp.hull: edgir.UnarySetExpr.HULL,
+        RangeSetOp.equal_any: edgir.UnarySetExpr.SET_EXTRACT,
+    }
+
     @override
     def __repr__(self) -> str:
         return f"UnarySetOp({self.op}, ...)"
@@ -310,22 +326,6 @@ class UnarySetOpBinding(Binding):
     def __init__(
         self, src: ConstraintExpr, op: Union[NumericOp, BoolOp, EqOp, RangeSetOp], empty_value: ConstraintExpr
     ):
-        self.op_map = {
-            NumericOp.negate: edgir.UnarySetExpr.NEGATE,
-            NumericOp.invert: edgir.UnarySetExpr.INVERT,
-            NumericOp.sum: edgir.UnarySetExpr.SUM,
-            BoolOp.op_and: edgir.UnarySetExpr.ALL_TRUE,
-            BoolOp.op_or: edgir.UnarySetExpr.ANY_TRUE,
-            BoolOp.op_not: edgir.UnarySetExpr.NEGATE,
-            EqOp.all_equal: edgir.UnarySetExpr.ALL_EQ,
-            EqOp.all_unique: edgir.UnarySetExpr.ALL_UNIQUE,
-            RangeSetOp.min: edgir.UnarySetExpr.MINIMUM,
-            RangeSetOp.max: edgir.UnarySetExpr.MAXIMUM,
-            RangeSetOp.intersection: edgir.UnarySetExpr.INTERSECTION,
-            RangeSetOp.hull: edgir.UnarySetExpr.HULL,
-            RangeSetOp.equal_any: edgir.UnarySetExpr.SET_EXTRACT,
-        }
-
         super().__init__()
         self.src = src
         self.op = op
@@ -337,44 +337,44 @@ class UnarySetOpBinding(Binding):
 
     @override
     def populate_expr_proto(self, pb: edgir.ValueExpr, expr: ConstraintExpr, ref_map: Refable.RefMapType) -> None:
-        pb.unary_set.op = self.op_map[self.op]
+        pb.unary_set.op = self._OP_MAP[self.op]
         self.src._populate_expr_proto(pb.unary_set.vals, ref_map)
         self.empty_value._populate_expr_proto(pb.unary_set.empty_value, ref_map)
 
 
 class BinaryOpBinding(Binding):
+    _OP_MAP = {
+        # Numeric
+        NumericOp.add: edgir.BinaryExpr.ADD,
+        NumericOp.mul: edgir.BinaryExpr.MULT,
+        NumericOp.shrink_mul: edgir.BinaryExpr.SHRINK_MULT,
+        # Boolean
+        BoolOp.op_and: edgir.BinaryExpr.AND,
+        BoolOp.op_or: edgir.BinaryExpr.OR,
+        BoolOp.op_xor: edgir.BinaryExpr.XOR,
+        BoolOp.implies: edgir.BinaryExpr.IMPLIES,
+        # Equality
+        EqOp.eq: edgir.BinaryExpr.EQ,
+        EqOp.ne: edgir.BinaryExpr.NEQ,
+        # Ordering
+        OrdOp.lt: edgir.BinaryExpr.LT,
+        OrdOp.le: edgir.BinaryExpr.LTE,
+        OrdOp.gt: edgir.BinaryExpr.GT,
+        OrdOp.ge: edgir.BinaryExpr.GTE,
+        OrdOp.within: edgir.BinaryExpr.WITHIN,
+        # Range/Set
+        RangeSetOp.min: edgir.BinaryExpr.MIN,
+        RangeSetOp.max: edgir.BinaryExpr.MAX,
+        # Range
+        RangeSetOp.intersection: edgir.BinaryExpr.INTERSECTION,
+        RangeSetOp.hull: edgir.BinaryExpr.HULL,
+    }
+
     @override
     def __repr__(self) -> str:
         return f"BinaryOp({self.op}, ...)"
 
     def __init__(self, lhs: ConstraintExpr, rhs: ConstraintExpr, op: Union[NumericOp, BoolOp, EqOp, OrdOp, RangeSetOp]):
-        self.op_map = {
-            # Numeric
-            NumericOp.add: edgir.BinaryExpr.ADD,
-            NumericOp.mul: edgir.BinaryExpr.MULT,
-            NumericOp.shrink_mul: edgir.BinaryExpr.SHRINK_MULT,
-            # Boolean
-            BoolOp.op_and: edgir.BinaryExpr.AND,
-            BoolOp.op_or: edgir.BinaryExpr.OR,
-            BoolOp.op_xor: edgir.BinaryExpr.XOR,
-            BoolOp.implies: edgir.BinaryExpr.IMPLIES,
-            # Equality
-            EqOp.eq: edgir.BinaryExpr.EQ,
-            EqOp.ne: edgir.BinaryExpr.NEQ,
-            # Ordering
-            OrdOp.lt: edgir.BinaryExpr.LT,
-            OrdOp.le: edgir.BinaryExpr.LTE,
-            OrdOp.gt: edgir.BinaryExpr.GT,
-            OrdOp.ge: edgir.BinaryExpr.GTE,
-            OrdOp.within: edgir.BinaryExpr.WITHIN,
-            # Range/Set
-            RangeSetOp.min: edgir.BinaryExpr.MIN,
-            RangeSetOp.max: edgir.BinaryExpr.MAX,
-            # Range
-            RangeSetOp.intersection: edgir.BinaryExpr.INTERSECTION,
-            RangeSetOp.hull: edgir.BinaryExpr.HULL,
-        }
-
         super().__init__()
         self.lhs = lhs
         self.rhs = rhs
@@ -386,24 +386,24 @@ class BinaryOpBinding(Binding):
 
     @override
     def populate_expr_proto(self, pb: edgir.ValueExpr, expr: ConstraintExpr, ref_map: Refable.RefMapType) -> None:
-        pb.binary.op = self.op_map[self.op]
+        pb.binary.op = self._OP_MAP[self.op]
         self.lhs._populate_expr_proto(pb.binary.lhs, ref_map)
         self.rhs._populate_expr_proto(pb.binary.rhs, ref_map)
 
 
 class BinarySetOpBinding(Binding):
+    _OP_MAP = {
+        # Numeric
+        NumericOp.add: edgir.BinarySetExpr.ADD,
+        NumericOp.mul: edgir.BinarySetExpr.MULT,
+        EqOp.all_equal: edgir.BinarySetExpr.EQ,
+    }
+
     @override
     def __repr__(self) -> str:
         return f"BinaryOp({self.op}, ...)"
 
     def __init__(self, lhset: ConstraintExpr, rhs: ConstraintExpr, op: Union[NumericOp, EqOp]):
-        self.op_map = {
-            # Numeric
-            NumericOp.add: edgir.BinarySetExpr.ADD,
-            NumericOp.mul: edgir.BinarySetExpr.MULT,
-            EqOp.all_equal: edgir.BinarySetExpr.EQ,
-        }
-
         super().__init__()
         self.lhset = lhset
         self.rhs = rhs
@@ -415,7 +415,7 @@ class BinarySetOpBinding(Binding):
 
     @override
     def populate_expr_proto(self, pb: edgir.ValueExpr, expr: ConstraintExpr, ref_map: Refable.RefMapType) -> None:
-        pb.binary_set.op = self.op_map[self.op]
+        pb.binary_set.op = self._OP_MAP[self.op]
         self.lhset._populate_expr_proto(pb.binary_set.lhset, ref_map)
         self.rhs._populate_expr_proto(pb.binary_set.rhs, ref_map)
 
