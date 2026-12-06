@@ -6,6 +6,6 @@ Install with `pip install .[protobuild]`.
 To rebuild protos, run in this directory:
 
 ```
-protoc --proto_path=. --python_out=../edg --mypy_out=../edg edgir/*.proto edgrpc/*.proto
+python -m grpc_tools.protoc --proto_path=. --python_out=../edg --mypy_out=../edg edgir/*.proto edgrpc/*.proto
 protol --in-place --python-out ../edg protoc --proto-path=. edgir/*.proto edgrpc/*.proto
 ```
