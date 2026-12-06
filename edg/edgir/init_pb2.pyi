@@ -11,12 +11,14 @@ creating a value.
 
 FIXME :: Does this make more sense in another file?
 """
+
 import builtins
 from .. import edgir
 import google.protobuf.descriptor
 import google.protobuf.message
 import sys
 import typing
+
 if sys.version_info >= (3, 10):
     import typing as typing_extensions
 else:
@@ -30,6 +32,7 @@ class ValInit(google.protobuf.message.Message):
     I think the frontend should have more type specific wrappers around
     this since the data required for each type can be different.
     """
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
     FLOATING_FIELD_NUMBER: builtins.int
     INTEGER_FIELD_NUMBER: builtins.int
@@ -42,50 +45,88 @@ class ValInit(google.protobuf.message.Message):
     META_FIELD_NUMBER: builtins.int
 
     @property
-    def floating(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def floating(self) -> edgir.common_pb2.Empty: ...
     @property
-    def integer(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def integer(self) -> edgir.common_pb2.Empty: ...
     @property
-    def boolean(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def boolean(self) -> edgir.common_pb2.Empty: ...
     @property
-    def text(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def text(self) -> edgir.common_pb2.Empty: ...
     @property
-    def set(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def set(self) -> edgir.common_pb2.Empty: ...
     @property
-    def struct(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def struct(self) -> edgir.common_pb2.Empty: ...
     @property
-    def range(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def range(self) -> edgir.common_pb2.Empty: ...
     @property
-    def array(self) -> Global___ValInit:
-        ...
-
+    def array(self) -> Global___ValInit: ...
     @property
-    def meta(self) -> edgir.common_pb2.Metadata:
-        ...
+    def meta(self) -> edgir.common_pb2.Metadata: ...
+    def __init__(
+        self,
+        *,
+        floating: edgir.common_pb2.Empty | None = ...,
+        integer: edgir.common_pb2.Empty | None = ...,
+        boolean: edgir.common_pb2.Empty | None = ...,
+        text: edgir.common_pb2.Empty | None = ...,
+        set: edgir.common_pb2.Empty | None = ...,
+        struct: edgir.common_pb2.Empty | None = ...,
+        range: edgir.common_pb2.Empty | None = ...,
+        array: Global___ValInit | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "boolean",
+            b"boolean",
+            "floating",
+            b"floating",
+            "integer",
+            b"integer",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "set",
+            b"set",
+            "struct",
+            b"struct",
+            "text",
+            b"text",
+            "val",
+            b"val",
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "boolean",
+            b"boolean",
+            "floating",
+            b"floating",
+            "integer",
+            b"integer",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "set",
+            b"set",
+            "struct",
+            b"struct",
+            "text",
+            b"text",
+            "val",
+            b"val",
+        ],
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["val", b"val"]
+    ) -> typing.Literal["floating", "integer", "boolean", "text", "set", "struct", "range", "array"] | None: ...
 
-    def __init__(self, *, floating: edgir.common_pb2.Empty | None=..., integer: edgir.common_pb2.Empty | None=..., boolean: edgir.common_pb2.Empty | None=..., text: edgir.common_pb2.Empty | None=..., set: edgir.common_pb2.Empty | None=..., struct: edgir.common_pb2.Empty | None=..., range: edgir.common_pb2.Empty | None=..., array: Global___ValInit | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['array', b'array', 'boolean', b'boolean', 'floating', b'floating', 'integer', b'integer', 'meta', b'meta', 'range', b'range', 'set', b'set', 'struct', b'struct', 'text', b'text', 'val', b'val']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['array', b'array', 'boolean', b'boolean', 'floating', b'floating', 'integer', b'integer', 'meta', b'meta', 'range', b'range', 'set', b'set', 'struct', b'struct', 'text', b'text', 'val', b'val']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['val', b'val']) -> typing.Literal['floating', 'integer', 'boolean', 'text', 'set', 'struct', 'range', 'array'] | None:
-        ...
 Global___ValInit: typing_extensions.TypeAlias = ValInit

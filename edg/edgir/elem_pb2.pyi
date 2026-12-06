@@ -13,6 +13,7 @@ We don't strictly differentiate between library elements and
 elements within a design within the protobuf. In general, when
 there is a library element, we
 """
+
 import builtins
 import collections.abc
 from .. import edgir
@@ -21,6 +22,7 @@ import google.protobuf.internal.containers
 import google.protobuf.message
 import sys
 import typing
+
 if sys.version_info >= (3, 10):
     import typing as typing_extensions
 else:
@@ -33,23 +35,18 @@ class NamedValInit(google.protobuf.message.Message):
     are unordered (whereas we want to preserve ordering to preserve design intent
     through the compiler), we use a sequence of these pairs.
     """
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
     NAME_FIELD_NUMBER: builtins.int
     VALUE_FIELD_NUMBER: builtins.int
     name: builtins.str
 
     @property
-    def value(self) -> edgir.init_pb2.ValInit:
-        ...
+    def value(self) -> edgir.init_pb2.ValInit: ...
+    def __init__(self, *, name: builtins.str = ..., value: edgir.init_pb2.ValInit | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["name", b"name", "value", b"value"]) -> None: ...
 
-    def __init__(self, *, name: builtins.str=..., value: edgir.init_pb2.ValInit | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['name', b'name', 'value', b'value']) -> None:
-        ...
 Global___NamedValInit: typing_extensions.TypeAlias = NamedValInit
 
 @typing.final
@@ -60,17 +57,11 @@ class NamedValueExpr(google.protobuf.message.Message):
     name: builtins.str
 
     @property
-    def value(self) -> edgir.expr_pb2.ValueExpr:
-        ...
+    def value(self) -> edgir.expr_pb2.ValueExpr: ...
+    def __init__(self, *, name: builtins.str = ..., value: edgir.expr_pb2.ValueExpr | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["name", b"name", "value", b"value"]) -> None: ...
 
-    def __init__(self, *, name: builtins.str=..., value: edgir.expr_pb2.ValueExpr | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['name', b'name', 'value', b'value']) -> None:
-        ...
 Global___NamedValueExpr: typing_extensions.TypeAlias = NamedValueExpr
 
 @typing.final
@@ -81,17 +72,11 @@ class NamedPortLike(google.protobuf.message.Message):
     name: builtins.str
 
     @property
-    def value(self) -> Global___PortLike:
-        ...
+    def value(self) -> Global___PortLike: ...
+    def __init__(self, *, name: builtins.str = ..., value: Global___PortLike | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["name", b"name", "value", b"value"]) -> None: ...
 
-    def __init__(self, *, name: builtins.str=..., value: Global___PortLike | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['name', b'name', 'value', b'value']) -> None:
-        ...
 Global___NamedPortLike: typing_extensions.TypeAlias = NamedPortLike
 
 @typing.final
@@ -102,17 +87,11 @@ class NamedBlockLike(google.protobuf.message.Message):
     name: builtins.str
 
     @property
-    def value(self) -> Global___BlockLike:
-        ...
+    def value(self) -> Global___BlockLike: ...
+    def __init__(self, *, name: builtins.str = ..., value: Global___BlockLike | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["name", b"name", "value", b"value"]) -> None: ...
 
-    def __init__(self, *, name: builtins.str=..., value: Global___BlockLike | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['name', b'name', 'value', b'value']) -> None:
-        ...
 Global___NamedBlockLike: typing_extensions.TypeAlias = NamedBlockLike
 
 @typing.final
@@ -123,17 +102,11 @@ class NamedLinkLike(google.protobuf.message.Message):
     name: builtins.str
 
     @property
-    def value(self) -> Global___LinkLike:
-        ...
+    def value(self) -> Global___LinkLike: ...
+    def __init__(self, *, name: builtins.str = ..., value: Global___LinkLike | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["name", b"name", "value", b"value"]) -> None: ...
 
-    def __init__(self, *, name: builtins.str=..., value: Global___LinkLike | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['name', b'name', 'value', b'value']) -> None:
-        ...
 Global___NamedLinkLike: typing_extensions.TypeAlias = NamedLinkLike
 
 @typing.final
@@ -148,41 +121,63 @@ class Port(google.protobuf.message.Message):
     META_FIELD_NUMBER: builtins.int
 
     @property
-    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]:
-        ...
-
+    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]: ...
     @property
-    def constraints(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
-        ...
-
+    def constraints(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]: ...
     @property
-    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]:
-        ...
-
+    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]: ...
     @property
-    def self_class(self) -> edgir.ref_pb2.LibraryPath:
-        ...
-
+    def self_class(self) -> edgir.ref_pb2.LibraryPath: ...
     @property
-    def superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """superclasses, may be empty"""
 
     @property
-    def super_superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def super_superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """all (recursive) superclasses above superclasses"""
 
     @property
     def meta(self) -> edgir.common_pb2.Metadata:
         """TODO: this provides type hierarchy data only, inheritance semantics are currently undefined"""
 
-    def __init__(self, *, params: collections.abc.Iterable[Global___NamedValInit] | None=..., constraints: collections.abc.Iterable[Global___NamedValueExpr] | None=..., ports: collections.abc.Iterable[Global___NamedPortLike] | None=..., self_class: edgir.ref_pb2.LibraryPath | None=..., superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
-        ...
+    def __init__(
+        self,
+        *,
+        params: collections.abc.Iterable[Global___NamedValInit] | None = ...,
+        constraints: collections.abc.Iterable[Global___NamedValueExpr] | None = ...,
+        ports: collections.abc.Iterable[Global___NamedPortLike] | None = ...,
+        self_class: edgir.ref_pb2.LibraryPath | None = ...,
+        superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["meta", b"meta", "self_class", b"self_class"]) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "constraints",
+            b"constraints",
+            "meta",
+            b"meta",
+            "params",
+            b"params",
+            "ports",
+            b"ports",
+            "self_class",
+            b"self_class",
+            "super_superclasses",
+            b"super_superclasses",
+            "superclasses",
+            b"superclasses",
+        ],
+    ) -> None: ...
 
-    def HasField(self, field_name: typing.Literal['meta', b'meta', 'self_class', b'self_class']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['constraints', b'constraints', 'meta', b'meta', 'params', b'params', 'ports', b'ports', 'self_class', b'self_class', 'super_superclasses', b'super_superclasses', 'superclasses', b'superclasses']) -> None:
-        ...
 Global___Port: typing_extensions.TypeAlias = Port
 
 @typing.final
@@ -195,14 +190,12 @@ class PortArray(google.protobuf.message.Message):
         PORTS_FIELD_NUMBER: builtins.int
 
         @property
-        def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]:
-            ...
+        def ports(
+            self,
+        ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]: ...
+        def __init__(self, *, ports: collections.abc.Iterable[Global___NamedPortLike] | None = ...) -> None: ...
+        def ClearField(self, field_name: typing.Literal["ports", b"ports"]) -> None: ...
 
-        def __init__(self, *, ports: collections.abc.Iterable[Global___NamedPortLike] | None=...) -> None:
-            ...
-
-        def ClearField(self, field_name: typing.Literal['ports', b'ports']) -> None:
-            ...
     SELF_CLASS_FIELD_NUMBER: builtins.int
     PORTS_FIELD_NUMBER: builtins.int
     META_FIELD_NUMBER: builtins.int
@@ -214,29 +207,36 @@ class PortArray(google.protobuf.message.Message):
         """
 
     @property
-    def ports(self) -> Global___PortArray.Ports:
-        ...
-
+    def ports(self) -> Global___PortArray.Ports: ...
     @property
-    def meta(self) -> edgir.common_pb2.Metadata:
-        ...
+    def meta(self) -> edgir.common_pb2.Metadata: ...
+    def __init__(
+        self,
+        *,
+        self_class: edgir.ref_pb2.LibraryPath | None = ...,
+        ports: Global___PortArray.Ports | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "contains", b"contains", "meta", b"meta", "ports", b"ports", "self_class", b"self_class"
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "contains", b"contains", "meta", b"meta", "ports", b"ports", "self_class", b"self_class"
+        ],
+    ) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["contains", b"contains"]) -> typing.Literal["ports"] | None: ...
 
-    def __init__(self, *, self_class: edgir.ref_pb2.LibraryPath | None=..., ports: Global___PortArray.Ports | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['contains', b'contains', 'meta', b'meta', 'ports', b'ports', 'self_class', b'self_class']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['contains', b'contains', 'meta', b'meta', 'ports', b'ports', 'self_class', b'self_class']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['contains', b'contains']) -> typing.Literal['ports'] | None:
-        ...
 Global___PortArray: typing_extensions.TypeAlias = PortArray
 
 @typing.final
 class PortLike(google.protobuf.message.Message):
     """* Wrapper for different port like elements"""
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
     UNDEFINED_FIELD_NUMBER: builtins.int
     LIB_ELEM_FIELD_NUMBER: builtins.int
@@ -244,32 +244,39 @@ class PortLike(google.protobuf.message.Message):
     ARRAY_FIELD_NUMBER: builtins.int
 
     @property
-    def undefined(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def undefined(self) -> edgir.common_pb2.Empty: ...
     @property
-    def lib_elem(self) -> edgir.ref_pb2.LibraryPath:
-        ...
-
+    def lib_elem(self) -> edgir.ref_pb2.LibraryPath: ...
     @property
     def port(self) -> Global___Port:
         """* 'port' disallowed w/in the library"""
 
     @property
-    def array(self) -> Global___PortArray:
-        ...
+    def array(self) -> Global___PortArray: ...
+    def __init__(
+        self,
+        *,
+        undefined: edgir.common_pb2.Empty | None = ...,
+        lib_elem: edgir.ref_pb2.LibraryPath | None = ...,
+        port: Global___Port | None = ...,
+        array: Global___PortArray | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "array", b"array", "is", b"is", "lib_elem", b"lib_elem", "port", b"port", "undefined", b"undefined"
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "array", b"array", "is", b"is", "lib_elem", b"lib_elem", "port", b"port", "undefined", b"undefined"
+        ],
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["is", b"is"]
+    ) -> typing.Literal["undefined", "lib_elem", "port", "array"] | None: ...
 
-    def __init__(self, *, undefined: edgir.common_pb2.Empty | None=..., lib_elem: edgir.ref_pb2.LibraryPath | None=..., port: Global___Port | None=..., array: Global___PortArray | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['array', b'array', 'is', b'is', 'lib_elem', b'lib_elem', 'port', b'port', 'undefined', b'undefined']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['array', b'array', 'is', b'is', 'lib_elem', b'lib_elem', 'port', b'port', 'undefined', b'undefined']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['is', b'is']) -> typing.Literal['undefined', 'lib_elem', 'port', 'array'] | None:
-        ...
 Global___PortLike: typing_extensions.TypeAlias = PortLike
 
 @typing.final
@@ -280,17 +287,11 @@ class Parameter(google.protobuf.message.Message):
     unit: builtins.str
 
     @property
-    def path(self) -> edgir.ref_pb2.LocalPath:
-        ...
+    def path(self) -> edgir.ref_pb2.LocalPath: ...
+    def __init__(self, *, path: edgir.ref_pb2.LocalPath | None = ..., unit: builtins.str = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["path", b"path"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["path", b"path", "unit", b"unit"]) -> None: ...
 
-    def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., unit: builtins.str=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['path', b'path']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['path', b'path', 'unit', b'unit']) -> None:
-        ...
 Global___Parameter: typing_extensions.TypeAlias = Parameter
 
 @typing.final
@@ -301,20 +302,18 @@ class StringDescriptionElement(google.protobuf.message.Message):
     text: builtins.str
 
     @property
-    def param(self) -> Global___Parameter:
-        ...
+    def param(self) -> Global___Parameter: ...
+    def __init__(self, *, text: builtins.str = ..., param: Global___Parameter | None = ...) -> None: ...
+    def HasField(
+        self, field_name: typing.Literal["ElementType", b"ElementType", "param", b"param", "text", b"text"]
+    ) -> builtins.bool: ...
+    def ClearField(
+        self, field_name: typing.Literal["ElementType", b"ElementType", "param", b"param", "text", b"text"]
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["ElementType", b"ElementType"]
+    ) -> typing.Literal["text", "param"] | None: ...
 
-    def __init__(self, *, text: builtins.str=..., param: Global___Parameter | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['ElementType', b'ElementType', 'param', b'param', 'text', b'text']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['ElementType', b'ElementType', 'param', b'param', 'text', b'text']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['ElementType', b'ElementType']) -> typing.Literal['text', 'param'] | None:
-        ...
 Global___StringDescriptionElement: typing_extensions.TypeAlias = StringDescriptionElement
 
 @typing.final
@@ -329,17 +328,11 @@ class HierarchyBlock(google.protobuf.message.Message):
         key: builtins.str
 
         @property
-        def value(self) -> edgir.expr_pb2.ValueExpr:
-            ...
+        def value(self) -> edgir.expr_pb2.ValueExpr: ...
+        def __init__(self, *, key: builtins.str = ..., value: edgir.expr_pb2.ValueExpr | None = ...) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
-        def __init__(self, *, key: builtins.str=..., value: edgir.expr_pb2.ValueExpr | None=...) -> None:
-            ...
-
-        def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-            ...
-
-        def ClearField(self, field_name: typing.Literal['key', b'key', 'value', b'value']) -> None:
-            ...
     PARAMS_FIELD_NUMBER: builtins.int
     PARAM_DEFAULTS_FIELD_NUMBER: builtins.int
     PORTS_FIELD_NUMBER: builtins.int
@@ -358,14 +351,12 @@ class HierarchyBlock(google.protobuf.message.Message):
     META_FIELD_NUMBER: builtins.int
     DESCRIPTION_FIELD_NUMBER: builtins.int
     is_abstract: builtins.bool
-    'true if self_class is abstract, and should error if used in a design'
+    "true if self_class is abstract, and should error if used in a design"
     is_mixin: builtins.bool
-    'true if self_class is a mixin'
+    "true if self_class is a mixin"
 
     @property
-    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]:
-        ...
-
+    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]: ...
     @property
     def param_defaults(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, edgir.expr_pb2.ValueExpr]:
         """Refinements may introduce new parameters which would not be assigned a value in the parent class.
@@ -374,9 +365,7 @@ class HierarchyBlock(google.protobuf.message.Message):
         """
 
     @property
-    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]:
-        ...
-
+    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]: ...
     @property
     def blocks(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedBlockLike]:
         """* Bridges, which adapt an edge port to a link port - eg, edge VoltageSink to an internal link
@@ -385,11 +374,11 @@ class HierarchyBlock(google.protobuf.message.Message):
         """
 
     @property
-    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]:
-        ...
-
+    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]: ...
     @property
-    def constraints(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
+    def constraints(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
         """* Connections between internal block and link ports are represented by connected constraints.
         Connections between internal; block and edge (of this block) ports are represented by exported constraints.
         """
@@ -399,11 +388,15 @@ class HierarchyBlock(google.protobuf.message.Message):
         """self class, equivalent to the library name"""
 
     @property
-    def superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """immediate superclasses, may be empty"""
 
     @property
-    def super_superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def super_superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """all (recursive) superclasses above superclasses"""
 
     @property
@@ -411,7 +404,9 @@ class HierarchyBlock(google.protobuf.message.Message):
         """class pre-refinement, only defined if refined"""
 
     @property
-    def prerefine_mixins(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def prerefine_mixins(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """mixins pre-refinement, from library elem"""
 
     @property
@@ -423,21 +418,87 @@ class HierarchyBlock(google.protobuf.message.Message):
         """optional default refinement subclass, only valid for library blocks"""
 
     @property
-    def meta(self) -> edgir.common_pb2.Metadata:
-        ...
-
+    def meta(self) -> edgir.common_pb2.Metadata: ...
     @property
-    def description(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___StringDescriptionElement]:
-        ...
+    def description(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___StringDescriptionElement]: ...
+    def __init__(
+        self,
+        *,
+        params: collections.abc.Iterable[Global___NamedValInit] | None = ...,
+        param_defaults: collections.abc.Mapping[builtins.str, edgir.expr_pb2.ValueExpr] | None = ...,
+        ports: collections.abc.Iterable[Global___NamedPortLike] | None = ...,
+        blocks: collections.abc.Iterable[Global___NamedBlockLike] | None = ...,
+        links: collections.abc.Iterable[Global___NamedLinkLike] | None = ...,
+        constraints: collections.abc.Iterable[Global___NamedValueExpr] | None = ...,
+        self_class: edgir.ref_pb2.LibraryPath | None = ...,
+        superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        prerefine_class: edgir.ref_pb2.LibraryPath | None = ...,
+        prerefine_mixins: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        generator: Global___Generator | None = ...,
+        is_abstract: builtins.bool = ...,
+        is_mixin: builtins.bool = ...,
+        default_refinement: edgir.ref_pb2.LibraryPath | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+        description: collections.abc.Iterable[Global___StringDescriptionElement] | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "default_refinement",
+            b"default_refinement",
+            "generator",
+            b"generator",
+            "meta",
+            b"meta",
+            "prerefine_class",
+            b"prerefine_class",
+            "self_class",
+            b"self_class",
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "blocks",
+            b"blocks",
+            "constraints",
+            b"constraints",
+            "default_refinement",
+            b"default_refinement",
+            "description",
+            b"description",
+            "generator",
+            b"generator",
+            "is_abstract",
+            b"is_abstract",
+            "is_mixin",
+            b"is_mixin",
+            "links",
+            b"links",
+            "meta",
+            b"meta",
+            "param_defaults",
+            b"param_defaults",
+            "params",
+            b"params",
+            "ports",
+            b"ports",
+            "prerefine_class",
+            b"prerefine_class",
+            "prerefine_mixins",
+            b"prerefine_mixins",
+            "self_class",
+            b"self_class",
+            "super_superclasses",
+            b"super_superclasses",
+            "superclasses",
+            b"superclasses",
+        ],
+    ) -> None: ...
 
-    def __init__(self, *, params: collections.abc.Iterable[Global___NamedValInit] | None=..., param_defaults: collections.abc.Mapping[builtins.str, edgir.expr_pb2.ValueExpr] | None=..., ports: collections.abc.Iterable[Global___NamedPortLike] | None=..., blocks: collections.abc.Iterable[Global___NamedBlockLike] | None=..., links: collections.abc.Iterable[Global___NamedLinkLike] | None=..., constraints: collections.abc.Iterable[Global___NamedValueExpr] | None=..., self_class: edgir.ref_pb2.LibraryPath | None=..., superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., prerefine_class: edgir.ref_pb2.LibraryPath | None=..., prerefine_mixins: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., generator: Global___Generator | None=..., is_abstract: builtins.bool=..., is_mixin: builtins.bool=..., default_refinement: edgir.ref_pb2.LibraryPath | None=..., meta: edgir.common_pb2.Metadata | None=..., description: collections.abc.Iterable[Global___StringDescriptionElement] | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['default_refinement', b'default_refinement', 'generator', b'generator', 'meta', b'meta', 'prerefine_class', b'prerefine_class', 'self_class', b'self_class']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['blocks', b'blocks', 'constraints', b'constraints', 'default_refinement', b'default_refinement', 'description', b'description', 'generator', b'generator', 'is_abstract', b'is_abstract', 'is_mixin', b'is_mixin', 'links', b'links', 'meta', b'meta', 'param_defaults', b'param_defaults', 'params', b'params', 'ports', b'ports', 'prerefine_class', b'prerefine_class', 'prerefine_mixins', b'prerefine_mixins', 'self_class', b'self_class', 'super_superclasses', b'super_superclasses', 'superclasses', b'superclasses']) -> None:
-        ...
 Global___HierarchyBlock: typing_extensions.TypeAlias = HierarchyBlock
 
 @typing.final
@@ -446,16 +507,16 @@ class Generator(google.protobuf.message.Message):
     REQUIRED_PARAMS_FIELD_NUMBER: builtins.int
 
     @property
-    def required_params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LocalPath]:
+    def required_params(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LocalPath]:
         """Parameters that must be defined for the generator to fire.
         These parameters are the only ones accessible to the generator.
         """
 
-    def __init__(self, *, required_params: collections.abc.Iterable[edgir.ref_pb2.LocalPath] | None=...) -> None:
-        ...
+    def __init__(self, *, required_params: collections.abc.Iterable[edgir.ref_pb2.LocalPath] | None = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["required_params", b"required_params"]) -> None: ...
 
-    def ClearField(self, field_name: typing.Literal['required_params', b'required_params']) -> None:
-        ...
 Global___Generator: typing_extensions.TypeAlias = Generator
 
 @typing.final
@@ -465,21 +526,20 @@ class BlockLibrary(google.protobuf.message.Message):
     MIXINS_FIELD_NUMBER: builtins.int
 
     @property
-    def base(self) -> edgir.ref_pb2.LibraryPath:
-        ...
-
+    def base(self) -> edgir.ref_pb2.LibraryPath: ...
     @property
-    def mixins(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
-        ...
+    def mixins(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]: ...
+    def __init__(
+        self,
+        *,
+        base: edgir.ref_pb2.LibraryPath | None = ...,
+        mixins: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["base", b"base"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["base", b"base", "mixins", b"mixins"]) -> None: ...
 
-    def __init__(self, *, base: edgir.ref_pb2.LibraryPath | None=..., mixins: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['base', b'base']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['base', b'base', 'mixins', b'mixins']) -> None:
-        ...
 Global___BlockLibrary: typing_extensions.TypeAlias = BlockLibrary
 
 @typing.final
@@ -490,28 +550,36 @@ class BlockLike(google.protobuf.message.Message):
     HIERARCHY_FIELD_NUMBER: builtins.int
 
     @property
-    def undefined(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def undefined(self) -> edgir.common_pb2.Empty: ...
     @property
-    def lib_elem(self) -> Global___BlockLibrary:
-        ...
-
+    def lib_elem(self) -> Global___BlockLibrary: ...
     @property
     def hierarchy(self) -> Global___HierarchyBlock:
         """* not allowed w/in the library"""
 
-    def __init__(self, *, undefined: edgir.common_pb2.Empty | None=..., lib_elem: Global___BlockLibrary | None=..., hierarchy: Global___HierarchyBlock | None=...) -> None:
-        ...
+    def __init__(
+        self,
+        *,
+        undefined: edgir.common_pb2.Empty | None = ...,
+        lib_elem: Global___BlockLibrary | None = ...,
+        hierarchy: Global___HierarchyBlock | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "hierarchy", b"hierarchy", "lib_elem", b"lib_elem", "type", b"type", "undefined", b"undefined"
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "hierarchy", b"hierarchy", "lib_elem", b"lib_elem", "type", b"type", "undefined", b"undefined"
+        ],
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["type", b"type"]
+    ) -> typing.Literal["undefined", "lib_elem", "hierarchy"] | None: ...
 
-    def HasField(self, field_name: typing.Literal['hierarchy', b'hierarchy', 'lib_elem', b'lib_elem', 'type', b'type', 'undefined', b'undefined']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['hierarchy', b'hierarchy', 'lib_elem', b'lib_elem', 'type', b'type', 'undefined', b'undefined']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['type', b'type']) -> typing.Literal['undefined', 'lib_elem', 'hierarchy'] | None:
-        ...
 Global___BlockLike: typing_extensions.TypeAlias = BlockLike
 
 @typing.final
@@ -528,31 +596,27 @@ class Link(google.protobuf.message.Message):
     DESCRIPTION_FIELD_NUMBER: builtins.int
 
     @property
-    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]:
-        ...
-
+    def params(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValInit]: ...
     @property
-    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]:
-        ...
-
+    def ports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedPortLike]: ...
     @property
-    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]:
-        ...
-
+    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]: ...
     @property
-    def constraints(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
-        ...
-
+    def constraints(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]: ...
     @property
-    def self_class(self) -> edgir.ref_pb2.LibraryPath:
-        ...
-
+    def self_class(self) -> edgir.ref_pb2.LibraryPath: ...
     @property
-    def superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """superclasses, may be empty"""
 
     @property
-    def super_superclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+    def super_superclasses(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
         """all (recursive) superclasses above superclasses"""
 
     @property
@@ -560,17 +624,47 @@ class Link(google.protobuf.message.Message):
         """TODO: this provides type hierarchy data only, inheritance semantics are currently undefined"""
 
     @property
-    def description(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___StringDescriptionElement]:
-        ...
+    def description(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___StringDescriptionElement]: ...
+    def __init__(
+        self,
+        *,
+        params: collections.abc.Iterable[Global___NamedValInit] | None = ...,
+        ports: collections.abc.Iterable[Global___NamedPortLike] | None = ...,
+        links: collections.abc.Iterable[Global___NamedLinkLike] | None = ...,
+        constraints: collections.abc.Iterable[Global___NamedValueExpr] | None = ...,
+        self_class: edgir.ref_pb2.LibraryPath | None = ...,
+        superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+        description: collections.abc.Iterable[Global___StringDescriptionElement] | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["meta", b"meta", "self_class", b"self_class"]) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "constraints",
+            b"constraints",
+            "description",
+            b"description",
+            "links",
+            b"links",
+            "meta",
+            b"meta",
+            "params",
+            b"params",
+            "ports",
+            b"ports",
+            "self_class",
+            b"self_class",
+            "super_superclasses",
+            b"super_superclasses",
+            "superclasses",
+            b"superclasses",
+        ],
+    ) -> None: ...
 
-    def __init__(self, *, params: collections.abc.Iterable[Global___NamedValInit] | None=..., ports: collections.abc.Iterable[Global___NamedPortLike] | None=..., links: collections.abc.Iterable[Global___NamedLinkLike] | None=..., constraints: collections.abc.Iterable[Global___NamedValueExpr] | None=..., self_class: edgir.ref_pb2.LibraryPath | None=..., superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., super_superclasses: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=..., meta: edgir.common_pb2.Metadata | None=..., description: collections.abc.Iterable[Global___StringDescriptionElement] | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['meta', b'meta', 'self_class', b'self_class']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['constraints', b'constraints', 'description', b'description', 'links', b'links', 'meta', b'meta', 'params', b'params', 'ports', b'ports', 'self_class', b'self_class', 'super_superclasses', b'super_superclasses', 'superclasses', b'superclasses']) -> None:
-        ...
 Global___Link: typing_extensions.TypeAlias = Link
 
 @typing.final
@@ -595,25 +689,41 @@ class LinkArray(google.protobuf.message.Message):
         """
 
     @property
-    def constraints(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
+    def constraints(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedValueExpr]:
         """includes all exported constraints to map link ports to my ports"""
 
     @property
-    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]:
-        ...
-
+    def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___NamedLinkLike]: ...
     @property
-    def meta(self) -> edgir.common_pb2.Metadata:
-        ...
+    def meta(self) -> edgir.common_pb2.Metadata: ...
+    def __init__(
+        self,
+        *,
+        self_class: edgir.ref_pb2.LibraryPath | None = ...,
+        ports: collections.abc.Iterable[Global___NamedPortLike] | None = ...,
+        constraints: collections.abc.Iterable[Global___NamedValueExpr] | None = ...,
+        links: collections.abc.Iterable[Global___NamedLinkLike] | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["meta", b"meta", "self_class", b"self_class"]) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "constraints",
+            b"constraints",
+            "links",
+            b"links",
+            "meta",
+            b"meta",
+            "ports",
+            b"ports",
+            "self_class",
+            b"self_class",
+        ],
+    ) -> None: ...
 
-    def __init__(self, *, self_class: edgir.ref_pb2.LibraryPath | None=..., ports: collections.abc.Iterable[Global___NamedPortLike] | None=..., constraints: collections.abc.Iterable[Global___NamedValueExpr] | None=..., links: collections.abc.Iterable[Global___NamedLinkLike] | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['meta', b'meta', 'self_class', b'self_class']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['constraints', b'constraints', 'links', b'links', 'meta', b'meta', 'ports', b'ports', 'self_class', b'self_class']) -> None:
-        ...
 Global___LinkArray: typing_extensions.TypeAlias = LinkArray
 
 @typing.final
@@ -625,30 +735,37 @@ class LinkLike(google.protobuf.message.Message):
     ARRAY_FIELD_NUMBER: builtins.int
 
     @property
-    def undefined(self) -> edgir.common_pb2.Empty:
-        ...
-
+    def undefined(self) -> edgir.common_pb2.Empty: ...
     @property
-    def lib_elem(self) -> edgir.ref_pb2.LibraryPath:
-        ...
-
+    def lib_elem(self) -> edgir.ref_pb2.LibraryPath: ...
     @property
     def link(self) -> Global___Link:
         """* not allowed w/in the library"""
 
     @property
-    def array(self) -> Global___LinkArray:
-        ...
+    def array(self) -> Global___LinkArray: ...
+    def __init__(
+        self,
+        *,
+        undefined: edgir.common_pb2.Empty | None = ...,
+        lib_elem: edgir.ref_pb2.LibraryPath | None = ...,
+        link: Global___Link | None = ...,
+        array: Global___LinkArray | None = ...,
+    ) -> None: ...
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "array", b"array", "lib_elem", b"lib_elem", "link", b"link", "type", b"type", "undefined", b"undefined"
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "array", b"array", "lib_elem", b"lib_elem", "link", b"link", "type", b"type", "undefined", b"undefined"
+        ],
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["type", b"type"]
+    ) -> typing.Literal["undefined", "lib_elem", "link", "array"] | None: ...
 
-    def __init__(self, *, undefined: edgir.common_pb2.Empty | None=..., lib_elem: edgir.ref_pb2.LibraryPath | None=..., link: Global___Link | None=..., array: Global___LinkArray | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['array', b'array', 'lib_elem', b'lib_elem', 'link', b'link', 'type', b'type', 'undefined', b'undefined']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['array', b'array', 'lib_elem', b'lib_elem', 'link', b'link', 'type', b'type', 'undefined', b'undefined']) -> None:
-        ...
-
-    def WhichOneof(self, oneof_group: typing.Literal['type', b'type']) -> typing.Literal['undefined', 'lib_elem', 'link', 'array'] | None:
-        ...
 Global___LinkLike: typing_extensions.TypeAlias = LinkLike

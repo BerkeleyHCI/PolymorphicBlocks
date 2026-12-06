@@ -6,6 +6,7 @@ Interface to the HDL (eg, library fetch) is not included here.
 
 This no longer uses gRPC to avoid complexity of sockets.
 """
+
 import builtins
 import collections.abc
 from .. import edgir
@@ -15,6 +16,7 @@ import google.protobuf.internal.containers
 import google.protobuf.message
 import sys
 import typing
+
 if sys.version_info >= (3, 10):
     import typing as typing_extensions
 else:
@@ -29,24 +31,29 @@ class ErrorRecord(google.protobuf.message.Message):
     NAME_FIELD_NUMBER: builtins.int
     DETAILS_FIELD_NUMBER: builtins.int
     kind: builtins.str
-    'kind of error, eg failed to generate'
+    "kind of error, eg failed to generate"
     name: builtins.str
-    'constraint name / short description'
+    "constraint name / short description"
     details: builtins.str
-    'longer description, optional'
+    "longer description, optional"
 
     @property
     def path(self) -> edgir.ref_pb2.LocalPath:
         """link / block / port, cannot be the constraint"""
 
-    def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., kind: builtins.str=..., name: builtins.str=..., details: builtins.str=...) -> None:
-        ...
+    def __init__(
+        self,
+        *,
+        path: edgir.ref_pb2.LocalPath | None = ...,
+        kind: builtins.str = ...,
+        name: builtins.str = ...,
+        details: builtins.str = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["path", b"path"]) -> builtins.bool: ...
+    def ClearField(
+        self, field_name: typing.Literal["details", b"details", "kind", b"kind", "name", b"name", "path", b"path"]
+    ) -> None: ...
 
-    def HasField(self, field_name: typing.Literal['path', b'path']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['details', b'details', 'kind', b'kind', 'name', b'name', 'path', b'path']) -> None:
-        ...
 Global___ErrorRecord: typing_extensions.TypeAlias = ErrorRecord
 
 @typing.final
@@ -56,21 +63,17 @@ class CompilerRequest(google.protobuf.message.Message):
     REFINEMENTS_FIELD_NUMBER: builtins.int
 
     @property
-    def design(self) -> edgir.schema_pb2.Design:
-        ...
-
+    def design(self) -> edgir.schema_pb2.Design: ...
     @property
-    def refinements(self) -> edgrpc.hdl_pb2.Refinements:
-        ...
+    def refinements(self) -> edgrpc.hdl_pb2.Refinements: ...
+    def __init__(
+        self, *, design: edgir.schema_pb2.Design | None = ..., refinements: edgrpc.hdl_pb2.Refinements | None = ...
+    ) -> None: ...
+    def HasField(
+        self, field_name: typing.Literal["design", b"design", "refinements", b"refinements"]
+    ) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["design", b"design", "refinements", b"refinements"]) -> None: ...
 
-    def __init__(self, *, design: edgir.schema_pb2.Design | None=..., refinements: edgrpc.hdl_pb2.Refinements | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['design', b'design', 'refinements', b'refinements']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['design', b'design', 'refinements', b'refinements']) -> None:
-        ...
 Global___CompilerRequest: typing_extensions.TypeAlias = CompilerRequest
 
 @typing.final
@@ -84,72 +87,68 @@ class CompilerResult(google.protobuf.message.Message):
         VALUE_FIELD_NUMBER: builtins.int
 
         @property
-        def path(self) -> edgir.ref_pb2.LocalPath:
-            ...
-
+        def path(self) -> edgir.ref_pb2.LocalPath: ...
         @property
-        def value(self) -> edgir.lit_pb2.ValueLit:
-            ...
-
-        def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., value: edgir.lit_pb2.ValueLit | None=...) -> None:
-            ...
-
-        def HasField(self, field_name: typing.Literal['path', b'path', 'value', b'value']) -> builtins.bool:
-            ...
-
-        def ClearField(self, field_name: typing.Literal['path', b'path', 'value', b'value']) -> None:
-            ...
+        def value(self) -> edgir.lit_pb2.ValueLit: ...
+        def __init__(
+            self, *, path: edgir.ref_pb2.LocalPath | None = ..., value: edgir.lit_pb2.ValueLit | None = ...
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["path", b"path", "value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["path", b"path", "value", b"value"]) -> None: ...
 
     @typing.final
     class Connection(google.protobuf.message.Message):
         """from block ports to fully resolved (bypassing exports) links, including inner ports"""
+
         DESCRIPTOR: google.protobuf.descriptor.Descriptor
         BLOCK_PORT_FIELD_NUMBER: builtins.int
         LINK_PORT_FIELD_NUMBER: builtins.int
 
         @property
-        def block_port(self) -> edgir.ref_pb2.LocalPath:
-            ...
-
+        def block_port(self) -> edgir.ref_pb2.LocalPath: ...
         @property
-        def link_port(self) -> edgir.ref_pb2.LocalPath:
-            ...
+        def link_port(self) -> edgir.ref_pb2.LocalPath: ...
+        def __init__(
+            self, *, block_port: edgir.ref_pb2.LocalPath | None = ..., link_port: edgir.ref_pb2.LocalPath | None = ...
+        ) -> None: ...
+        def HasField(
+            self, field_name: typing.Literal["block_port", b"block_port", "link_port", b"link_port"]
+        ) -> builtins.bool: ...
+        def ClearField(
+            self, field_name: typing.Literal["block_port", b"block_port", "link_port", b"link_port"]
+        ) -> None: ...
 
-        def __init__(self, *, block_port: edgir.ref_pb2.LocalPath | None=..., link_port: edgir.ref_pb2.LocalPath | None=...) -> None:
-            ...
-
-        def HasField(self, field_name: typing.Literal['block_port', b'block_port', 'link_port', b'link_port']) -> builtins.bool:
-            ...
-
-        def ClearField(self, field_name: typing.Literal['block_port', b'block_port', 'link_port', b'link_port']) -> None:
-            ...
     DESIGN_FIELD_NUMBER: builtins.int
     ERRORS_FIELD_NUMBER: builtins.int
     SOLVEDVALUES_FIELD_NUMBER: builtins.int
     CONNECTIONS_FIELD_NUMBER: builtins.int
 
     @property
-    def design(self) -> edgir.schema_pb2.Design:
-        ...
-
+    def design(self) -> edgir.schema_pb2.Design: ...
     @property
-    def errors(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ErrorRecord]:
-        ...
-
+    def errors(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ErrorRecord]: ...
     @property
-    def solvedValues(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___CompilerResult.Value]:
-        ...
-
+    def solvedValues(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___CompilerResult.Value]: ...
     @property
-    def connections(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___CompilerResult.Connection]:
-        ...
+    def connections(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___CompilerResult.Connection]: ...
+    def __init__(
+        self,
+        *,
+        design: edgir.schema_pb2.Design | None = ...,
+        errors: collections.abc.Iterable[Global___ErrorRecord] | None = ...,
+        solvedValues: collections.abc.Iterable[Global___CompilerResult.Value] | None = ...,
+        connections: collections.abc.Iterable[Global___CompilerResult.Connection] | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["design", b"design"]) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "connections", b"connections", "design", b"design", "errors", b"errors", "solvedValues", b"solvedValues"
+        ],
+    ) -> None: ...
 
-    def __init__(self, *, design: edgir.schema_pb2.Design | None=..., errors: collections.abc.Iterable[Global___ErrorRecord] | None=..., solvedValues: collections.abc.Iterable[Global___CompilerResult.Value] | None=..., connections: collections.abc.Iterable[Global___CompilerResult.Connection] | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['design', b'design']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['connections', b'connections', 'design', b'design', 'errors', b'errors', 'solvedValues', b'solvedValues']) -> None:
-        ...
 Global___CompilerResult: typing_extensions.TypeAlias = CompilerResult

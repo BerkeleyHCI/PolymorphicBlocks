@@ -8,6 +8,7 @@ Package : edg.schema
 These types contain the highest level data structures we use to
 describe sets of blocks, ports, and links.
 """
+
 import builtins
 import collections.abc
 from .. import edgir
@@ -16,6 +17,7 @@ import google.protobuf.internal.containers
 import google.protobuf.message
 import sys
 import typing
+
 if sys.version_info >= (3, 10):
     import typing as typing_extensions
 else:
@@ -34,11 +36,13 @@ class Library(google.protobuf.message.Message):
     or definitional conflicts. This means that we can shuffle around partial
     libraries, for merging, modification, etc..
     """
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     @typing.final
     class NS(google.protobuf.message.Message):
         """* Library Namespace, avoiding collision w/ edg.name.Namespace"""
+
         DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
         @typing.final
@@ -50,32 +54,54 @@ class Library(google.protobuf.message.Message):
             NAMESPACE_FIELD_NUMBER: builtins.int
 
             @property
-            def port(self) -> edgir.elem_pb2.Port:
-                ...
-
+            def port(self) -> edgir.elem_pb2.Port: ...
             @property
-            def hierarchy_block(self) -> edgir.elem_pb2.HierarchyBlock:
-                ...
-
+            def hierarchy_block(self) -> edgir.elem_pb2.HierarchyBlock: ...
             @property
-            def link(self) -> edgir.elem_pb2.Link:
-                ...
-
+            def link(self) -> edgir.elem_pb2.Link: ...
             @property
-            def namespace(self) -> Global___Library.NS:
-                ...
-
-            def __init__(self, *, port: edgir.elem_pb2.Port | None=..., hierarchy_block: edgir.elem_pb2.HierarchyBlock | None=..., link: edgir.elem_pb2.Link | None=..., namespace: Global___Library.NS | None=...) -> None:
-                ...
-
-            def HasField(self, field_name: typing.Literal['hierarchy_block', b'hierarchy_block', 'link', b'link', 'namespace', b'namespace', 'port', b'port', 'type', b'type']) -> builtins.bool:
-                ...
-
-            def ClearField(self, field_name: typing.Literal['hierarchy_block', b'hierarchy_block', 'link', b'link', 'namespace', b'namespace', 'port', b'port', 'type', b'type']) -> None:
-                ...
-
-            def WhichOneof(self, oneof_group: typing.Literal['type', b'type']) -> typing.Literal['port', 'hierarchy_block', 'link', 'namespace'] | None:
-                ...
+            def namespace(self) -> Global___Library.NS: ...
+            def __init__(
+                self,
+                *,
+                port: edgir.elem_pb2.Port | None = ...,
+                hierarchy_block: edgir.elem_pb2.HierarchyBlock | None = ...,
+                link: edgir.elem_pb2.Link | None = ...,
+                namespace: Global___Library.NS | None = ...,
+            ) -> None: ...
+            def HasField(
+                self,
+                field_name: typing.Literal[
+                    "hierarchy_block",
+                    b"hierarchy_block",
+                    "link",
+                    b"link",
+                    "namespace",
+                    b"namespace",
+                    "port",
+                    b"port",
+                    "type",
+                    b"type",
+                ],
+            ) -> builtins.bool: ...
+            def ClearField(
+                self,
+                field_name: typing.Literal[
+                    "hierarchy_block",
+                    b"hierarchy_block",
+                    "link",
+                    b"link",
+                    "namespace",
+                    b"namespace",
+                    "port",
+                    b"port",
+                    "type",
+                    b"type",
+                ],
+            ) -> None: ...
+            def WhichOneof(
+                self, oneof_group: typing.Literal["type", b"type"]
+            ) -> typing.Literal["port", "hierarchy_block", "link", "namespace"] | None: ...
 
         @typing.final
         class MembersEntry(google.protobuf.message.Message):
@@ -85,77 +111,65 @@ class Library(google.protobuf.message.Message):
             key: builtins.str
 
             @property
-            def value(self) -> Global___Library.NS.Val:
-                ...
+            def value(self) -> Global___Library.NS.Val: ...
+            def __init__(self, *, key: builtins.str = ..., value: Global___Library.NS.Val | None = ...) -> None: ...
+            def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+            def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
-            def __init__(self, *, key: builtins.str=..., value: Global___Library.NS.Val | None=...) -> None:
-                ...
-
-            def HasField(self, field_name: typing.Literal['value', b'value']) -> builtins.bool:
-                ...
-
-            def ClearField(self, field_name: typing.Literal['key', b'key', 'value', b'value']) -> None:
-                ...
         MEMBERS_FIELD_NUMBER: builtins.int
 
         @property
-        def members(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, Global___Library.NS.Val]:
-            ...
-
-        def __init__(self, *, members: collections.abc.Mapping[builtins.str, Global___Library.NS.Val] | None=...) -> None:
-            ...
-
-        def ClearField(self, field_name: typing.Literal['members', b'members']) -> None:
-            ...
+        def members(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, Global___Library.NS.Val]: ...
+        def __init__(
+            self, *, members: collections.abc.Mapping[builtins.str, Global___Library.NS.Val] | None = ...
+        ) -> None: ...
+        def ClearField(self, field_name: typing.Literal["members", b"members"]) -> None: ...
 
     @typing.final
     class LibIdent(google.protobuf.message.Message):
         """* How we identify a library within a set. Will probably
         evolve to capture more metadata.
         """
+
         DESCRIPTOR: google.protobuf.descriptor.Descriptor
         NAME_FIELD_NUMBER: builtins.int
         name: builtins.str
 
-        def __init__(self, *, name: builtins.str=...) -> None:
-            ...
+        def __init__(self, *, name: builtins.str = ...) -> None: ...
+        def ClearField(self, field_name: typing.Literal["name", b"name"]) -> None: ...
 
-        def ClearField(self, field_name: typing.Literal['name', b'name']) -> None:
-            ...
     ID_FIELD_NUMBER: builtins.int
     IMPORTS_FIELD_NUMBER: builtins.int
     ROOT_FIELD_NUMBER: builtins.int
     META_FIELD_NUMBER: builtins.int
 
     @property
-    def id(self) -> Global___Library.LibIdent:
-        ...
-
+    def id(self) -> Global___Library.LibIdent: ...
     @property
-    def imports(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
-        ...
-
+    def imports(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]: ...
     @property
-    def root(self) -> Global___Library.NS:
-        ...
-
+    def root(self) -> Global___Library.NS: ...
     @property
-    def meta(self) -> edgir.common_pb2.Metadata:
-        ...
+    def meta(self) -> edgir.common_pb2.Metadata: ...
+    def __init__(
+        self,
+        *,
+        id: Global___Library.LibIdent | None = ...,
+        imports: collections.abc.Iterable[builtins.str] | None = ...,
+        root: Global___Library.NS | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["id", b"id", "meta", b"meta", "root", b"root"]) -> builtins.bool: ...
+    def ClearField(
+        self, field_name: typing.Literal["id", b"id", "imports", b"imports", "meta", b"meta", "root", b"root"]
+    ) -> None: ...
 
-    def __init__(self, *, id: Global___Library.LibIdent | None=..., imports: collections.abc.Iterable[builtins.str] | None=..., root: Global___Library.NS | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
-        ...
-
-    def HasField(self, field_name: typing.Literal['id', b'id', 'meta', b'meta', 'root', b'root']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['id', b'id', 'imports', b'imports', 'meta', b'meta', 'root', b'root']) -> None:
-        ...
 Global___Library: typing_extensions.TypeAlias = Library
 
 @typing.final
 class Design(google.protobuf.message.Message):
     """* This is a Design for an embedded system at some level of abstraction."""
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
     CONTENTS_FIELD_NUMBER: builtins.int
 
@@ -163,12 +177,8 @@ class Design(google.protobuf.message.Message):
     def contents(self) -> edgir.elem_pb2.HierarchyBlock:
         """* Delegate the actual contents of the design to a hierarchy block, for which ports are ignored"""
 
-    def __init__(self, *, contents: edgir.elem_pb2.HierarchyBlock | None=...) -> None:
-        ...
+    def __init__(self, *, contents: edgir.elem_pb2.HierarchyBlock | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["contents", b"contents"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["contents", b"contents"]) -> None: ...
 
-    def HasField(self, field_name: typing.Literal['contents', b'contents']) -> builtins.bool:
-        ...
-
-    def ClearField(self, field_name: typing.Literal['contents', b'contents']) -> None:
-        ...
 Global___Design: typing_extensions.TypeAlias = Design
