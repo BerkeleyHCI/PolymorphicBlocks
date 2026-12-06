@@ -63,7 +63,7 @@ class Keyboard(SimpleBoardTop):
                 (Switch, KailhSocket),
             ])
 
-compile_board_inplace(Keyboard)
+compile_board(Keyboard)
 ```
 
 The system:
