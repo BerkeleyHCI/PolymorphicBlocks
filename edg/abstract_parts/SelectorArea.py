@@ -1,4 +1,5 @@
 import warnings
+from functools import cached_property
 from typing import Any
 
 from typing_extensions import override
@@ -54,12 +55,14 @@ class PartsTableAreaSelector(PartsTableFootprintFilter, SelectorArea):
         if self.get(self.footprint_area) != Range.all():
             warnings.warn(f"footprint_area replaced with filter_area", DeprecationWarning)
 
+    @cached_property  # avoid recomputing for every row
+    def _row_filter_area(self) -> Range:
+        return self.get(self.filter_area).intersect(self.get(self.footprint_area))
+
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
-        area = self.get(self.filter_area).intersect(self.get(self.footprint_area))
-        return super()._row_filter(row) and (
-            Range.exact(FootprintDataTable.area_of(row[self.KICAD_FOOTPRINT])).fuzzy_in(area)
-        )
+        area = self._row_filter_area
+        return super()._row_filter(row) and (FootprintDataTable.area_of(row[self.KICAD_FOOTPRINT]) in area)
 
     @classmethod
     def _row_area(cls, row: PartsTableRow) -> float:

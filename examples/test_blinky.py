@@ -722,11 +722,11 @@ class BlinkyTestCase(unittest.TestCase):
 
     def test_design_incomplete(self) -> None:
         with self.assertRaises(CompilerCheckError):
-            compile_board_inplace(TestBlinkyIncomplete, False)
+            run_test_board(TestBlinkyIncomplete)
 
     def test_design_invalid(self) -> None:
         with self.assertRaises(CompilerCheckError):
-            compile_board_inplace(TestBlinkyInvalid, False)
+            run_test_board(TestBlinkyInvalid)
 
     def test_design_regulated(self) -> None:
         run_test_board(TestBlinkyRegulated)

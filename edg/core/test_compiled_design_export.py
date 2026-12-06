@@ -40,3 +40,38 @@ class CompiledDesignExportTestCase(unittest.TestCase):
         result = CompiledDesignExportTransform(compiled).transform()
         self.assertIn("overassign", cast(str, result.params["overassign_float"].error))
         self.assertEqual(result.params["overassign_float"].value, None)
+
+    def test_prettify_json(self) -> None:
+        TEST_STR = """\
+            "led": {
+              "params": {
+                "input_thresholds": {
+                  "type": "range",
+                  "value": [
+                    0.800000011920929,
+                    2.0
+                  ],
+                  "doc": "test"
+                },
+                "output_thresholds": {
+                  "type": "range",
+                  "value": [
+                    0.0,
+                    3.134999990463257
+                  ]
+                },
+                "pullup_capable": {
+                  "type": "boolean",
+                  "value": true
+                },
+              },
+            },"""
+        EXPECTED_STR = """\
+            "led": {
+              "params": {
+                "input_thresholds": { "type": "range", "value": [0.800000011920929, 2.0], "doc": "test" },
+                "output_thresholds": { "type": "range", "value": [0.0, 3.134999990463257] },
+                "pullup_capable": { "type": "boolean", "value": true },
+              },
+            },"""
+        self.assertEqual(CompiledDesignExportTransform.prettify_serialized_json(TEST_STR), EXPECTED_STR)

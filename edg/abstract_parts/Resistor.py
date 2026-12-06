@@ -125,10 +125,10 @@ class TableResistor(PartsTableSelector, Resistor):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            super()._row_filter(row)
-            and row[self.RESISTANCE].fuzzy_in(self.get(self.resistance))
+            row[self.RESISTANCE].fuzzy_in(self.get(self.resistance))
             and self.get(self.power).fuzzy_in(row[self.POWER_RATING])
             and self.get(self.voltage).fuzzy_in(row[self.VOLTAGE_RATING])
+            and super()._row_filter(row)
         )
 
     @override

@@ -113,14 +113,14 @@ class BlinkyExample(SimpleBoardTop):
 
 
 if __name__ == "__main__":
-    compile_board_inplace(BlinkyExample)
+    compile_board(BlinkyExample)
 ```
 
 - `from edg import *` brings in the base classes for circuit construction, like `SimpleBoardTop`.
 - `class BlinkyExample` contains the (top-level) circuit you're going to build, and it extends the top-level block base class `SimpleBoardTop`.
   It's empty for now, but we'll fill it in the next section.
   - `SimpleBoardTop` provides some default component mappings and relaxes some strict constraints that do not matter for maker-type boards.
-- `compile_board_inplace(...)` invokes the circuit generator given the top-level design (`BlinkyExample`).
+- `compile_board(...)` invokes the circuit generator given the top-level design (`BlinkyExample`).
   This is the starting point that allows the file to run as a Python script, and you can treat it as magic.
 
 Try building the example now.

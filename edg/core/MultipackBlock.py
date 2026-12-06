@@ -7,7 +7,7 @@ from deprecated import deprecated
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import InitParamBinding
+from .Binding import InitParamBinding, ParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
@@ -226,9 +226,13 @@ class MultipackBlock(Block):
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
-            assert type(self_param) == type(packed_param), "packed_assign parameters must be of the same type"
-            block_parent = packed_param._context
-            assert isinstance(block_parent, Block)
+            if type(self_param) != type(packed_param):
+                raise BlockDefinitionError(type(self), "parameters must be of the same type")
+            if not isinstance(packed_param.binding, ParamBinding):
+                raise BlockDefinitionError(type(self), "packed_param must be a direct Parameter(...)")
+            block_parent = packed_param.binding.parent
+            if not isinstance(block_parent, Block):
+                raise BlockDefinitionError(type(self), "packed_param must be a Block Parameter")
             self._packed_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParamArray):
             assert isinstance(self_param, ArrayExpr), "can only assign array expr from packed param array"
@@ -241,14 +245,19 @@ class MultipackBlock(Block):
 
     @overload
     def PackedParameter(self, packed_param: PackedParamType) -> PackedParamType: ...
+
     @overload
     def PackedParameter(self, packed_param: PackedBlockParamArray[BoolExpr]) -> ArrayBoolExpr: ...
+
     @overload
     def PackedParameter(self, packed_param: PackedBlockParamArray[IntExpr]) -> ArrayIntExpr: ...
+
     @overload
     def PackedParameter(self, packed_param: PackedBlockParamArray[FloatExpr]) -> ArrayFloatExpr: ...
+
     @overload
     def PackedParameter(self, packed_param: PackedBlockParamArray[RangeExpr]) -> ArrayRangeExpr: ...
+
     @overload
     def PackedParameter(self, packed_param: PackedBlockParamArray[StringExpr]) -> ArrayStringExpr: ...
 
@@ -274,9 +283,13 @@ class MultipackBlock(Block):
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
-            assert type(packed_param) == type(self_param), "unpacked_assign parameters must be of the same type"
-            block_parent = packed_param._context
-            assert isinstance(block_parent, Block)
+            if type(packed_param) != type(self_param):
+                raise BlockDefinitionError(type(self), "parameters must be of the same type")
+            if not isinstance(packed_param.binding, ParamBinding):
+                raise BlockDefinitionError(type(self), "packed_param must be a direct Parameter(...)")
+            block_parent = packed_param.binding.parent
+            if not isinstance(block_parent, Block):
+                raise BlockDefinitionError(type(self), "packed_param must be a Block Parameter")
             self._unpacked_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParam):
             assert type(packed_param.param) == type(self_param), "unpacked_assign parameters must be of the same type"
