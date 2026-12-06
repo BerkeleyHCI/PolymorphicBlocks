@@ -57,9 +57,7 @@ class PartsTableAreaSelector(PartsTableFootprintFilter, SelectorArea):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         area = self.get(self.filter_area).intersect(self.get(self.footprint_area))
-        return super()._row_filter(row) and (
-            Range.exact(FootprintDataTable.area_of(row[self.KICAD_FOOTPRINT])).fuzzy_in(area)
-        )
+        return super()._row_filter(row) and (FootprintDataTable.area_of(row[self.KICAD_FOOTPRINT]) in area)
 
     @classmethod
     def _row_area(cls, row: PartsTableRow) -> float:
