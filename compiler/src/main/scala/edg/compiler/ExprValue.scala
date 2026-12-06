@@ -114,13 +114,8 @@ object RangeValue {
 }
 
 case class RangeValue(lower: Float, upper: Float) extends RangeType {
-  require(lower <= upper, s"malformed range ($lower, $upper)")
+  require(lower <= upper, s"malformed range ($lower, $upper)") // catches NaN cases
 
-  override def equals(obj: Any): Boolean = obj match {
-    case RangeValue(other_lower, other_upper) => (lower == other_lower && upper == other_upper) ||
-      (lower.isNaN && upper.isNaN && other_lower.isNaN && other_upper.isNaN) // NaN treated as equal
-    case _ => false
-  }
   override def toLit: lit.ValueLit = Literal.Range(lower, upper)
   override def toStringValue: String = s"($lower, $upper)"
 }
