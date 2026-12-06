@@ -140,7 +140,9 @@ class CompiledDesignExportTransform(
         if meta_docs is not None:
             block_doc = meta_docs.members.node.get("")
             if block_doc is not None:
-                block_doc = block_doc.text_leaf
+                block_doc_str = block_doc.text_leaf
+            else:
+                block_doc_str = None
 
             for param_name, param_value in params_dict.items():
                 if param_name in meta_docs.members.node:
@@ -161,7 +163,7 @@ class CompiledDesignExportTransform(
             cls=self._libpath_to_str(elt.self_class),
             superclasses=[self._libpath_to_str(cls) for cls in elt.superclasses]
             + [self._libpath_to_str(cls) for cls in elt.super_superclasses],
-            doc=block_doc,
+            doc=block_doc_str,
             params=params_dict,
             ports=ports_dict,
             blocks=dict(blocks),
