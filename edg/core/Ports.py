@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import itertools
 from abc import abstractmethod
-from functools import cached_property
+from functools import cached_property, cache
 from typing import Generic, Optional, Dict, Hashable, List
 
 from deprecated import deprecated
@@ -43,7 +43,10 @@ class BasePort(HasMetadata, NamingContainer, metaclass=InitializerContextMeta):
     def __init__(self) -> None:
         """Abstract Base Class for ports"""
         self._parent: Optional[PortParentTypes]  # refined from Optional[Refable] in base LibraryElement
-        self._block_context: Optional["Refable"]  # set by metaclass, as lexical scope available pre-binding
+        # set by metaclass, as lexical scope available pre-binding
+        # None if truly context-independent (empty() only, for now)
+        # TODO: should all unbound Ports be context-independent? they may carry initializers referencing local params
+        self._block_context: Optional["Refable"]
         self._initializer_args: Tuple[Tuple[Any, ...], Dict[str, Any]]  # set by metaclass
         self._block_context = builder._current_block()
 
@@ -130,11 +133,13 @@ class Port(BasePort, Generic[PortLinkType]):
     bridge_type: Optional[Type[PortBridge]] = None
 
     @classmethod
+    @cache
     def empty(cls: Type[SelfType]) -> SelfType:
         """Automatically generated empty constructor, that creates a port with all parameters None."""
         # This is kind of a really nasty hack that overwrites initializers :s
         new_model = cls()
         new_model._clear_initializers()
+        new_model._block_context = None
         return new_model
 
     def __init__(self) -> None:

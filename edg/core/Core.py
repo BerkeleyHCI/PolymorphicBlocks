@@ -193,6 +193,7 @@ class Refable:
 
 class EltPropertiesBase:
     """Base type for properties associated with a particular block, that do not apply to subtypes"""
+
     pass
 
 
