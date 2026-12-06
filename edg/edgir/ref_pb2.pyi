@@ -11,167 +11,150 @@ referencing different elements in a designs or libraries.
 We enforce certain structural properties by having a series of nested
 'steps' that determine the next step in a path reference.
 """
-
-from collections import abc as _abc
-from edgir import common_pb2 as _common_pb2
-from edgir import name_pb2 as _name_pb2
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-from google.protobuf.internal import containers as _containers
-from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
-import builtins as _builtins
+import builtins
+import collections.abc
+from .. import edgir
+import google.protobuf.descriptor
+import google.protobuf.internal.containers
+import google.protobuf.internal.enum_type_wrapper
+import google.protobuf.message
 import sys
-import typing as _typing
-
+import typing
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
 class _Reserved:
-    ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType
+    ValueType = typing.NewType('ValueType', builtins.int)
+    V: typing_extensions.TypeAlias = ValueType
 
-class _ReservedEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Reserved.ValueType], _builtins.type):
-    DESCRIPTOR: _descriptor.EnumDescriptor
+class _ReservedEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_Reserved.ValueType], builtins.type):
+    DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
     UNDEFINED: _Reserved.ValueType
     CONNECTED_LINK: _Reserved.ValueType
-    "* Directions we could move"
+    '* Directions we could move'
     IS_CONNECTED: _Reserved.ValueType
-    "* reserved parameters\n    true implies CONNECTED_LINK resolves; not available on PortArray\n    "
+    '* reserved parameters\n    true implies CONNECTED_LINK resolves; not available on PortArray\n    '
     LENGTH: _Reserved.ValueType
-    " EXISTS = 41;\n    available on PortArray and LinkArray\n    "
+    ' EXISTS = 41;\n    available on PortArray and LinkArray\n    '
     NAME: _Reserved.ValueType
     ELEMENTS: _Reserved.ValueType
-    "available on PortArray and LinkArray, returns a list of string of element names"
+    'available on PortArray and LinkArray, returns a list of string of element names'
     ALLOCATED: _Reserved.ValueType
-    "cannot be used as a generator dependency\n    available on PortArray, returns a list of string of incoming connection names,\n    "
+    'cannot be used as a generator dependency\n    available on PortArray, returns a list of string of incoming connection names,\n    '
 
 class Reserved(_Reserved, metaclass=_ReservedEnumTypeWrapper):
     """* These are reserved terms that we'll end up using in various places.
     I'd rather have these in the block/link/bridges where they're going
     to exist, but that's not possible without polymorphism protibuf doesn't have
     """
-
 UNDEFINED: Reserved.ValueType
 CONNECTED_LINK: Reserved.ValueType
-"* Directions we could move"
+'* Directions we could move'
 IS_CONNECTED: Reserved.ValueType
-"* reserved parameters\ntrue implies CONNECTED_LINK resolves; not available on PortArray\n"
+'* reserved parameters\ntrue implies CONNECTED_LINK resolves; not available on PortArray\n'
 LENGTH: Reserved.ValueType
-" EXISTS = 41;\navailable on PortArray and LinkArray\n"
+' EXISTS = 41;\navailable on PortArray and LinkArray\n'
 NAME: Reserved.ValueType
 ELEMENTS: Reserved.ValueType
-"available on PortArray and LinkArray, returns a list of string of element names"
+'available on PortArray and LinkArray, returns a list of string of element names'
 ALLOCATED: Reserved.ValueType
-"cannot be used as a generator dependency\navailable on PortArray, returns a list of string of incoming connection names,\n"
-Global___Reserved: _TypeAlias = Reserved
+'cannot be used as a generator dependency\navailable on PortArray, returns a list of string of incoming connection names,\n'
+Global___Reserved: typing_extensions.TypeAlias = Reserved
 
-@_typing.final
-class LocalStep(_message.Message):
+@typing.final
+class LocalStep(google.protobuf.message.Message):
     """* This is an actual step you take within the local
     environment.
 
     The directions encode the type of thing we are referencing,
     but to the user all of these look just like local variables
     """
-
-    DESCRIPTOR: _descriptor.Descriptor
-    RESERVED_PARAM_FIELD_NUMBER: _builtins.int
-    ALLOCATE_FIELD_NUMBER: _builtins.int
-    NAME_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    RESERVED_PARAM_FIELD_NUMBER: builtins.int
+    ALLOCATE_FIELD_NUMBER: builtins.int
+    NAME_FIELD_NUMBER: builtins.int
     reserved_param: Global___Reserved.ValueType
-    allocate: _builtins.str
-    "Allocates a new element in an array, valid for arrays only.\n    Empty string means automatically allocated, while a non-empty string is a suggested name.\n    "
-    name: _builtins.str
+    allocate: builtins.str
+    'Allocates a new element in an array, valid for arrays only.\n    Empty string means automatically allocated, while a non-empty string is a suggested name.\n    '
+    name: builtins.str
     "*\n    A local name is what something is called in the context of its parent,\n    whether that parent is a namespace (as in the library) or some other\n    element (as in a design or heirarchy block).\n\n    localNames should have the following properties:\n\n    - First char is a lower case letter\n    - All other chars must be letters, numbers, '-', '<', '>'\n    - lowerCamelCase is preffered, don't use any symbols in the name\n    if possible.\n\n    These are style guidelines, literally any string will work.\n    "
 
-    def __init__(
-        self,
-        *,
-        reserved_param: Global___Reserved.ValueType = ...,
-        allocate: _builtins.str = ...,
-        name: _builtins.str = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "allocate", b"allocate", "name", b"name", "reserved_param", b"reserved_param", "step", b"step"
-    ]
+    def __init__(self, *, reserved_param: Global___Reserved.ValueType=..., allocate: builtins.str=..., name: builtins.str=...) -> None:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "allocate", b"allocate", "name", b"name", "reserved_param", b"reserved_param", "step", b"step"
-    ]
+    def HasField(self, field_name: typing.Literal['allocate', b'allocate', 'name', b'name', 'reserved_param', b'reserved_param', 'step', b'step']) -> builtins.bool:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_step: _TypeAlias = _typing.Literal["reserved_param", "allocate", "name"]
-    _WhichOneofArgType_step: _TypeAlias = _typing.Literal["step", b"step"]
+    def ClearField(self, field_name: typing.Literal['allocate', b'allocate', 'name', b'name', 'reserved_param', b'reserved_param', 'step', b'step']) -> None:
+        ...
 
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_step) -> _WhichOneofReturnType_step | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal['step', b'step']) -> typing.Literal['reserved_param', 'allocate', 'name'] | None:
+        ...
+Global___LocalStep: typing_extensions.TypeAlias = LocalStep
 
-Global___LocalStep: _TypeAlias = LocalStep
-
-@_typing.final
-class LocalPath(_message.Message):
+@typing.final
+class LocalPath(google.protobuf.message.Message):
     """* This is a path from a local context to some other local context.
     To be used as a reference.
     """
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    STEPS_FIELD_NUMBER: builtins.int
+    META_FIELD_NUMBER: builtins.int
 
-    DESCRIPTOR: _descriptor.Descriptor
-    STEPS_FIELD_NUMBER: _builtins.int
-    META_FIELD_NUMBER: _builtins.int
+    @property
+    def steps(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___LocalStep]:
+        ...
 
-    @_builtins.property
-    def steps(self) -> _containers.RepeatedCompositeFieldContainer[Global___LocalStep]: ...
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(
-        self, *, steps: _abc.Iterable[Global___LocalStep] | None = ..., meta: _common_pb2.Metadata | None = ...
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta", "steps", b"steps"]
+    def __init__(self, *, steps: collections.abc.Iterable[Global___LocalStep] | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['meta', b'meta']) -> builtins.bool:
+        ...
 
-Global___LocalPath: _TypeAlias = LocalPath
+    def ClearField(self, field_name: typing.Literal['meta', b'meta', 'steps', b'steps']) -> None:
+        ...
+Global___LocalPath: typing_extensions.TypeAlias = LocalPath
 
-@_typing.final
-class LibraryPath(_message.Message):
+@typing.final
+class LibraryPath(google.protobuf.message.Message):
     """* This is a path to an element within a library from the root of
     a library. To be used as a way to reference such elements.
     """
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    START_FIELD_NUMBER: builtins.int
+    STEPS_FIELD_NUMBER: builtins.int
+    TARGET_FIELD_NUMBER: builtins.int
+    META_FIELD_NUMBER: builtins.int
 
-    DESCRIPTOR: _descriptor.Descriptor
-    START_FIELD_NUMBER: _builtins.int
-    STEPS_FIELD_NUMBER: _builtins.int
-    TARGET_FIELD_NUMBER: _builtins.int
-    META_FIELD_NUMBER: _builtins.int
+    @property
+    def start(self) -> edgir.name_pb2.LibraryName:
+        ...
 
-    @_builtins.property
-    def start(self) -> _name_pb2.LibraryName: ...
-    @_builtins.property
-    def steps(self) -> _containers.RepeatedCompositeFieldContainer[_name_pb2.Namespace]: ...
-    @_builtins.property
-    def target(self) -> Global___LocalStep: ...
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(
-        self,
-        *,
-        start: _name_pb2.LibraryName | None = ...,
-        steps: _abc.Iterable[_name_pb2.Namespace] | None = ...,
-        target: Global___LocalStep | None = ...,
-        meta: _common_pb2.Metadata | None = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta", "start", b"start", "target", b"target"]
+    @property
+    def steps(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.name_pb2.Namespace]:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "meta", b"meta", "start", b"start", "steps", b"steps", "target", b"target"
-    ]
+    @property
+    def target(self) -> Global___LocalStep:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-Global___LibraryPath: _TypeAlias = LibraryPath
+    def __init__(self, *, start: edgir.name_pb2.LibraryName | None=..., steps: collections.abc.Iterable[edgir.name_pb2.Namespace] | None=..., target: Global___LocalStep | None=..., meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
+
+    def HasField(self, field_name: typing.Literal['meta', b'meta', 'start', b'start', 'target', b'target']) -> builtins.bool:
+        ...
+
+    def ClearField(self, field_name: typing.Literal['meta', b'meta', 'start', b'start', 'steps', b'steps', 'target', b'target']) -> None:
+        ...
+Global___LibraryPath: typing_extensions.TypeAlias = LibraryPath

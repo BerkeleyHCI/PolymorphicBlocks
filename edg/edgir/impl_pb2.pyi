@@ -10,84 +10,90 @@ stored.
 
 Fuck if I know what that will look like, so for now you just get a metadata block.
 """
-
-from edgir import common_pb2 as _common_pb2
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-import builtins as _builtins
+import builtins
+from .. import edgir
+import google.protobuf.descriptor
+import google.protobuf.message
 import sys
-import typing as _typing
-
+import typing
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
-@_typing.final
-class BlockImpl(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    META_FIELD_NUMBER: _builtins.int
+@typing.final
+class BlockImpl(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    META_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(self, *, meta: _common_pb2.Metadata | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    def __init__(self, *, meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['meta', b'meta']) -> builtins.bool:
+        ...
 
-Global___BlockImpl: _TypeAlias = BlockImpl
+    def ClearField(self, field_name: typing.Literal['meta', b'meta']) -> None:
+        ...
+Global___BlockImpl: typing_extensions.TypeAlias = BlockImpl
 
-@_typing.final
-class PortImpl(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    META_FIELD_NUMBER: _builtins.int
+@typing.final
+class PortImpl(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    META_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(self, *, meta: _common_pb2.Metadata | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    def __init__(self, *, meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['meta', b'meta']) -> builtins.bool:
+        ...
 
-Global___PortImpl: _TypeAlias = PortImpl
+    def ClearField(self, field_name: typing.Literal['meta', b'meta']) -> None:
+        ...
+Global___PortImpl: typing_extensions.TypeAlias = PortImpl
 
-@_typing.final
-class LinkImpl(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    META_FIELD_NUMBER: _builtins.int
+@typing.final
+class LinkImpl(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    META_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(self, *, meta: _common_pb2.Metadata | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    def __init__(self, *, meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['meta', b'meta']) -> builtins.bool:
+        ...
 
-Global___LinkImpl: _TypeAlias = LinkImpl
+    def ClearField(self, field_name: typing.Literal['meta', b'meta']) -> None:
+        ...
+Global___LinkImpl: typing_extensions.TypeAlias = LinkImpl
 
-@_typing.final
-class EnvironmentImpl(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    META_FIELD_NUMBER: _builtins.int
+@typing.final
+class EnvironmentImpl(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    META_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
-    def __init__(self, *, meta: _common_pb2.Metadata | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["meta", b"meta"]
+    def __init__(self, *, meta: edgir.common_pb2.Metadata | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['meta', b'meta']) -> builtins.bool:
+        ...
 
-Global___EnvironmentImpl: _TypeAlias = EnvironmentImpl
+    def ClearField(self, field_name: typing.Literal['meta', b'meta']) -> None:
+        ...
+Global___EnvironmentImpl: typing_extensions.TypeAlias = EnvironmentImpl

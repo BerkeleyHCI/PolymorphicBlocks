@@ -4,639 +4,520 @@ isort:skip_file
 * Defines messages for a service provided in Python that exposes
 HDL-to-edgir elaboration for a compiler in a different process / language.
 """
-
-from collections import abc as _abc
-from edgir import elem_pb2 as _elem_pb2
-from edgir import lit_pb2 as _lit_pb2
-from edgir import ref_pb2 as _ref_pb2
-from edgir import schema_pb2 as _schema_pb2
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-from google.protobuf.internal import containers as _containers
-import builtins as _builtins
+import builtins
+import collections.abc
+from .. import edgir
+import google.protobuf.descriptor
+import google.protobuf.internal.containers
+import google.protobuf.message
 import sys
-import typing as _typing
-
+import typing
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
-@_typing.final
-class Refinements(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+@typing.final
+class Refinements(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-    @_typing.final
-    class Subclass(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
-        PATH_FIELD_NUMBER: _builtins.int
-        CLS_FIELD_NUMBER: _builtins.int
-        REPLACEMENT_FIELD_NUMBER: _builtins.int
+    @typing.final
+    class Subclass(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        PATH_FIELD_NUMBER: builtins.int
+        CLS_FIELD_NUMBER: builtins.int
+        REPLACEMENT_FIELD_NUMBER: builtins.int
 
-        @_builtins.property
-        def path(self) -> _ref_pb2.LocalPath: ...
-        @_builtins.property
-        def cls(self) -> _ref_pb2.LibraryPath: ...
-        @_builtins.property
-        def replacement(self) -> _ref_pb2.LibraryPath: ...
-        def __init__(
-            self,
-            *,
-            path: _ref_pb2.LocalPath | None = ...,
-            cls: _ref_pb2.LibraryPath | None = ...,
-            replacement: _ref_pb2.LibraryPath | None = ...,
-        ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal[
-            "cls", b"cls", "path", b"path", "replacement", b"replacement", "source", b"source"
-        ]
+        @property
+        def path(self) -> edgir.ref_pb2.LocalPath:
+            ...
 
-        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal[
-            "cls", b"cls", "path", b"path", "replacement", b"replacement", "source", b"source"
-        ]
+        @property
+        def cls(self) -> edgir.ref_pb2.LibraryPath:
+            ...
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-        _WhichOneofReturnType_source: _TypeAlias = _typing.Literal["path", "cls"]
-        _WhichOneofArgType_source: _TypeAlias = _typing.Literal["source", b"source"]
+        @property
+        def replacement(self) -> edgir.ref_pb2.LibraryPath:
+            ...
 
-        def WhichOneof(self, oneof_group: _WhichOneofArgType_source) -> _WhichOneofReturnType_source | None: ...
+        def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., cls: edgir.ref_pb2.LibraryPath | None=..., replacement: edgir.ref_pb2.LibraryPath | None=...) -> None:
+            ...
 
-    @_typing.final
-    class Value(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
+        def HasField(self, field_name: typing.Literal['cls', b'cls', 'path', b'path', 'replacement', b'replacement', 'source', b'source']) -> builtins.bool:
+            ...
 
-        @_typing.final
-        class ClassParamPath(_message.Message):
-            DESCRIPTOR: _descriptor.Descriptor
-            CLS_FIELD_NUMBER: _builtins.int
-            PARAM_PATH_FIELD_NUMBER: _builtins.int
+        def ClearField(self, field_name: typing.Literal['cls', b'cls', 'path', b'path', 'replacement', b'replacement', 'source', b'source']) -> None:
+            ...
 
-            @_builtins.property
-            def cls(self) -> _ref_pb2.LibraryPath: ...
-            @_builtins.property
-            def param_path(self) -> _ref_pb2.LocalPath: ...
-            def __init__(
-                self, *, cls: _ref_pb2.LibraryPath | None = ..., param_path: _ref_pb2.LocalPath | None = ...
-            ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _typing.Literal["cls", b"cls", "param_path", b"param_path"]
+        def WhichOneof(self, oneof_group: typing.Literal['source', b'source']) -> typing.Literal['path', 'cls'] | None:
+            ...
 
-            def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["cls", b"cls", "param_path", b"param_path"]
+    @typing.final
+    class Value(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        @typing.final
+        class ClassParamPath(google.protobuf.message.Message):
+            DESCRIPTOR: google.protobuf.descriptor.Descriptor
+            CLS_FIELD_NUMBER: builtins.int
+            PARAM_PATH_FIELD_NUMBER: builtins.int
 
-        PATH_FIELD_NUMBER: _builtins.int
-        CLS_PARAM_FIELD_NUMBER: _builtins.int
-        EXPR_FIELD_NUMBER: _builtins.int
-        PARAM_FIELD_NUMBER: _builtins.int
+            @property
+            def cls(self) -> edgir.ref_pb2.LibraryPath:
+                ...
 
-        @_builtins.property
-        def path(self) -> _ref_pb2.LocalPath: ...
-        @_builtins.property
-        def cls_param(self) -> Global___Refinements.Value.ClassParamPath: ...
-        @_builtins.property
-        def expr(self) -> _lit_pb2.ValueLit:
+            @property
+            def param_path(self) -> edgir.ref_pb2.LocalPath:
+                ...
+
+            def __init__(self, *, cls: edgir.ref_pb2.LibraryPath | None=..., param_path: edgir.ref_pb2.LocalPath | None=...) -> None:
+                ...
+
+            def HasField(self, field_name: typing.Literal['cls', b'cls', 'param_path', b'param_path']) -> builtins.bool:
+                ...
+
+            def ClearField(self, field_name: typing.Literal['cls', b'cls', 'param_path', b'param_path']) -> None:
+                ...
+        PATH_FIELD_NUMBER: builtins.int
+        CLS_PARAM_FIELD_NUMBER: builtins.int
+        EXPR_FIELD_NUMBER: builtins.int
+        PARAM_FIELD_NUMBER: builtins.int
+
+        @property
+        def path(self) -> edgir.ref_pb2.LocalPath:
+            ...
+
+        @property
+        def cls_param(self) -> Global___Refinements.Value.ClassParamPath:
+            ...
+
+        @property
+        def expr(self) -> edgir.lit_pb2.ValueLit:
             """set to a specific value"""
 
-        @_builtins.property
-        def param(self) -> _ref_pb2.LocalPath:
+        @property
+        def param(self) -> edgir.ref_pb2.LocalPath:
             """set to a value of another parameter - invalid for classes for now"""
 
-        def __init__(
-            self,
-            *,
-            path: _ref_pb2.LocalPath | None = ...,
-            cls_param: Global___Refinements.Value.ClassParamPath | None = ...,
-            expr: _lit_pb2.ValueLit | None = ...,
-            param: _ref_pb2.LocalPath | None = ...,
-        ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal[
-            "cls_param",
-            b"cls_param",
-            "expr",
-            b"expr",
-            "param",
-            b"param",
-            "path",
-            b"path",
-            "source",
-            b"source",
-            "value",
-            b"value",
-        ]
+        def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., cls_param: Global___Refinements.Value.ClassParamPath | None=..., expr: edgir.lit_pb2.ValueLit | None=..., param: edgir.ref_pb2.LocalPath | None=...) -> None:
+            ...
 
-        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal[
-            "cls_param",
-            b"cls_param",
-            "expr",
-            b"expr",
-            "param",
-            b"param",
-            "path",
-            b"path",
-            "source",
-            b"source",
-            "value",
-            b"value",
-        ]
+        def HasField(self, field_name: typing.Literal['cls_param', b'cls_param', 'expr', b'expr', 'param', b'param', 'path', b'path', 'source', b'source', 'value', b'value']) -> builtins.bool:
+            ...
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-        _WhichOneofReturnType_source: _TypeAlias = _typing.Literal["path", "cls_param"]
-        _WhichOneofArgType_source: _TypeAlias = _typing.Literal["source", b"source"]
-        _WhichOneofReturnType_value: _TypeAlias = _typing.Literal["expr", "param"]
-        _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]
+        def ClearField(self, field_name: typing.Literal['cls_param', b'cls_param', 'expr', b'expr', 'param', b'param', 'path', b'path', 'source', b'source', 'value', b'value']) -> None:
+            ...
 
-        @_typing.overload
-        def WhichOneof(self, oneof_group: _WhichOneofArgType_source) -> _WhichOneofReturnType_source | None: ...
-        @_typing.overload
-        def WhichOneof(self, oneof_group: _WhichOneofArgType_value) -> _WhichOneofReturnType_value | None: ...
+        @typing.overload
+        def WhichOneof(self, oneof_group: typing.Literal['source', b'source']) -> typing.Literal['path', 'cls_param'] | None:
+            ...
 
-    SUBCLASSES_FIELD_NUMBER: _builtins.int
-    VALUES_FIELD_NUMBER: _builtins.int
+        @typing.overload
+        def WhichOneof(self, oneof_group: typing.Literal['value', b'value']) -> typing.Literal['expr', 'param'] | None:
+            ...
+    SUBCLASSES_FIELD_NUMBER: builtins.int
+    VALUES_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def subclasses(self) -> _containers.RepeatedCompositeFieldContainer[Global___Refinements.Subclass]: ...
-    @_builtins.property
-    def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___Refinements.Value]: ...
-    def __init__(
-        self,
-        *,
-        subclasses: _abc.Iterable[Global___Refinements.Subclass] | None = ...,
-        values: _abc.Iterable[Global___Refinements.Value] | None = ...,
-    ) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["subclasses", b"subclasses", "values", b"values"]
+    @property
+    def subclasses(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Refinements.Subclass]:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def values(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Refinements.Value]:
+        ...
 
-Global___Refinements: _TypeAlias = Refinements
+    def __init__(self, *, subclasses: collections.abc.Iterable[Global___Refinements.Subclass] | None=..., values: collections.abc.Iterable[Global___Refinements.Value] | None=...) -> None:
+        ...
 
-@_typing.final
-class ModuleName(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    NAME_FIELD_NUMBER: _builtins.int
-    name: _builtins.str
+    def ClearField(self, field_name: typing.Literal['subclasses', b'subclasses', 'values', b'values']) -> None:
+        ...
+Global___Refinements: typing_extensions.TypeAlias = Refinements
 
-    def __init__(self, *, name: _builtins.str = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name"]
+@typing.final
+class ModuleName(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    NAME_FIELD_NUMBER: builtins.int
+    name: builtins.str
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def __init__(self, *, name: builtins.str=...) -> None:
+        ...
 
-Global___ModuleName: _TypeAlias = ModuleName
+    def ClearField(self, field_name: typing.Literal['name', b'name']) -> None:
+        ...
+Global___ModuleName: typing_extensions.TypeAlias = ModuleName
 
-@_typing.final
-class IndexResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    INDEXED_FIELD_NUMBER: _builtins.int
+@typing.final
+class IndexResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    INDEXED_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def indexed(self) -> _containers.RepeatedCompositeFieldContainer[_ref_pb2.LibraryPath]: ...
-    def __init__(self, *, indexed: _abc.Iterable[_ref_pb2.LibraryPath] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["indexed", b"indexed"]
+    @property
+    def indexed(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LibraryPath]:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def __init__(self, *, indexed: collections.abc.Iterable[edgir.ref_pb2.LibraryPath] | None=...) -> None:
+        ...
 
-Global___IndexResponse: _TypeAlias = IndexResponse
+    def ClearField(self, field_name: typing.Literal['indexed', b'indexed']) -> None:
+        ...
+Global___IndexResponse: typing_extensions.TypeAlias = IndexResponse
 
-@_typing.final
-class LibraryRequest(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    ELEMENT_FIELD_NUMBER: _builtins.int
+@typing.final
+class LibraryRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    ELEMENT_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def element(self) -> _ref_pb2.LibraryPath:
+    @property
+    def element(self) -> edgir.ref_pb2.LibraryPath:
         """library element asked for"""
 
-    def __init__(self, *, element: _ref_pb2.LibraryPath | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["element", b"element"]
+    def __init__(self, *, element: edgir.ref_pb2.LibraryPath | None=...) -> None:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["element", b"element"]
+    def HasField(self, field_name: typing.Literal['element', b'element']) -> builtins.bool:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal['element', b'element']) -> None:
+        ...
+Global___LibraryRequest: typing_extensions.TypeAlias = LibraryRequest
 
-Global___LibraryRequest: _TypeAlias = LibraryRequest
+@typing.final
+class LibraryResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    ELEMENT_FIELD_NUMBER: builtins.int
+    REFINEMENTS_FIELD_NUMBER: builtins.int
 
-@_typing.final
-class LibraryResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    ELEMENT_FIELD_NUMBER: _builtins.int
-    REFINEMENTS_FIELD_NUMBER: _builtins.int
+    @property
+    def element(self) -> edgir.schema_pb2.Library.NS.Val:
+        ...
 
-    @_builtins.property
-    def element(self) -> _schema_pb2.Library.NS.Val: ...
-    @_builtins.property
+    @property
     def refinements(self) -> Global___Refinements:
         """only valid if element is a top-level block"""
 
-    def __init__(
-        self, *, element: _schema_pb2.Library.NS.Val | None = ..., refinements: Global___Refinements | None = ...
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["element", b"element", "refinements", b"refinements"]
+    def __init__(self, *, element: edgir.schema_pb2.Library.NS.Val | None=..., refinements: Global___Refinements | None=...) -> None:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["element", b"element", "refinements", b"refinements"]
+    def HasField(self, field_name: typing.Literal['element', b'element', 'refinements', b'refinements']) -> builtins.bool:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal['element', b'element', 'refinements', b'refinements']) -> None:
+        ...
+Global___LibraryResponse: typing_extensions.TypeAlias = LibraryResponse
 
-Global___LibraryResponse: _TypeAlias = LibraryResponse
+@typing.final
+class ExprValue(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    PATH_FIELD_NUMBER: builtins.int
+    VALUE_FIELD_NUMBER: builtins.int
 
-@_typing.final
-class ExprValue(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    PATH_FIELD_NUMBER: _builtins.int
-    VALUE_FIELD_NUMBER: _builtins.int
+    @property
+    def path(self) -> edgir.ref_pb2.LocalPath:
+        ...
 
-    @_builtins.property
-    def path(self) -> _ref_pb2.LocalPath: ...
-    @_builtins.property
-    def value(self) -> _lit_pb2.ValueLit: ...
-    def __init__(self, *, path: _ref_pb2.LocalPath | None = ..., value: _lit_pb2.ValueLit | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["path", b"path", "value", b"value"]
+    @property
+    def value(self) -> edgir.lit_pb2.ValueLit:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["path", b"path", "value", b"value"]
+    def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., value: edgir.lit_pb2.ValueLit | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['path', b'path', 'value', b'value']) -> builtins.bool:
+        ...
 
-Global___ExprValue: _TypeAlias = ExprValue
+    def ClearField(self, field_name: typing.Literal['path', b'path', 'value', b'value']) -> None:
+        ...
+Global___ExprValue: typing_extensions.TypeAlias = ExprValue
 
-@_typing.final
-class GeneratorRequest(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    ELEMENT_FIELD_NUMBER: _builtins.int
-    VALUES_FIELD_NUMBER: _builtins.int
+@typing.final
+class GeneratorRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    ELEMENT_FIELD_NUMBER: builtins.int
+    VALUES_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def element(self) -> _ref_pb2.LibraryPath:
+    @property
+    def element(self) -> edgir.ref_pb2.LibraryPath:
         """path of library element containing the generator"""
 
-    @_builtins.property
-    def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___ExprValue]: ...
-    def __init__(
-        self, *, element: _ref_pb2.LibraryPath | None = ..., values: _abc.Iterable[Global___ExprValue] | None = ...
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["element", b"element"]
+    @property
+    def values(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ExprValue]:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["element", b"element", "values", b"values"]
+    def __init__(self, *, element: edgir.ref_pb2.LibraryPath | None=..., values: collections.abc.Iterable[Global___ExprValue] | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['element', b'element']) -> builtins.bool:
+        ...
 
-Global___GeneratorRequest: _TypeAlias = GeneratorRequest
+    def ClearField(self, field_name: typing.Literal['element', b'element', 'values', b'values']) -> None:
+        ...
+Global___GeneratorRequest: typing_extensions.TypeAlias = GeneratorRequest
 
-@_typing.final
-class GeneratorResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    GENERATED_FIELD_NUMBER: _builtins.int
+@typing.final
+class GeneratorResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    GENERATED_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def generated(self) -> _elem_pb2.HierarchyBlock: ...
-    def __init__(self, *, generated: _elem_pb2.HierarchyBlock | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["generated", b"generated"]
+    @property
+    def generated(self) -> edgir.elem_pb2.HierarchyBlock:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["generated", b"generated"]
+    def __init__(self, *, generated: edgir.elem_pb2.HierarchyBlock | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def HasField(self, field_name: typing.Literal['generated', b'generated']) -> builtins.bool:
+        ...
 
-Global___GeneratorResponse: _TypeAlias = GeneratorResponse
+    def ClearField(self, field_name: typing.Literal['generated', b'generated']) -> None:
+        ...
+Global___GeneratorResponse: typing_extensions.TypeAlias = GeneratorResponse
 
-@_typing.final
-class RefinementRequest(_message.Message):
+@typing.final
+class RefinementRequest(google.protobuf.message.Message):
     """Runs a refinement pass - something that takes a full design and solved values and
     generates additional values, eg for refdes assignment
     """
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    REFINEMENT_PASS_FIELD_NUMBER: builtins.int
+    DESIGN_FIELD_NUMBER: builtins.int
+    SOLVEDVALUES_FIELD_NUMBER: builtins.int
 
-    DESCRIPTOR: _descriptor.Descriptor
-    REFINEMENT_PASS_FIELD_NUMBER: _builtins.int
-    DESIGN_FIELD_NUMBER: _builtins.int
-    SOLVEDVALUES_FIELD_NUMBER: _builtins.int
+    @property
+    def refinement_pass(self) -> edgir.ref_pb2.LibraryPath:
+        ...
 
-    @_builtins.property
-    def refinement_pass(self) -> _ref_pb2.LibraryPath: ...
-    @_builtins.property
-    def design(self) -> _schema_pb2.Design: ...
-    @_builtins.property
-    def solvedValues(self) -> _containers.RepeatedCompositeFieldContainer[Global___ExprValue]: ...
-    def __init__(
-        self,
-        *,
-        refinement_pass: _ref_pb2.LibraryPath | None = ...,
-        design: _schema_pb2.Design | None = ...,
-        solvedValues: _abc.Iterable[Global___ExprValue] | None = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["design", b"design", "refinement_pass", b"refinement_pass"]
+    @property
+    def design(self) -> edgir.schema_pb2.Design:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "design", b"design", "refinement_pass", b"refinement_pass", "solvedValues", b"solvedValues"
-    ]
+    @property
+    def solvedValues(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ExprValue]:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def __init__(self, *, refinement_pass: edgir.ref_pb2.LibraryPath | None=..., design: edgir.schema_pb2.Design | None=..., solvedValues: collections.abc.Iterable[Global___ExprValue] | None=...) -> None:
+        ...
 
-Global___RefinementRequest: _TypeAlias = RefinementRequest
+    def HasField(self, field_name: typing.Literal['design', b'design', 'refinement_pass', b'refinement_pass']) -> builtins.bool:
+        ...
 
-@_typing.final
-class RefinementResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    NEWVALUES_FIELD_NUMBER: _builtins.int
+    def ClearField(self, field_name: typing.Literal['design', b'design', 'refinement_pass', b'refinement_pass', 'solvedValues', b'solvedValues']) -> None:
+        ...
+Global___RefinementRequest: typing_extensions.TypeAlias = RefinementRequest
 
-    @_builtins.property
-    def newValues(self) -> _containers.RepeatedCompositeFieldContainer[Global___ExprValue]: ...
-    def __init__(self, *, newValues: _abc.Iterable[Global___ExprValue] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["newValues", b"newValues"]
+@typing.final
+class RefinementResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    NEWVALUES_FIELD_NUMBER: builtins.int
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def newValues(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ExprValue]:
+        ...
 
-Global___RefinementResponse: _TypeAlias = RefinementResponse
+    def __init__(self, *, newValues: collections.abc.Iterable[Global___ExprValue] | None=...) -> None:
+        ...
 
-@_typing.final
-class BackendRequest(_message.Message):
+    def ClearField(self, field_name: typing.Literal['newValues', b'newValues']) -> None:
+        ...
+Global___RefinementResponse: typing_extensions.TypeAlias = RefinementResponse
+
+@typing.final
+class BackendRequest(google.protobuf.message.Message):
     """Runs a backend - something that generates fabrication artifacts from a compiled design tree
     eg, generate KiCad netlist, or generate microcontroller firmware pinmap headers
     """
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-    DESCRIPTOR: _descriptor.Descriptor
+    @typing.final
+    class ArgumentsEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
+        value: builtins.str
 
-    @_typing.final
-    class ArgumentsEntry(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
-        KEY_FIELD_NUMBER: _builtins.int
-        VALUE_FIELD_NUMBER: _builtins.int
-        key: _builtins.str
-        value: _builtins.str
+        def __init__(self, *, key: builtins.str=..., value: builtins.str=...) -> None:
+            ...
 
-        def __init__(self, *, key: _builtins.str = ..., value: _builtins.str = ...) -> None: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
+        def ClearField(self, field_name: typing.Literal['key', b'key', 'value', b'value']) -> None:
+            ...
+    BACKEND_FIELD_NUMBER: builtins.int
+    DESIGN_FIELD_NUMBER: builtins.int
+    SOLVEDVALUES_FIELD_NUMBER: builtins.int
+    ARGUMENTS_FIELD_NUMBER: builtins.int
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def backend(self) -> edgir.ref_pb2.LibraryPath:
+        ...
 
-    BACKEND_FIELD_NUMBER: _builtins.int
-    DESIGN_FIELD_NUMBER: _builtins.int
-    SOLVEDVALUES_FIELD_NUMBER: _builtins.int
-    ARGUMENTS_FIELD_NUMBER: _builtins.int
+    @property
+    def design(self) -> edgir.schema_pb2.Design:
+        ...
 
-    @_builtins.property
-    def backend(self) -> _ref_pb2.LibraryPath: ...
-    @_builtins.property
-    def design(self) -> _schema_pb2.Design: ...
-    @_builtins.property
-    def solvedValues(self) -> _containers.RepeatedCompositeFieldContainer[Global___ExprValue]: ...
-    @_builtins.property
-    def arguments(self) -> _containers.ScalarMap[_builtins.str, _builtins.str]: ...
-    def __init__(
-        self,
-        *,
-        backend: _ref_pb2.LibraryPath | None = ...,
-        design: _schema_pb2.Design | None = ...,
-        solvedValues: _abc.Iterable[Global___ExprValue] | None = ...,
-        arguments: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["backend", b"backend", "design", b"design"]
+    @property
+    def solvedValues(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ExprValue]:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "arguments", b"arguments", "backend", b"backend", "design", b"design", "solvedValues", b"solvedValues"
-    ]
+    @property
+    def arguments(self) -> google.protobuf.internal.containers.ScalarMap[builtins.str, builtins.str]:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def __init__(self, *, backend: edgir.ref_pb2.LibraryPath | None=..., design: edgir.schema_pb2.Design | None=..., solvedValues: collections.abc.Iterable[Global___ExprValue] | None=..., arguments: collections.abc.Mapping[builtins.str, builtins.str] | None=...) -> None:
+        ...
 
-Global___BackendRequest: _TypeAlias = BackendRequest
+    def HasField(self, field_name: typing.Literal['backend', b'backend', 'design', b'design']) -> builtins.bool:
+        ...
 
-@_typing.final
-class BackendResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+    def ClearField(self, field_name: typing.Literal['arguments', b'arguments', 'backend', b'backend', 'design', b'design', 'solvedValues', b'solvedValues']) -> None:
+        ...
+Global___BackendRequest: typing_extensions.TypeAlias = BackendRequest
 
-    @_typing.final
-    class Result(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
-        PATH_FIELD_NUMBER: _builtins.int
-        TEXT_FIELD_NUMBER: _builtins.int
-        text: _builtins.str
-        "for now, only text supported, for KiCad netlisting"
+@typing.final
+class BackendResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-        @_builtins.property
-        def path(self) -> _ref_pb2.LocalPath:
+    @typing.final
+    class Result(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        PATH_FIELD_NUMBER: builtins.int
+        TEXT_FIELD_NUMBER: builtins.int
+        text: builtins.str
+        'for now, only text supported, for KiCad netlisting'
+
+        @property
+        def path(self) -> edgir.ref_pb2.LocalPath:
             """path of corresponding element in design tree"""
 
-        def __init__(self, *, path: _ref_pb2.LocalPath | None = ..., text: _builtins.str = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["path", b"path", "result", b"result", "text", b"text"]
+        def __init__(self, *, path: edgir.ref_pb2.LocalPath | None=..., text: builtins.str=...) -> None:
+            ...
 
-        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["path", b"path", "result", b"result", "text", b"text"]
+        def HasField(self, field_name: typing.Literal['path', b'path', 'result', b'result', 'text', b'text']) -> builtins.bool:
+            ...
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-        _WhichOneofReturnType_result: _TypeAlias = _typing.Literal["text"]
-        _WhichOneofArgType_result: _TypeAlias = _typing.Literal["result", b"result"]
+        def ClearField(self, field_name: typing.Literal['path', b'path', 'result', b'result', 'text', b'text']) -> None:
+            ...
 
-        def WhichOneof(self, oneof_group: _WhichOneofArgType_result) -> _WhichOneofReturnType_result | None: ...
+        def WhichOneof(self, oneof_group: typing.Literal['result', b'result']) -> typing.Literal['text'] | None:
+            ...
+    RESULTS_FIELD_NUMBER: builtins.int
 
-    RESULTS_FIELD_NUMBER: _builtins.int
+    @property
+    def results(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___BackendResponse.Result]:
+        ...
 
-    @_builtins.property
-    def results(self) -> _containers.RepeatedCompositeFieldContainer[Global___BackendResponse.Result]: ...
-    def __init__(self, *, results: _abc.Iterable[Global___BackendResponse.Result] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["results", b"results"]
+    def __init__(self, *, results: collections.abc.Iterable[Global___BackendResponse.Result] | None=...) -> None:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def ClearField(self, field_name: typing.Literal['results', b'results']) -> None:
+        ...
+Global___BackendResponse: typing_extensions.TypeAlias = BackendResponse
 
-Global___BackendResponse: _TypeAlias = BackendResponse
-
-@_typing.final
-class ErrorResponse(_message.Message):
+@typing.final
+class ErrorResponse(google.protobuf.message.Message):
     """catch all error response"""
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    ERROR_FIELD_NUMBER: builtins.int
+    TRACEBACK_FIELD_NUMBER: builtins.int
+    error: builtins.str
+    traceback: builtins.str
 
-    DESCRIPTOR: _descriptor.Descriptor
-    ERROR_FIELD_NUMBER: _builtins.int
-    TRACEBACK_FIELD_NUMBER: _builtins.int
-    error: _builtins.str
-    traceback: _builtins.str
+    def __init__(self, *, error: builtins.str=..., traceback: builtins.str=...) -> None:
+        ...
 
-    def __init__(self, *, error: _builtins.str = ..., traceback: _builtins.str = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["error", b"error", "traceback", b"traceback"]
+    def ClearField(self, field_name: typing.Literal['error', b'error', 'traceback', b'traceback']) -> None:
+        ...
+Global___ErrorResponse: typing_extensions.TypeAlias = ErrorResponse
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+@typing.final
+class HdlRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    INDEX_MODULE_FIELD_NUMBER: builtins.int
+    GET_LIBRARY_ELEMENT_FIELD_NUMBER: builtins.int
+    ELABORATE_GENERATOR_FIELD_NUMBER: builtins.int
+    RUN_REFINEMENT_FIELD_NUMBER: builtins.int
+    RUN_BACKEND_FIELD_NUMBER: builtins.int
+    GET_PROTO_VERSION_FIELD_NUMBER: builtins.int
+    get_proto_version: builtins.int
+    'no data'
 
-Global___ErrorResponse: _TypeAlias = ErrorResponse
-
-@_typing.final
-class HdlRequest(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    INDEX_MODULE_FIELD_NUMBER: _builtins.int
-    GET_LIBRARY_ELEMENT_FIELD_NUMBER: _builtins.int
-    ELABORATE_GENERATOR_FIELD_NUMBER: _builtins.int
-    RUN_REFINEMENT_FIELD_NUMBER: _builtins.int
-    RUN_BACKEND_FIELD_NUMBER: _builtins.int
-    GET_PROTO_VERSION_FIELD_NUMBER: _builtins.int
-    get_proto_version: _builtins.int
-    "no data"
-
-    @_builtins.property
+    @property
     def index_module(self) -> Global___ModuleName:
         """returns an index of IR elements in a Python module"""
 
-    @_builtins.property
+    @property
     def get_library_element(self) -> Global___LibraryRequest:
         """returns the IR for a library element"""
 
-    @_builtins.property
+    @property
     def elaborate_generator(self) -> Global___GeneratorRequest:
         """returns the elaborated IR"""
 
-    @_builtins.property
-    def run_refinement(self) -> Global___RefinementRequest: ...
-    @_builtins.property
-    def run_backend(self) -> Global___BackendRequest: ...
-    def __init__(
-        self,
-        *,
-        index_module: Global___ModuleName | None = ...,
-        get_library_element: Global___LibraryRequest | None = ...,
-        elaborate_generator: Global___GeneratorRequest | None = ...,
-        run_refinement: Global___RefinementRequest | None = ...,
-        run_backend: Global___BackendRequest | None = ...,
-        get_proto_version: _builtins.int = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "elaborate_generator",
-        b"elaborate_generator",
-        "get_library_element",
-        b"get_library_element",
-        "get_proto_version",
-        b"get_proto_version",
-        "index_module",
-        b"index_module",
-        "request",
-        b"request",
-        "run_backend",
-        b"run_backend",
-        "run_refinement",
-        b"run_refinement",
-    ]
+    @property
+    def run_refinement(self) -> Global___RefinementRequest:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "elaborate_generator",
-        b"elaborate_generator",
-        "get_library_element",
-        b"get_library_element",
-        "get_proto_version",
-        b"get_proto_version",
-        "index_module",
-        b"index_module",
-        "request",
-        b"request",
-        "run_backend",
-        b"run_backend",
-        "run_refinement",
-        b"run_refinement",
-    ]
+    @property
+    def run_backend(self) -> Global___BackendRequest:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_request: _TypeAlias = _typing.Literal[
-        "index_module",
-        "get_library_element",
-        "elaborate_generator",
-        "run_refinement",
-        "run_backend",
-        "get_proto_version",
-    ]
-    _WhichOneofArgType_request: _TypeAlias = _typing.Literal["request", b"request"]
+    def __init__(self, *, index_module: Global___ModuleName | None=..., get_library_element: Global___LibraryRequest | None=..., elaborate_generator: Global___GeneratorRequest | None=..., run_refinement: Global___RefinementRequest | None=..., run_backend: Global___BackendRequest | None=..., get_proto_version: builtins.int=...) -> None:
+        ...
 
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_request) -> _WhichOneofReturnType_request | None: ...
+    def HasField(self, field_name: typing.Literal['elaborate_generator', b'elaborate_generator', 'get_library_element', b'get_library_element', 'get_proto_version', b'get_proto_version', 'index_module', b'index_module', 'request', b'request', 'run_backend', b'run_backend', 'run_refinement', b'run_refinement']) -> builtins.bool:
+        ...
 
-Global___HdlRequest: _TypeAlias = HdlRequest
+    def ClearField(self, field_name: typing.Literal['elaborate_generator', b'elaborate_generator', 'get_library_element', b'get_library_element', 'get_proto_version', b'get_proto_version', 'index_module', b'index_module', 'request', b'request', 'run_backend', b'run_backend', 'run_refinement', b'run_refinement']) -> None:
+        ...
 
-@_typing.final
-class HdlResponse(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    INDEX_MODULE_FIELD_NUMBER: _builtins.int
-    GET_LIBRARY_ELEMENT_FIELD_NUMBER: _builtins.int
-    ELABORATE_GENERATOR_FIELD_NUMBER: _builtins.int
-    RUN_REFINEMENT_FIELD_NUMBER: _builtins.int
-    RUN_BACKEND_FIELD_NUMBER: _builtins.int
-    GET_PROTO_VERSION_FIELD_NUMBER: _builtins.int
-    ERROR_FIELD_NUMBER: _builtins.int
-    get_proto_version: _builtins.int
+    def WhichOneof(self, oneof_group: typing.Literal['request', b'request']) -> typing.Literal['index_module', 'get_library_element', 'elaborate_generator', 'run_refinement', 'run_backend', 'get_proto_version'] | None:
+        ...
+Global___HdlRequest: typing_extensions.TypeAlias = HdlRequest
 
-    @_builtins.property
+@typing.final
+class HdlResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    INDEX_MODULE_FIELD_NUMBER: builtins.int
+    GET_LIBRARY_ELEMENT_FIELD_NUMBER: builtins.int
+    ELABORATE_GENERATOR_FIELD_NUMBER: builtins.int
+    RUN_REFINEMENT_FIELD_NUMBER: builtins.int
+    RUN_BACKEND_FIELD_NUMBER: builtins.int
+    GET_PROTO_VERSION_FIELD_NUMBER: builtins.int
+    ERROR_FIELD_NUMBER: builtins.int
+    get_proto_version: builtins.int
+
+    @property
     def index_module(self) -> Global___IndexResponse:
         """list of contained library elements"""
 
-    @_builtins.property
-    def get_library_element(self) -> Global___LibraryResponse: ...
-    @_builtins.property
-    def elaborate_generator(self) -> Global___GeneratorResponse: ...
-    @_builtins.property
-    def run_refinement(self) -> Global___RefinementResponse: ...
-    @_builtins.property
-    def run_backend(self) -> Global___BackendResponse: ...
-    @_builtins.property
-    def error(self) -> Global___ErrorResponse: ...
-    def __init__(
-        self,
-        *,
-        index_module: Global___IndexResponse | None = ...,
-        get_library_element: Global___LibraryResponse | None = ...,
-        elaborate_generator: Global___GeneratorResponse | None = ...,
-        run_refinement: Global___RefinementResponse | None = ...,
-        run_backend: Global___BackendResponse | None = ...,
-        get_proto_version: _builtins.int = ...,
-        error: Global___ErrorResponse | None = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "elaborate_generator",
-        b"elaborate_generator",
-        "error",
-        b"error",
-        "get_library_element",
-        b"get_library_element",
-        "get_proto_version",
-        b"get_proto_version",
-        "index_module",
-        b"index_module",
-        "response",
-        b"response",
-        "run_backend",
-        b"run_backend",
-        "run_refinement",
-        b"run_refinement",
-    ]
+    @property
+    def get_library_element(self) -> Global___LibraryResponse:
+        ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "elaborate_generator",
-        b"elaborate_generator",
-        "error",
-        b"error",
-        "get_library_element",
-        b"get_library_element",
-        "get_proto_version",
-        b"get_proto_version",
-        "index_module",
-        b"index_module",
-        "response",
-        b"response",
-        "run_backend",
-        b"run_backend",
-        "run_refinement",
-        b"run_refinement",
-    ]
+    @property
+    def elaborate_generator(self) -> Global___GeneratorResponse:
+        ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_response: _TypeAlias = _typing.Literal[
-        "index_module",
-        "get_library_element",
-        "elaborate_generator",
-        "run_refinement",
-        "run_backend",
-        "get_proto_version",
-        "error",
-    ]
-    _WhichOneofArgType_response: _TypeAlias = _typing.Literal["response", b"response"]
+    @property
+    def run_refinement(self) -> Global___RefinementResponse:
+        ...
 
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_response) -> _WhichOneofReturnType_response | None: ...
+    @property
+    def run_backend(self) -> Global___BackendResponse:
+        ...
 
-Global___HdlResponse: _TypeAlias = HdlResponse
+    @property
+    def error(self) -> Global___ErrorResponse:
+        ...
+
+    def __init__(self, *, index_module: Global___IndexResponse | None=..., get_library_element: Global___LibraryResponse | None=..., elaborate_generator: Global___GeneratorResponse | None=..., run_refinement: Global___RefinementResponse | None=..., run_backend: Global___BackendResponse | None=..., get_proto_version: builtins.int=..., error: Global___ErrorResponse | None=...) -> None:
+        ...
+
+    def HasField(self, field_name: typing.Literal['elaborate_generator', b'elaborate_generator', 'error', b'error', 'get_library_element', b'get_library_element', 'get_proto_version', b'get_proto_version', 'index_module', b'index_module', 'response', b'response', 'run_backend', b'run_backend', 'run_refinement', b'run_refinement']) -> builtins.bool:
+        ...
+
+    def ClearField(self, field_name: typing.Literal['elaborate_generator', b'elaborate_generator', 'error', b'error', 'get_library_element', b'get_library_element', 'get_proto_version', b'get_proto_version', 'index_module', b'index_module', 'response', b'response', 'run_backend', b'run_backend', 'run_refinement', b'run_refinement']) -> None:
+        ...
+
+    def WhichOneof(self, oneof_group: typing.Literal['response', b'response']) -> typing.Literal['index_module', 'get_library_element', 'elaborate_generator', 'run_refinement', 'run_backend', 'get_proto_version', 'error'] | None:
+        ...
+Global___HdlResponse: typing_extensions.TypeAlias = HdlResponse
