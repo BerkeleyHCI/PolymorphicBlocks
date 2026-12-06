@@ -29,7 +29,6 @@ from .. import edgir
 
 if TYPE_CHECKING:
     from .Ports import BasePort
-    from .Blocks import BaseBlock
 
 
 SelfType = TypeVar("SelfType", bound="ConstraintExpr")
@@ -40,6 +39,9 @@ CastableType = TypeVar("CastableType", contravariant=True, default=Any)
 class ConstraintExpr(Refable, Generic[WrappedType, CastableType]):
     """Base class for constraint expressions. Basically a container for operations.
     Actual meaning is held in the Binding.
+
+    ConstraintExpr is not context-dependent and references the same target (when bound)
+    regardless of where it is constructed.
     """
 
     _CASTABLE_TYPES: Tuple[Type[CastableType], ...]  # for use in ininstance(), excluding self-cls
