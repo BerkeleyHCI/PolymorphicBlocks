@@ -119,14 +119,14 @@ class TableResistorArray(PartsTableSelector, ResistorArray):
         powers_hull = Range(powers_min, powers_max)
 
         return (
-            super()._row_filter(row)
+            row[self.RESISTANCE].fuzzy_in(resistance_intersect)
+            and powers_hull.fuzzy_in(row[self.POWER_RATING])
             and (self.get(self.count) == 0 or self.get(self.count) == row[self.COUNT])
             and (
                 row[self.COUNT] >= len(self.get(self.a.requested()))
                 and row[self.COUNT] >= len(self.get(self.b.requested()))
             )
-            and row[self.RESISTANCE].fuzzy_in(resistance_intersect)
-            and powers_hull.fuzzy_in(row[self.POWER_RATING])
+            and super()._row_filter(row)
         )
 
     @override

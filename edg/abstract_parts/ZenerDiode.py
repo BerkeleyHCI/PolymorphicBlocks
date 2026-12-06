@@ -54,7 +54,7 @@ class TableZenerDiode(PartsTableSelector, ZenerDiode):
 
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
-        return super()._row_filter(row) and row[self.ZENER_VOLTAGE].fuzzy_in(self.get(self.zener_voltage))
+        return row[self.ZENER_VOLTAGE].fuzzy_in(self.get(self.zener_voltage)) and super()._row_filter(row)
 
     @override
     def _row_generate(self, row: PartsTableRow) -> None:

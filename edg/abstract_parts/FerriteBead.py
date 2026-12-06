@@ -91,10 +91,10 @@ class TableFerriteBead(PartsTableSelector, FerriteBead):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            super()._row_filter(row)
-            and self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
+            self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
             and row[self.HF_IMPEDANCE].fuzzy_in(self.get(self.hf_impedance))
             and row[self.DC_RESISTANCE].fuzzy_in(self.get(self.dc_resistance))
+            and super()._row_filter(row)
         )
 
     @override
