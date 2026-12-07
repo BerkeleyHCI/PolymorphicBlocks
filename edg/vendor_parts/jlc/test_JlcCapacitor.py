@@ -56,9 +56,7 @@ class CapacitorTestCase(unittest.TestCase):
         self.assertEqual(compiled.get_value(["dut", "lcsc_part"]), "C57112")
 
     def test_capacitor_footprint(self) -> None:
-        compiled = ScalaCompiler.compile(
-            JlcCapacitorTestTop,
-        )
+        compiled = ScalaCompiler.compile(JlcCapacitorTestFootprint)
         self.assertEqual(compiled.get_value(["dut", "fp_footprint"]), "Capacitor_SMD:C_0805_2012Metric")
 
     def test_multi_capacitor(self) -> None:
