@@ -56,7 +56,7 @@ case class Refinements(
       } else {
         None
       },
-      if (instanceValues.nonEmpty) {
+      if (packedBlocks.nonEmpty) {
         val elts = packedBlocks.mkString(", ")
         Some(s"packedBlocks($elts)")
       } else {

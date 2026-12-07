@@ -4,7 +4,6 @@ from abc import abstractmethod
 from functools import cached_property
 from typing import Any, Optional, Dict, Tuple, Mapping
 
-from deprecated import deprecated
 from typing_extensions import override
 import math
 
