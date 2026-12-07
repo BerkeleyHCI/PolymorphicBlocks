@@ -109,7 +109,8 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
           prerefineMixins = Seq("mixin"),
           isAbstract = true,
           ports = SeqMap(
-            "port" -> Port.Port(selfClass = "sinkPort")
+            "port" -> Port.Port(selfClass = "sinkPort"),
+            "mixinPort" -> Port.Port(selfClass = "sinkPort"),
           )
         ),
       ),

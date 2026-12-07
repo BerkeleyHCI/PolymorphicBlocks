@@ -563,22 +563,24 @@ class Compiler private (
   protected def expandBlock(path: DesignPath, progress: Float): Unit = {
     val block = resolveBlock(path).asInstanceOf[wir.BlockLibrary]
 
-    val (isRefined, refinedLibrary) = resolveRefinementLibrary(path, block.target) match {
-      case Some(refinedPath) => (true, refinedPath)
-      case None => (false, block.target)
-    }
-
+    // this version materializes mixin ports / params into the abstract block
     val prerefineBlockPb = library.getBlock(block.target, block.mixins) match {
       case Errorable.Success(blockPb) => blockPb
       case Errorable.Error(err) =>
         errors += CompilerError.LibraryError(path, block.target, err)
         elem.HierarchyBlock()
     }
-    val refinedPb = library.getBlock(refinedLibrary) match {
-      case Errorable.Success(blockPb) => blockPb
-      case Errorable.Error(err) =>
-        errors += CompilerError.LibraryError(path, block.target, err)
-        elem.HierarchyBlock()
+
+    val (isRefined, refinedLibrary, refinedPb) = resolveRefinementLibrary(path, block.target) match {
+      case Some(refinedPath) =>
+        val refinedPb = library.getBlock(refinedPath) match {
+          case Errorable.Success(blockPb) => blockPb
+          case Errorable.Error(err) =>
+            errors += CompilerError.LibraryError(path, block.target, err)
+            elem.HierarchyBlock()
+        }
+        (true, refinedPath, refinedPb)
+      case None => (false, block.target, prerefineBlockPb)
     }
 
     // add class-based refinements - must be set before refinement params
