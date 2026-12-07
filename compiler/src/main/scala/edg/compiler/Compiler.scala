@@ -577,7 +577,7 @@ class Compiler private (
         val refinedPb = library.getBlock(refinedPath) match {
           case Errorable.Success(blockPb) => blockPb
           case Errorable.Error(err) =>
-            errors += CompilerError.LibraryError(path, block.target, err)
+            errors += CompilerError.LibraryError(path, refinedPath, err)
             elem.HierarchyBlock()
         }
         (true, refinedPath, refinedPb)
