@@ -535,13 +535,17 @@ class Compiler private (
   }
 
   // Recursively resolves the refined library, accounting for instance, class, and default refinements.
-  // Returns none of no further refinement is specified.
+  // Returns none if no further refinement is specified.
   protected def resolveRefinementLibrary(
       path: DesignPath,
       blockLibrary: ref.LibraryPath,
       blockPb: elem.HierarchyBlock,
-      applyInstanceRefinement: Boolean = true // should only be true at the beginning
+      applyInstanceRefinement: Boolean = true // only true for the first (non-recursive) iteration
   ): Option[(ref.LibraryPath, elem.HierarchyBlock)] = {
+    if (refinements.packedBlocks.contains(path)) {
+      return None // packed blocks are not refined
+    }
+
     val nextLibrary = Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
       .orElse(refinements.classRefinements.get(blockLibrary))
       .orElse(blockPb.defaultRefinement)
