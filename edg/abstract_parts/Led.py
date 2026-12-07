@@ -312,19 +312,14 @@ class IndicatorSinkRgbLed(Light):
         self.connect(self.blue_res.b, signal_blue.net)
 
 
-class IndicatorSinkPackedRgbLedElement(IndicatorSinkLed):
-    def __init__(self) -> None:
-        super().__init__(current_draw=RangeExpr())
-
-
 class IndicatorSinkPackedRgbLed(MultipackDevice, MultipackBlock):
     def __init__(self) -> None:
         super().__init__()
 
         # Optional multipack definition
-        self.red = self.PackedPart(IndicatorSinkPackedRgbLedElement())
-        self.green = self.PackedPart(IndicatorSinkPackedRgbLedElement())
-        self.blue = self.PackedPart(IndicatorSinkPackedRgbLedElement())
+        self.red = self.PackedPart(IndicatorSinkLed(current_draw=RangeExpr()))
+        self.green = self.PackedPart(IndicatorSinkLed(current_draw=RangeExpr()))
+        self.blue = self.PackedPart(IndicatorSinkLed(current_draw=RangeExpr()))
 
         self.red_sig = self.PackedExport(self.red.signal)
         self.green_sig = self.PackedExport(self.green.signal)

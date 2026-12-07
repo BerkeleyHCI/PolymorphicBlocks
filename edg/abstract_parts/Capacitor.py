@@ -530,14 +530,6 @@ class DigitalCapacitor(DiscreteApplication, KiCadImportableBlock):
         return self
 
 
-@deprecated("abstract block used directly in packing")
-class CombinedCapacitorElement(Capacitor):  # to avoid an abstract part error
-    @override
-    def contents(self) -> None:
-        super().contents()
-        self.assign(self.actual_capacitance, self.capacitance)  # fake it, since a combined capacitance is handwavey
-
-
 class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     """A packed capacitor that combines multiple individual capacitors into a single component,
     with the sum of or taking the max of the constituent capacitances."""

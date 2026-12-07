@@ -65,7 +65,7 @@ class PackedBlockArray(Generic[PackedBlockElement]):
         else:
             tpe_cls = tpe.__class__
         if not tpe_cls.is_abstract():
-            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning)
+            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
 
     def _bind(self, parent: Block) -> PackedBlockArray[PackedBlockElement]:
         clone = PackedBlockArray(self._tpe)
@@ -169,7 +169,7 @@ class MultipackBlock(Block):
         if not issubclass(tpe_cls, (Block, PackedBlockArray)):
             raise EdgTypeError(f"PackedPart(...) param", tpe, Block)
         if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
-            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning)
+            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
 
