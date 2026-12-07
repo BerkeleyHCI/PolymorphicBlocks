@@ -132,7 +132,6 @@ class Compiler private (
     inputDesignPb: schema.Design,
     val library: edg.wir.Library,
     val refinements: Refinements,
-    val packedBlocks: Set[DesignPath],
     val partial: PartialCompile,
     initialize: Boolean,
     progressFn: Option[Float => Unit],
@@ -143,11 +142,10 @@ class Compiler private (
       inputDesignPb: schema.Design,
       library: edg.wir.Library,
       refinements: Refinements = Refinements(),
-      packedBlocks: Set[DesignPath] = Set(),
       partial: PartialCompile = PartialCompile(),
       progressFn: Option[Float => Unit] = None
   ) = {
-    this(inputDesignPb, library, refinements, packedBlocks, partial, true, progressFn, 0.0f)
+    this(inputDesignPb, library, refinements, partial, true, progressFn, 0.0f)
   }
 
   // Working design tree data structure
@@ -208,7 +206,6 @@ class Compiler private (
       inputDesignPb,
       library,
       refinements ++ additionalRefinements,
-      packedBlocks,
       partial,
       initialize = false,
       progressFn,

@@ -9,7 +9,6 @@ package edgrpc.compiler;
 import "edgir/schema.proto";
 import "edgir/ref.proto";
 import "edgir/lit.proto";
-import "edgrpc/hdl.proto";
 
 
 message ErrorRecord {

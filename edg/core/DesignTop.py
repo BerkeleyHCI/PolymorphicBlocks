@@ -193,6 +193,6 @@ class DesignTop(Block):
         assert multipack_block._parent is self, "block must be in self"
         self._packed_blocks[multipack_part] = path
 
-    def _populate_packed_blocks_proto(self, pb: edgrpc.LibraryResponse) -> None:
+    def _populate_packed_blocks_proto(self, pb: edgrpc.Refinements) -> None:
         for _, packed_path in self._packed_blocks.items():
             pb.packed_block_targets.add().CopyFrom(edgir.LocalPathList(packed_path))

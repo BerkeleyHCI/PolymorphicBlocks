@@ -152,6 +152,7 @@ class Refinements(google.protobuf.message.Message):
 
     SUBCLASSES_FIELD_NUMBER: builtins.int
     VALUES_FIELD_NUMBER: builtins.int
+    PACKED_BLOCK_TARGETS_FIELD_NUMBER: builtins.int
 
     @property
     def subclasses(
@@ -161,13 +162,23 @@ class Refinements(google.protobuf.message.Message):
     def values(
         self,
     ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Refinements.Value]: ...
+    @property
+    def packed_block_targets(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LocalPath]: ...
     def __init__(
         self,
         *,
         subclasses: collections.abc.Iterable[Global___Refinements.Subclass] | None = ...,
         values: collections.abc.Iterable[Global___Refinements.Value] | None = ...,
+        packed_block_targets: collections.abc.Iterable[edgir.ref_pb2.LocalPath] | None = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["subclasses", b"subclasses", "values", b"values"]) -> None: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "packed_block_targets", b"packed_block_targets", "subclasses", b"subclasses", "values", b"values"
+        ],
+    ) -> None: ...
 
 Global___Refinements: typing_extensions.TypeAlias = Refinements
 
@@ -216,7 +227,6 @@ class LibraryResponse(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
     ELEMENT_FIELD_NUMBER: builtins.int
     REFINEMENTS_FIELD_NUMBER: builtins.int
-    PACKED_BLOCK_TARGETS_FIELD_NUMBER: builtins.int
 
     @property
     def element(self) -> edgir.schema_pb2.Library.NS.Val: ...
@@ -224,28 +234,13 @@ class LibraryResponse(google.protobuf.message.Message):
     def refinements(self) -> Global___Refinements:
         """only valid if element is a top-level block"""
 
-    @property
-    def packed_block_targets(
-        self,
-    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[edgir.ref_pb2.LocalPath]:
-        """only valid if element is a top-level block"""
-
     def __init__(
-        self,
-        *,
-        element: edgir.schema_pb2.Library.NS.Val | None = ...,
-        refinements: Global___Refinements | None = ...,
-        packed_block_targets: collections.abc.Iterable[edgir.ref_pb2.LocalPath] | None = ...,
+        self, *, element: edgir.schema_pb2.Library.NS.Val | None = ..., refinements: Global___Refinements | None = ...
     ) -> None: ...
     def HasField(
         self, field_name: typing.Literal["element", b"element", "refinements", b"refinements"]
     ) -> builtins.bool: ...
-    def ClearField(
-        self,
-        field_name: typing.Literal[
-            "element", b"element", "packed_block_targets", b"packed_block_targets", "refinements", b"refinements"
-        ],
-    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["element", b"element", "refinements", b"refinements"]) -> None: ...
 
 Global___LibraryResponse: typing_extensions.TypeAlias = LibraryResponse
 
