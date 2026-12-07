@@ -4,8 +4,9 @@ from typing_extensions import override
 
 from .Core import Refable
 from .. import edgir
+from .. import edgrpc
 from .Builder import builder
-from .Ports import Port, BasePort
+from .Ports import Port
 from .ConstraintExpr import ConstraintExpr
 from .HdlUserExceptions import BlockDefinitionError
 from .IdentityDict import IdentityDict
@@ -191,3 +192,7 @@ class DesignTop(Block):
         assert isinstance(multipack_block, MultipackBlock), "block must be a part of a MultipackBlock"
         assert multipack_block._parent is self, "block must be in self"
         self._packed_blocks[multipack_part] = path
+
+    def _populate_packed_blocks_proto(self, pb: edgrpc.LibraryResponse) -> None:
+        for _, packed_path in self._packed_blocks.items():
+            pb.packed_block_targets.add().CopyFrom(edgir.LocalPathList(packed_path))
