@@ -539,6 +539,7 @@ class Compiler private (
   protected def resolveRefinementLibrary(
       path: DesignPath,
       blockLibrary: ref.LibraryPath,
+      mixins: Seq[ref.LibraryPath], // applies for first (non-recursive) iteration only, for mixin defaults
       applyInstanceRefinement: Boolean = true // only true for the first (non-recursive) iteration
   ): Option[ref.LibraryPath] = {
     if (refinements.packedBlocks.contains(path)) {
@@ -548,10 +549,10 @@ class Compiler private (
     val nextLibrary =
       Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
         .orElse(refinements.classRefinements.get(blockLibrary))
-        .orElse(library.getBlock(blockLibrary).toOption.flatMap(_.defaultRefinement))
+        .orElse(library.getBlock(blockLibrary, mixins).toOption.flatMap(_.defaultRefinement))
 
     nextLibrary.map { nextLibrary =>
-      resolveRefinementLibrary(path, nextLibrary, false).getOrElse(nextLibrary)
+      resolveRefinementLibrary(path, nextLibrary, Seq(), false).getOrElse(nextLibrary)
     }
   }
 
@@ -571,7 +572,7 @@ class Compiler private (
         elem.HierarchyBlock()
     }
 
-    val (isRefined, refinedLibrary, rawRefinedPb) = resolveRefinementLibrary(path, block.target) match {
+    val (isRefined, refinedLibrary, rawRefinedPb) = resolveRefinementLibrary(path, block.target, block.mixins) match {
       case Some(refinedPath) =>
         val refinedPb = library.getBlock(refinedPath) match {
           case Errorable.Success(blockPb) => blockPb
