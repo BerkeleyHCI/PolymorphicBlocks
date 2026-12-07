@@ -11,7 +11,8 @@ case class Refinements(
     instanceRefinements: Map[DesignPath, ref.LibraryPath] = Map(),
     classValues: Map[(ref.LibraryPath, ref.LocalPath), ExprValue] = Map(), // (class, internal path -> value)
     instanceValues: Map[DesignPath, ExprValue] = Map(),
-    instanceAssigns: Map[DesignPath, DesignPath] = Map()
+    instanceAssigns: Map[DesignPath, DesignPath] = Map(),
+    packedBlocks: Set[DesignPath] = Set()
 ) {
   override def toString: String = {
     val allStrs = Seq(
@@ -25,7 +26,7 @@ case class Refinements(
       },
       if (instanceRefinements.nonEmpty) {
         val elts = instanceRefinements.map { case (dst, cls) =>
-          s"${dst}<-${cls.toSimpleString}"
+          s"$dst<-${cls.toSimpleString}"
         }.mkString(", ")
         Some(s"instanceRefinements($elts)")
       } else {
@@ -54,6 +55,12 @@ case class Refinements(
         Some(s"instanceAssigns($elts)")
       } else {
         None
+      },
+      if (instanceValues.nonEmpty) {
+        val elts = packedBlocks.mkString(", ")
+        Some(s"packedBlocks($elts)")
+      } else {
+        None
       }
     )
 
@@ -68,6 +75,7 @@ case class Refinements(
       classValues = MapUtils.mergeMapSafe(classValues, that.classValues),
       instanceValues = MapUtils.mergeMapSafe(instanceValues, that.instanceValues),
       instanceAssigns = MapUtils.mergeMapSafe(instanceAssigns, that.instanceAssigns),
+      packedBlocks = packedBlocks ++ that.packedBlocks
     )
   }
 
@@ -85,26 +93,29 @@ case class Refinements(
     val (containsClassParams, otherClassParams) = classValues.partition { case (classPath, _) =>
       classParams.contains(classPath)
     }
+    val (containsPackedBlocks, otherPackedBlocks) = packedBlocks.partition(blocks.contains)
     val containsRefinement = Refinements(
       Map(),
       containsBlocks,
       containsClassParams,
       containsParams,
-      containsParamAssigns
+      containsParamAssigns,
+      containsPackedBlocks
     )
     val otherRefinement = Refinements(
       classRefinements,
       otherBlocks,
       otherClassParams,
       otherParams,
-      otherParamAssigns
+      otherParamAssigns,
+      otherPackedBlocks
     )
 
     (containsRefinement, otherRefinement)
   }
 
   def isEmpty: Boolean = {
-    classRefinements.isEmpty && instanceRefinements.isEmpty && classValues.isEmpty && instanceValues.isEmpty
+    classRefinements.isEmpty && instanceRefinements.isEmpty && classValues.isEmpty && instanceValues.isEmpty && packedBlocks.isEmpty
   }
 
   def toPb: hdl.Refinements = {
@@ -139,7 +150,8 @@ case class Refinements(
             source = hdl.Refinements.Value.Source.Path(path.asIndirect.toLocalPath),
             value = hdl.Refinements.Value.Value.Param(source.asIndirect.toLocalPath)
           )
-        }
+        },
+      packedBlockTargets = packedBlocks.map(_.asIndirect.toLocalPath).toSeq
     )
   }
 }
@@ -178,7 +190,8 @@ object Refinements {
           DesignPath() ++ path -> (DesignPath() ++ paramPath)
       }
     }.toMap
+    val packedBlocks = pb.packedBlockTargets.map(path => DesignPath() ++ path).toSet
 
-    Refinements(classRefinements, instanceRefinements, classValues, instanceValues, instanceAssigns)
+    Refinements(classRefinements, instanceRefinements, classValues, instanceValues, instanceAssigns, packedBlocks)
   }
 }
