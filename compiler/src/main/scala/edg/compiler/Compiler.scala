@@ -539,25 +539,19 @@ class Compiler private (
   protected def resolveRefinementLibrary(
       path: DesignPath,
       blockLibrary: ref.LibraryPath,
-      blockPb: elem.HierarchyBlock,
       applyInstanceRefinement: Boolean = true // only true for the first (non-recursive) iteration
-  ): Option[(ref.LibraryPath, elem.HierarchyBlock)] = {
+  ): Option[ref.LibraryPath] = {
     if (refinements.packedBlocks.contains(path)) {
       return None // packed blocks are not refined
     }
 
-    val nextLibrary = Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
-      .orElse(refinements.classRefinements.get(blockLibrary))
-      .orElse(blockPb.defaultRefinement)
+    val nextLibrary =
+      Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
+        .orElse(refinements.classRefinements.get(blockLibrary))
+        .orElse(library.getBlock(blockLibrary).toOption.flatMap(_.defaultRefinement))
 
     nextLibrary.map { nextLibrary =>
-      val nextBlockPb = library.getBlock(nextLibrary) match {
-        case Errorable.Success(blockPb) => blockPb
-        case Errorable.Error(err) =>
-          errors += CompilerError.LibraryError(path, nextLibrary, err)
-          elem.HierarchyBlock()
-      }
-      resolveRefinementLibrary(path, nextLibrary, nextBlockPb, false).getOrElse((nextLibrary, nextBlockPb))
+      resolveRefinementLibrary(path, nextLibrary, false).getOrElse(nextLibrary)
     }
   }
 
@@ -569,17 +563,23 @@ class Compiler private (
   protected def expandBlock(path: DesignPath, progress: Float): Unit = {
     val block = resolveBlock(path).asInstanceOf[wir.BlockLibrary]
 
+    val (isRefined, refinedLibrary) = resolveRefinementLibrary(path, block.target) match {
+      case Some(refinedPath) => (true, refinedPath)
+      case None => (false, block.target)
+    }
+
     val prerefineBlockPb = library.getBlock(block.target, block.mixins) match {
       case Errorable.Success(blockPb) => blockPb
       case Errorable.Error(err) =>
         errors += CompilerError.LibraryError(path, block.target, err)
         elem.HierarchyBlock()
     }
-    val (isRefined, refinedLibrary, refinedPb) =
-      resolveRefinementLibrary(path, block.target, prerefineBlockPb) match {
-        case Some((refinedPath, refinedPb)) => (true, refinedPath, refinedPb)
-        case None => (false, block.target, prerefineBlockPb)
-      }
+    val refinedPb = library.getBlock(refinedLibrary) match {
+      case Errorable.Success(blockPb) => blockPb
+      case Errorable.Error(err) =>
+        errors += CompilerError.LibraryError(path, block.target, err)
+        elem.HierarchyBlock()
+    }
 
     // add class-based refinements - must be set before refinement params
     // note that this operates on the post-refinement class
