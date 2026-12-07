@@ -312,6 +312,31 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
     compiler.getValue(IndirectDesignPath() + "block" + "superParam") should equal(Some(IntValue(0)))
   }
 
+  "Compiler on design with packed blocks" should "drop abstract flag" in {
+    val expected = Design(Block.Block(
+      "topDesign",
+      blocks = SeqMap(
+        "block" -> Block.Block(
+          selfClass = "superclassBlock",
+          params = SeqMap(
+            "superParam" -> ValInit.Integer,
+          ),
+          ports = SeqMap(
+            "port" -> Port.Port(selfClass = "port"),
+          )
+        ),
+      )
+    ))
+    val (compiler, compiled) = testCompile(
+      inputDesign,
+      library,
+      refinements = Refinements(
+        packedBlocks = Set(DesignPath() + "block")
+      ),
+      expectedDesign = Some(expected)
+    )
+  }
+
   "Compiler on block with default refinement" should "work" in {
     val blockDefaultInputDesign = Design(Block.Block(
       "topDesign",
