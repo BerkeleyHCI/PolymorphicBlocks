@@ -549,6 +549,8 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
         self.actual_capacitance = self.Parameter(RangeExpr())
         self.actual_voltage_rating = self.Parameter(RangeExpr())
         self.unpacked_assign(self.elements.params(lambda x: x.actual_voltage_rating), self.actual_voltage_rating)
+        # TODO divide capacitance proportionally
+        self.unpacked_assign(self.elements.params(lambda x: x.actual_capacitance), self.actual_capacitance)
 
         self.extend_upper = self.ArgParameter(extend_upper)
         self.generator_param(self.pos.requested(), self.neg.requested(), self.extend_upper)
