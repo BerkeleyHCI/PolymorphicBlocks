@@ -571,7 +571,7 @@ class Compiler private (
         elem.HierarchyBlock()
     }
 
-    val (isRefined, refinedLibrary, refinedPb) = resolveRefinementLibrary(path, block.target) match {
+    val (isRefined, refinedLibrary, rawRefinedPb) = resolveRefinementLibrary(path, block.target) match {
       case Some(refinedPath) =>
         val refinedPb = library.getBlock(refinedPath) match {
           case Errorable.Success(blockPb) => blockPb
@@ -581,6 +581,13 @@ class Compiler private (
         }
         (true, refinedPath, refinedPb)
       case None => (false, block.target, prerefineBlockPb)
+    }
+
+    // packed blocks drop their abstract flags to not error
+    val refinedPb = if (refinements.packedBlocks.contains(path)) {
+      rawRefinedPb.copy(isAbstract = false)
+    } else {
+      rawRefinedPb
     }
 
     // add class-based refinements - must be set before refinement params

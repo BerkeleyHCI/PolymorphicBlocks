@@ -20,6 +20,7 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
     blocks = Seq(
       Block.Block(
         "superclassBlock",
+        isAbstract = true,
         params = SeqMap(
           "superParam" -> ValInit.Integer,
         ),
@@ -30,6 +31,7 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       Block.Block(
         "superclassDefaultBlock",
         defaultRefinement = Some("subclassBlock"),
+        isAbstract = true,
         params = SeqMap(
           "superParam" -> ValInit.Integer,
         ),
@@ -104,6 +106,13 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
     "topDesign",
     blocks = SeqMap(
       "block" -> Block.Library("superclassBlock"),
+    )
+  ))
+
+  val inputConcreteDesign = Design(Block.Block(
+    "topDesign",
+    blocks = SeqMap(
+      "block" -> Block.Library("subclassBlock"),
     )
   ))
 
@@ -233,9 +242,11 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       "topDesign",
       blocks = SeqMap(
         "block" -> Block.Block(
-          selfClass = "superclassBlock",
+          selfClass = "subclassBlock",
+          superclasses = Seq("superclassBlock", "superclassDefaultBlock"),
           params = SeqMap(
             "superParam" -> ValInit.Integer,
+            "subParam" -> ValInit.Integer,
           ),
           ports = SeqMap(
             "port" -> Port.Port(selfClass = "port"),
@@ -244,10 +255,10 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       )
     ))
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
-        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(5))
+        classValues = Map((LibraryPath("subclassBlock"), Ref("superParam")) -> IntValue(5))
       ),
       expectedDesign = Some(expected)
     )
@@ -256,7 +267,7 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
 
   "Compiler on design with path values" should "work" in {
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
         instanceValues = Map(DesignPath() + "block" + "superParam" -> IntValue(3))
@@ -280,14 +291,25 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
 
   "Compiler on design with path values" should "supersede class values" in {
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
-        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(0)),
+        classValues = Map((LibraryPath("subclassBlock"), Ref("superParam")) -> IntValue(0)),
         instanceValues = Map(DesignPath() + "block" + "superParam" -> IntValue(3))
       )
     )
     compiler.getValue(IndirectDesignPath() + "block" + "superParam") should equal(Some(IntValue(3)))
+  }
+
+  "Compiler on design with path values" should "apply to subclasses" in {
+    val (compiler, compiled) = testCompile(
+      inputConcreteDesign,
+      library,
+      refinements = Refinements(
+        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(0))
+      )
+    )
+    compiler.getValue(IndirectDesignPath() + "block" + "superParam") should equal(Some(IntValue(0)))
   }
 
   "Compiler on block with default refinement" should "work" in {
