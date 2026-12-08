@@ -586,7 +586,7 @@ class Compiler private (
 
     // packed blocks drop their abstract flags to not error
     val refinedPb = refinements.packedBlocks.get(path) match {
-      case Some(cls) if rawRefinedPb.selfClass == Some(cls) => rawRefinedPb.copy(isAbstract = false)
+      case Some(cls) if block.target == cls && block.mixins.isEmpty => rawRefinedPb.copy(isAbstract = false)
       case Some(cls) => {
         errors += CompilerError.PackedBlockClassError(path, cls, block.target)
         elem.HierarchyBlock()

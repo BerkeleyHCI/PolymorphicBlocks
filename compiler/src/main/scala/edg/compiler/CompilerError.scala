@@ -107,14 +107,14 @@ object CompilerError {
   case class PackedBlockClassError(path: DesignPath, packedCls: ref.LibraryPath, blockActualCls: ref.LibraryPath)
       extends CompilerError {
     override def toString: String =
-      s"Packed block expected class ${packedCls.toSimpleString}, got ${blockActualCls.toSimpleString} @ $path"
+      s"Packed block expected class ${packedCls.toSimpleString}, got ${blockActualCls.toSimpleString} or mixins @ $path"
 
     override def toIr: edgcompiler.ErrorRecord = {
       edgcompiler.ErrorRecord(
         path = Some(path.asIndirect.toLocalPath),
         kind = "Invalid packed block class",
         name = "",
-        details = f"expected ${packedCls.toSimpleString}"
+        details = f"expected ${packedCls.toSimpleString}, got ${blockActualCls.toSimpleString} or mixins"
       )
     }
   }
