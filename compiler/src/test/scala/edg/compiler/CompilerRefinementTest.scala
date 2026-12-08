@@ -6,7 +6,7 @@ import matchers.should.Matchers._
 import edg.ElemBuilder._
 import edg.ExprBuilder.{Ref, ValInit, ValueExpr}
 import edg.{CompilerTestUtil, EdgirUtils, wir}
-import edg.wir.{DesignPath, IndirectDesignPath, IndirectStep, Refinements}
+import edg.wir.{DesignPath, EdgirLibrary, IndirectDesignPath, IndirectStep, Refinements}
 
 import scala.collection.SeqMap
 
@@ -331,10 +331,22 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       inputDesign,
       library,
       refinements = Refinements(
-        packedBlocks = Set(DesignPath() + "block")
+        packedBlocks = SeqMap(DesignPath() + "block" -> LibraryPath("superclassBlock"))
       ),
       expectedDesign = Some(expected)
     )
+  }
+
+  "Compiler on design with packed blocks with mismatched class" should "error" in {
+    val compiler = new Compiler(
+      inputDesign,
+      new EdgirLibrary(library),
+      refinements = Refinements(
+        packedBlocks = SeqMap(DesignPath() + "block" -> LibraryPath("subclassBlock"))
+      )
+    )
+    val compiled = compiler.compile()
+    compiler.getErrors() should not be empty
   }
 
   "Compiler on block with default refinement" should "work" in {
