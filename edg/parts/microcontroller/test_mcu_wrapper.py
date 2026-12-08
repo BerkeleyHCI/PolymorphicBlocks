@@ -1,5 +1,5 @@
+import io
 import unittest
-from os import devnull
 from contextlib import redirect_stderr
 from typing_extensions import override
 
@@ -114,8 +114,7 @@ class McuWrapperTestCase(unittest.TestCase):
     def test_overallocate(self) -> None:
         with (
             self.assertRaises(CompilerCheckError),
-            open(devnull, "w") as fnull,
-            redirect_stderr(fnull),
+            redirect_stderr(io.StringIO()),
         ):
             ScalaCompiler.compile(OverallocateTest)
 
@@ -133,16 +132,14 @@ class McuWrapperTestCase(unittest.TestCase):
     def test_assigned_invalid_name(self) -> None:
         with (
             self.assertRaises(CompilerCheckError),
-            open(devnull, "w") as fnull,
-            redirect_stderr(fnull),
+            redirect_stderr(io.StringIO()),
         ):
             ScalaCompiler.compile(AssignedInvalidNameTest)
 
     def test_assigned_invalid_pinnumber(self) -> None:
         with (
             self.assertRaises(CompilerCheckError),
-            open(devnull, "w") as fnull,
-            redirect_stderr(fnull),
+            redirect_stderr(io.StringIO()),
         ):
             ScalaCompiler.compile(AssignedInvalidPinNumberTest)
 

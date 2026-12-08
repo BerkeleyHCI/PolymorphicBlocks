@@ -1,5 +1,5 @@
+import io
 import unittest
-from os import devnull
 from contextlib import redirect_stderr
 
 from typing_extensions import override
@@ -55,8 +55,7 @@ class BadGeneratorTestCase(unittest.TestCase):
     def test_generator_raises(self) -> None:
         with (
             self.assertRaises(CompilerCheckError),
-            open(devnull, "w") as fnull,
-            redirect_stderr(fnull),
+            redirect_stderr(io.StringIO()),
         ):
             ScalaCompiler.compile(GeneratorErrorTop)
         # TODO: inspect the exception, note that it is consumed by the Scala compiler
