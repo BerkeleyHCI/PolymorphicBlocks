@@ -585,10 +585,13 @@ class Compiler private (
     }
 
     // packed blocks drop their abstract flags to not error
-    val refinedPb = if (refinements.packedBlocks.contains(path)) {
-      rawRefinedPb.copy(isAbstract = false)
-    } else {
-      rawRefinedPb
+    val refinedPb = refinements.packedBlocks.get(path) match {
+      case Some(cls) if rawRefinedPb.selfClass == Some(cls) => rawRefinedPb.copy(isAbstract = false)
+      case Some(cls) => {
+        errors += CompilerError.PackedBlockClassError(path, cls, block.target)
+        elem.HierarchyBlock()
+      }
+      case None => rawRefinedPb
     }
 
     // add class-based refinements - must be set before refinement params
