@@ -1,10 +1,13 @@
 import unittest
+from os import devnull
+from contextlib import redirect_stderr
 
 from typing_extensions import override
 
 from .. import edgir
 from . import *
-from .test_elaboration_common import TestPortSink, TestBlockSink, TestBlockSource
+from .test_elaboration_common import TestPortSink, TestBlockSink
+from .ScalaCompilerInterface import ScalaCompiler
 
 
 @abstract_block
@@ -198,3 +201,27 @@ class TopMultipackArrayDesignTestCase(unittest.TestCase):
         expected_constr.assignTunnel.src.ref.steps.add().name = "packed"
         expected_constr.assignTunnel.src.ref.steps.add().name = "result_param"
         self.assertIn(expected_constr, self.constraints)
+
+
+class InvalidMultipackDesign(DesignTop):
+    @override
+    def contents(self) -> None:
+        super().contents()
+        self.sink1 = self.Block(TestBlockSink())
+        self.sink2 = self.Block(TestBlockContainerSink())
+
+    @override
+    def multipack(self) -> None:
+        self.packed = self.Block(MultipackBlockSink())
+        self.pack(self.packed.sink1, ["sink1"])
+        self.pack(self.packed.sink2, ["sink2", "inner"])
+
+
+class InvalidMultipackDesignTestCase(unittest.TestCase):
+    def test_invalid_compile(self) -> None:
+        with (
+            self.assertRaises(CompilerCheckError),
+            open(devnull, "w") as fnull,
+            redirect_stderr(fnull),
+        ):  # suppress generator error
+            self.compiled = ScalaCompiler.compile(InvalidMultipackDesign)
