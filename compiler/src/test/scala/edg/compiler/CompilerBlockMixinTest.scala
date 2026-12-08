@@ -368,6 +368,8 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
       )),
       library
     )
-    compiled.getContents.blocks.toSeqMap("block").getHierarchy.getSelfClass should equal(LibraryPath("concreteMixinBlock"))
+    compiled.getContents.blocks.toSeqMap("block").getHierarchy.getSelfClass should equal(
+      LibraryPath("concreteMixinBlock")
+    )
   }
 }
