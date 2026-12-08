@@ -109,6 +109,7 @@ def process_request(request: edgrpc.HdlRequest) -> Optional[edgrpc.HdlResponse]:
             response.get_library_element.element.CopyFrom(obj_proto)
             if isinstance(obj, DesignTop):
                 obj.refinements().populate_proto(response.get_library_element.refinements)
+                obj._populate_packed_blocks_proto(response.get_library_element.refinements)
         elif request.HasField("elaborate_generator"):
             generator_type = class_from_library(request.elaborate_generator.element, GeneratorBlock)
             generator_obj = generator_type()

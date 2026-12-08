@@ -150,8 +150,25 @@ class Refinements(google.protobuf.message.Message):
             self, oneof_group: typing.Literal["value", b"value"]
         ) -> typing.Literal["expr", "param"] | None: ...
 
+    @typing.final
+    class PackedBlock(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        PATH_FIELD_NUMBER: builtins.int
+        CLS_FIELD_NUMBER: builtins.int
+
+        @property
+        def path(self) -> edgir.ref_pb2.LocalPath: ...
+        @property
+        def cls(self) -> edgir.ref_pb2.LibraryPath: ...
+        def __init__(
+            self, *, path: edgir.ref_pb2.LocalPath | None = ..., cls: edgir.ref_pb2.LibraryPath | None = ...
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["cls", b"cls", "path", b"path"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["cls", b"cls", "path", b"path"]) -> None: ...
+
     SUBCLASSES_FIELD_NUMBER: builtins.int
     VALUES_FIELD_NUMBER: builtins.int
+    PACKED_BLOCK_TARGETS_FIELD_NUMBER: builtins.int
 
     @property
     def subclasses(
@@ -161,13 +178,23 @@ class Refinements(google.protobuf.message.Message):
     def values(
         self,
     ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Refinements.Value]: ...
+    @property
+    def packed_block_targets(
+        self,
+    ) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___Refinements.PackedBlock]: ...
     def __init__(
         self,
         *,
         subclasses: collections.abc.Iterable[Global___Refinements.Subclass] | None = ...,
         values: collections.abc.Iterable[Global___Refinements.Value] | None = ...,
+        packed_block_targets: collections.abc.Iterable[Global___Refinements.PackedBlock] | None = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["subclasses", b"subclasses", "values", b"values"]) -> None: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "packed_block_targets", b"packed_block_targets", "subclasses", b"subclasses", "values", b"values"
+        ],
+    ) -> None: ...
 
 Global___Refinements: typing_extensions.TypeAlias = Refinements
 

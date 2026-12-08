@@ -32,6 +32,15 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
           "mixinPort" -> Port.Library("sinkPort"),
         )
       ),
+      Block.Block(
+        "mixinWithDefault",
+        superclasses = Seq("baseBlock"),
+        defaultRefinement = Some("concreteMixinBlock"),
+        isAbstract = true,
+        ports = SeqMap(
+          "mixinPort" -> Port.Library("sinkPort"),
+        )
+      ),
       Block.Block( // subclass mixin that adds a new port
         "mixinSub",
         superclasses = Seq("mixin"),
@@ -50,7 +59,7 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
       ),
       Block.Block(
         "concreteMixinBlock",
-        superclasses = Seq("baseBlock", "mixin"),
+        superclasses = Seq("baseBlock", "mixin", "mixinWithDefault"),
         ports = SeqMap(
           "port" -> Port.Library("sinkPort"),
           "mixinPort" -> Port.Library("sinkPort"),
@@ -190,7 +199,7 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
           )
         ),
         "block" -> Block.Block(
-          superclasses = Seq("baseBlock", "mixin"),
+          superclasses = Seq("baseBlock", "mixin", "mixinWithDefault"),
           prerefine = "baseBlock",
           prerefineMixins = Seq("mixin"),
           selfClass = "concreteMixinBlock",
@@ -268,7 +277,7 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
           )
         ),
         "block" -> Block.Block(
-          superclasses = Seq("baseBlock", "mixin"),
+          superclasses = Seq("baseBlock", "mixin", "mixinWithDefault"),
           prerefine = "baseBlock",
           selfClass = "concreteMixinBlock",
           ports = SeqMap(
@@ -335,5 +344,32 @@ class CompilerBlockMixinTest extends AnyFlatSpec with CompilerTestUtil {
       equal(Some(BooleanValue(false)))
     compiler.getValue(IndirectDesignPath() + "block" + "mixinSubPort" + IndirectStep.IsConnected) should
       equal(Some(BooleanValue(false)))
+  }
+
+  "Compiler on design with mixin with default refinement" should "apply the refinement" in {
+    val (compiler, compiled) = testCompile(
+      Design(Block.Block(
+        "topDesign",
+        blocks = SeqMap(
+          "source" -> Block.Library("sourceBlock"),
+          "mixinSource" -> Block.Library("sourceBlock"),
+          "block" -> Block.Library("baseBlock", mixins = Seq("mixinWithDefault")),
+        ),
+        links = SeqMap(
+          "link" -> Link.Library("link"),
+          "mixinLink" -> Link.Library("link"),
+        ),
+        constraints = SeqMap(
+          "sourceConnect" -> Constraint.Connected(Ref("source", "port"), Ref("link", "source")),
+          "sinkConnect" -> Constraint.Connected(Ref("block", "port"), Ref("link", "sink")),
+          "mixinSourceConnect" -> Constraint.Connected(Ref("mixinSource", "port"), Ref("mixinLink", "source")),
+          "mixinSinkConnect" -> Constraint.Connected(Ref("block", "mixinPort"), Ref("mixinLink", "sink")),
+        )
+      )),
+      library
+    )
+    compiled.getContents.blocks.toSeqMap("block").getHierarchy.getSelfClass should equal(
+      LibraryPath("concreteMixinBlock")
+    )
   }
 }

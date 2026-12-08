@@ -114,8 +114,6 @@ class GeneratorBlock(Block):
                 ), "legacy self.generator(...) must not have generator_params()"
                 for req_param in self._generator.req_params:
                     pb.generator.required_params.add().CopyFrom(ref_map[req_param])
-            elif (self.__class__, AbstractBlockProperty) in self._elt_properties:
-                pass  # abstract blocks allowed to not define a generator
             else:
                 raise BlockDefinitionError(type(self), "Generator missing generate implementation", "define generate")
             return pb
@@ -138,7 +136,7 @@ class GeneratorBlock(Block):
             ref_map = self._create_ref_map()
             generate_values_map = {path.SerializeToString(): value for (path, value) in generate_values}
 
-            assert (self.__class__, AbstractBlockProperty) not in self._elt_properties  # abstract blocks can't generate
+            assert not self.is_abstract()  # abstract blocks can't generate
             if type(self).generate is not GeneratorBlock.generate:
                 for param in self._generator_params_list:
                     self._generator_param_values[param] = param._from_lit(

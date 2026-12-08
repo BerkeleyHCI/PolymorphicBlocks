@@ -277,6 +277,10 @@ AbstractBlockProperty = EltPropertiesBase()
 class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
     """Base block that has ports (IOs), parameters, and constraints between them."""
 
+    @classmethod
+    def is_abstract(cls) -> bool:
+        return (cls, AbstractBlockProperty) in cls._elt_properties
+
     # __init__ should initialize the object with structural information (parameters, fields)
     # as well as optionally initialization (parameter defaults)
     def __init__(self) -> None:
@@ -369,7 +373,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             or self._elaboration_state == BlockElaborationState.post_generate
         )
 
-        if (self.__class__, AbstractBlockProperty) in self._elt_properties:
+        if self.is_abstract():
             assert isinstance(pb, edgir.HierarchyBlock)
             pb.is_abstract = True
             pb.is_mixin = False

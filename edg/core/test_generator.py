@@ -1,5 +1,5 @@
+import io
 import unittest
-from os import devnull
 from contextlib import redirect_stderr
 
 from typing_extensions import override
@@ -214,7 +214,6 @@ class GeneratorFailureTestCase(unittest.TestCase):
     def test_metadata(self) -> None:
         with (
             self.assertRaises(CompilerCheckError),
-            open(devnull, "w") as fnull,
-            redirect_stderr(fnull),
+            redirect_stderr(io.StringIO()),
         ):  # suppress generator error
             self.compiled = ScalaCompiler.compile(TestGeneratorFailure)

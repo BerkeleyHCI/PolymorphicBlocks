@@ -3,6 +3,7 @@ import warnings
 from abc import abstractmethod
 from functools import cached_property
 from typing import Any, Optional, Dict, Tuple, Mapping
+
 from typing_extensions import override
 import math
 
@@ -528,13 +529,6 @@ class DigitalCapacitor(DiscreteApplication, KiCadImportableBlock):
         return self
 
 
-class CombinedCapacitorElement(Capacitor):  # to avoid an abstract part error
-    @override
-    def contents(self) -> None:
-        super().contents()
-        self.assign(self.actual_capacitance, self.capacitance)  # fake it, since a combined capacitance is handwavey
-
-
 class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     """A packed capacitor that combines multiple individual capacitors into a single component,
     with the sum of or taking the max of the constituent capacitances."""
@@ -542,9 +536,7 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     def __init__(self, *, extend_upper: BoolLike = False) -> None:
         super().__init__()
 
-        self.elements = self.PackedPart(
-            PackedBlockArray(CombinedCapacitorElement(capacitance=RangeExpr(), voltage=RangeExpr()))
-        )
+        self.elements = self.PackedPart(PackedBlockArray(Capacitor(capacitance=RangeExpr(), voltage=RangeExpr())))
         self.pos = self.PackedExport(self.elements.ports_array(lambda x: x.pos))
         self.neg = self.PackedExport(self.elements.ports_array(lambda x: x.neg))
         self.capacitances = self.PackedParameter(self.elements.params_array(lambda x: x.capacitance))
@@ -557,6 +549,7 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
         self.actual_capacitance = self.Parameter(RangeExpr())
         self.actual_voltage_rating = self.Parameter(RangeExpr())
         self.unpacked_assign(self.elements.params(lambda x: x.actual_voltage_rating), self.actual_voltage_rating)
+        # TODO unpacked_assign actual capacitance, need some way to divide it proportionally
 
         self.extend_upper = self.ArgParameter(extend_upper)
         self.generator_param(self.pos.requested(), self.neg.requested(), self.extend_upper)

@@ -77,7 +77,7 @@ class I2sTestCase(unittest.TestCase):
 
     def test_overconnect(self) -> None:
         with self.assertRaises(UnconnectableError):
-            ScalaCompiler.compile(I2sOverconnectTest)
+            I2sOverconnectTest()
 
     def test_frequency(self) -> None:
         ScalaCompiler.compile(I2sSampleRateTest)

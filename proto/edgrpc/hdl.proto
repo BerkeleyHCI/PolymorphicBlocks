@@ -33,8 +33,13 @@ message Refinements {
       edgir.ref.LocalPath param = 4;  // set to a value of another parameter - invalid for classes for now
     }
   }
+  message PackedBlock {
+    edgir.ref.LocalPath path = 1;
+    edgir.ref.LibraryPath cls = 2;
+  }
   repeated Subclass subclasses = 1;
   repeated Value values = 2;
+  repeated PackedBlock packed_block_targets = 3;
 }
 
 

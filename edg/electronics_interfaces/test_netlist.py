@@ -196,8 +196,8 @@ class TestDualHierarchyCircuit(Block):
 
 class NetlistTestCase(unittest.TestCase):
     @staticmethod
-    def generate_single_net(design: Type[Block], refinements: Refinements = Refinements()) -> Netlist:
-        compiled = ScalaCompiler.compile(design, refinements)
+    def generate_single_net(design: Type[Block]) -> Netlist:
+        compiled = ScalaCompiler.compile(design)
         compiled.append_values(RefdesRefinementPass().run(compiled))
         board_netlists = NetlistTransform(compiled).run()
         assert len(board_netlists) == 1, "expected exactly one netlist from design"

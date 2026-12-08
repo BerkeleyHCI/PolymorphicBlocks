@@ -6,7 +6,7 @@ import matchers.should.Matchers._
 import edg.ElemBuilder._
 import edg.ExprBuilder.{Ref, ValInit, ValueExpr}
 import edg.{CompilerTestUtil, EdgirUtils, wir}
-import edg.wir.{DesignPath, IndirectDesignPath, IndirectStep, Refinements}
+import edg.wir.{DesignPath, EdgirLibrary, IndirectDesignPath, IndirectStep, Refinements}
 
 import scala.collection.SeqMap
 
@@ -20,6 +20,7 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
     blocks = Seq(
       Block.Block(
         "superclassBlock",
+        isAbstract = true,
         params = SeqMap(
           "superParam" -> ValInit.Integer,
         ),
@@ -28,8 +29,14 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
         )
       ),
       Block.Block(
+        "mixin",
+        superclasses = Seq("superclassBlock"),
+        isAbstract = true,
+      ),
+      Block.Block(
         "superclassDefaultBlock",
         defaultRefinement = Some("subclassBlock"),
+        isAbstract = true,
         params = SeqMap(
           "superParam" -> ValInit.Integer,
         ),
@@ -104,6 +111,13 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
     "topDesign",
     blocks = SeqMap(
       "block" -> Block.Library("superclassBlock"),
+    )
+  ))
+
+  val inputConcreteDesign = Design(Block.Block(
+    "topDesign",
+    blocks = SeqMap(
+      "block" -> Block.Library("subclassBlock"),
     )
   ))
 
@@ -233,9 +247,11 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       "topDesign",
       blocks = SeqMap(
         "block" -> Block.Block(
-          selfClass = "superclassBlock",
+          selfClass = "subclassBlock",
+          superclasses = Seq("superclassBlock", "superclassDefaultBlock"),
           params = SeqMap(
             "superParam" -> ValInit.Integer,
+            "subParam" -> ValInit.Integer,
           ),
           ports = SeqMap(
             "port" -> Port.Port(selfClass = "port"),
@@ -244,10 +260,10 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
       )
     ))
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
-        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(5))
+        classValues = Map((LibraryPath("subclassBlock"), Ref("superParam")) -> IntValue(5))
       ),
       expectedDesign = Some(expected)
     )
@@ -256,7 +272,7 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
 
   "Compiler on design with path values" should "work" in {
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
         instanceValues = Map(DesignPath() + "block" + "superParam" -> IntValue(3))
@@ -280,14 +296,79 @@ class CompilerRefinementTest extends AnyFlatSpec with CompilerTestUtil {
 
   "Compiler on design with path values" should "supersede class values" in {
     val (compiler, compiled) = testCompile(
-      inputDesign,
+      inputConcreteDesign,
       library,
       refinements = Refinements(
-        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(0)),
+        classValues = Map((LibraryPath("subclassBlock"), Ref("superParam")) -> IntValue(0)),
         instanceValues = Map(DesignPath() + "block" + "superParam" -> IntValue(3))
       )
     )
     compiler.getValue(IndirectDesignPath() + "block" + "superParam") should equal(Some(IntValue(3)))
+  }
+
+  "Compiler on design with path values" should "apply to subclasses" in {
+    val (compiler, compiled) = testCompile(
+      inputConcreteDesign,
+      library,
+      refinements = Refinements(
+        classValues = Map((LibraryPath("superclassBlock"), Ref("superParam")) -> IntValue(0))
+      )
+    )
+    compiler.getValue(IndirectDesignPath() + "block" + "superParam") should equal(Some(IntValue(0)))
+  }
+
+  "Compiler on design with packed blocks" should "drop abstract flag" in {
+    val expected = Design(Block.Block(
+      "topDesign",
+      blocks = SeqMap(
+        "block" -> Block.Block(
+          selfClass = "superclassBlock",
+          params = SeqMap(
+            "superParam" -> ValInit.Integer,
+          ),
+          ports = SeqMap(
+            "port" -> Port.Port(selfClass = "port"),
+          )
+        ),
+      )
+    ))
+    val (compiler, compiled) = testCompile(
+      inputDesign,
+      library,
+      refinements = Refinements(
+        packedBlocks = SeqMap(DesignPath() + "block" -> LibraryPath("superclassBlock"))
+      ),
+      expectedDesign = Some(expected)
+    )
+  }
+
+  "Compiler on design with packed blocks with mismatched class" should "error" in {
+    val compiler = new Compiler(
+      inputDesign,
+      new EdgirLibrary(library),
+      refinements = Refinements(
+        packedBlocks = SeqMap(DesignPath() + "block" -> LibraryPath("subclassBlock"))
+      )
+    )
+    val compiled = compiler.compile()
+    compiler.getErrors().map(_.getClass) should contain(classOf[CompilerError.PackedBlockClassError])
+  }
+
+  "Compiler on design with packed blocks with mixins" should "error" in {
+    val compiler = new Compiler(
+      Design(Block.Block(
+        "topDesign",
+        blocks = SeqMap(
+          "block" -> Block.Library("superclassBlock", mixins = Seq("mixin")),
+        )
+      )),
+      new EdgirLibrary(library),
+      refinements = Refinements(
+        packedBlocks = SeqMap(DesignPath() + "block" -> LibraryPath("superclassBlock"))
+      )
+    )
+    val compiled = compiler.compile()
+    compiler.getErrors().map(_.getClass) should contain(classOf[CompilerError.PackedBlockClassError])
   }
 
   "Compiler on block with default refinement" should "work" in {

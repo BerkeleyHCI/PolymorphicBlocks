@@ -4,8 +4,9 @@ from typing_extensions import override
 
 from .Core import Refable
 from .. import edgir
+from .. import edgrpc
 from .Builder import builder
-from .Ports import Port, BasePort
+from .Ports import Port
 from .ConstraintExpr import ConstraintExpr
 from .HdlUserExceptions import BlockDefinitionError
 from .IdentityDict import IdentityDict
@@ -42,23 +43,21 @@ class DesignTop(Block):
         """Defines top-level refinements.
         Subclasses should define refinements by stacking new refinements on a super().refinements() call."""
 
-        # Include all the packing refinements as instance refinements
-        def make_packing_refinement(
-            multipack_part: Union[Block, PackedBlockAllocate], path: DesignPath
-        ) -> Tuple[DesignPath, Type[Block]]:
+        # deprecation legacy behavior that generates refinements for packed blocks targets
+        multipack_refinements = []
+        for multipack_part, path in self._packed_blocks.items():
             if isinstance(multipack_part, Block):
-                return path, type(multipack_part)
+                multipack_part_type = type(multipack_part)
             elif isinstance(multipack_part, PackedBlockAllocate):
                 assert multipack_part.parent._elt_sample is not None
-                return path, type(multipack_part.parent._elt_sample)
+                multipack_part_type = type(multipack_part.parent._elt_sample)
             else:
                 raise TypeError
+            if multipack_part_type.is_abstract():
+                continue  # new behavior generates packed_block refinements
+            multipack_refinements.append((path, multipack_part_type))
 
-        return Refinements(
-            instance_refinements=[
-                make_packing_refinement(multipack_part, path) for multipack_part, path in self._packed_blocks.items()
-            ]
-        )
+        return Refinements(instance_refinements=multipack_refinements)
 
     def multipack(self) -> None:
         """Defines multipack packing rules, by defining multipack devices and providing packing connections.
@@ -208,3 +207,19 @@ class DesignTop(Block):
         assert isinstance(multipack_block, MultipackBlock), "block must be a part of a MultipackBlock"
         assert multipack_block._parent is self, "block must be in self"
         self._packed_blocks[multipack_part] = path
+
+    def _populate_packed_blocks_proto(self, pb: edgrpc.Refinements) -> None:
+        for multipack_part, packed_path in self._packed_blocks.items():
+            if isinstance(multipack_part, Block):
+                multipack_part_type = type(multipack_part)
+            elif isinstance(multipack_part, PackedBlockAllocate):
+                assert multipack_part.parent._elt_sample is not None
+                multipack_part_type = type(multipack_part.parent._elt_sample)
+            else:
+                raise TypeError
+
+            if not multipack_part_type.is_abstract():
+                continue  # deprecated legacy behavior, which generates refinements instead
+            packed_pb = pb.packed_block_targets.add()
+            packed_pb.path.CopyFrom(edgir.LocalPathList(packed_path))
+            packed_pb.cls.CopyFrom(edgir.libpath(multipack_part_type._static_def_name()))
