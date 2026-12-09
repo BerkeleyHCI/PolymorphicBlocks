@@ -112,7 +112,7 @@ class AnalogSwitchTree(AnalogSwitch, GeneratorBlock):
         self.assign(self.analog_on_resistance, all_switches[0].analog_on_resistance * switch_stage)
 
 
-class AnalogSwitchTreeControlGnd(AnalogSwitchTree, AnalogSwitchControlGnd):
+class AnalogSwitchTreeControlGnd(AnalogSwitchControlGnd, AnalogSwitchTree):
     def __init__(self, *args: Any) -> None:
         super().__init__(*args)
         self.generator_param(self.control_gnd.is_connected())
@@ -192,7 +192,7 @@ class AnalogMuxerControlGnd(BlockInterfaceMixin[AnalogMuxer]):
         self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
 
 
-class AnalogMuxerControlGndImpl(AnalogMuxer, AnalogMuxerControlGnd):
+class AnalogMuxerControlGndImpl(AnalogMuxerControlGnd, AnalogMuxer):
     def __init__(self, *args: Any) -> None:
         super().__init__(*args)
         self.generator_param(self.control_gnd.is_connected())
@@ -263,7 +263,7 @@ class AnalogDemuxerControlGnd(BlockInterfaceMixin[AnalogDemuxer]):
         self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
 
 
-class AnalogDemuxerControlGndImpl(AnalogDemuxer, AnalogDemuxerControlGnd):
+class AnalogDemuxerControlGndImpl(AnalogDemuxerControlGnd, AnalogDemuxer):
     def __init__(self, *args: Any) -> None:
         super().__init__(*args)
         self.generator_param(self.control_gnd.is_connected())
