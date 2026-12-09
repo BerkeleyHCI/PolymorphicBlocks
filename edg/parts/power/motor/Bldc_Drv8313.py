@@ -126,7 +126,7 @@ class Drv8313(BldcDriver, GeneratorBlock):
         self.outs = self.Port(Vector(DigitalSource.empty()))
         self.pgnd_sense = self.Port(Vector(AnalogSource.empty()), optional=True)  # generates sense resistors if used
         self.risense_res = self.ArgParameter(risense_res)
-        self.generator_param(self.pgnd_sense.requested())
+        self.generator_param(self.nsleep.is_connected(), self.pgnd_sense.requested())
 
     @override
     def contents(self) -> None:
@@ -147,10 +147,6 @@ class Drv8313(BldcDriver, GeneratorBlock):
             self.ic.vm.as_ground(), self.ic.vcp
         )
 
-        self.nsleep_default = self.Block(DigitalSourceConnected()).out_with_default(
-            self.ic.nsleep, self.nsleep, self.ic.v3p3.as_digital_source()
-        )
-
     @override
     def generate(self) -> None:
         super().generate()
@@ -159,6 +155,12 @@ class Drv8313(BldcDriver, GeneratorBlock):
         self.pgnd_res = ElementDict[CurrentSenseResistor]()
         self.pgnd_sense.defined()
         self.outs.defined()
+
+        if self.nsleep.is_connected():
+            self.connect(self.nsleep, self.ic.nsleep)
+        else:
+            self.connect(self.ic.nsleep, self.ic.v3p3.as_digital_source())
+
         for i in ["1", "2", "3"]:
             pgnd_pin = self.ic.pgnds.request(i)
             out = self.outs.append_elt(DigitalSource.empty(), i)
