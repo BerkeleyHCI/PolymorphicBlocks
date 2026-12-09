@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, override
 from typing_extensions import TypeVar
 from deprecated import deprecated
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import InitParamBinding, ParamBinding
+from .Binding import ParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
