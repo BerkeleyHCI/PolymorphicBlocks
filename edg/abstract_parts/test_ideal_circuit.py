@@ -1,12 +1,14 @@
 import unittest
 
+from typing_extensions import override
+
 from ..electronics_interfaces import *
 from .IoController import IoController
 from .LinearRegulator import LinearRegulator
 from .SwitchingVoltageRegulator import BoostConverter
 
 
-class IdealCircuitTestTop(Block):
+class IdealCircuitTestTop(DesignTop):
     def __init__(self) -> None:
         super().__init__()
         self.gnd = self.Block(DummyGround())
@@ -28,9 +30,11 @@ class IdealCircuitTestTop(Block):
         self.require(self.pwr.current_draw == 3 * Amp(tol=0))
         self.require(self.reg_draw.voltage == 2 * Volt(tol=0))
 
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(class_values=[(IdealModel, ["allow_ideal"], True)])
+
 
 class IdealCircuitTest(unittest.TestCase):
     def test_ideal_circuit(self) -> None:
-        ScalaCompiler.compile(
-            IdealCircuitTestTop, refinements=Refinements(class_values=[(IdealModel, ["allow_ideal"], True)])
-        )
+        ScalaCompiler.compile(IdealCircuitTestTop)

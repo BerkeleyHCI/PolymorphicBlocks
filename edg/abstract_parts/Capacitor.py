@@ -1,7 +1,9 @@
 import re
 import warnings
 from abc import abstractmethod
+from functools import cached_property
 from typing import Any, Optional, Dict, Tuple, Mapping
+
 from typing_extensions import override
 import math
 
@@ -218,23 +220,26 @@ class TableCapacitor(PartsTableSelector, Capacitor):
         self.assign(self.actual_voltage_rating, row[self.VOLTAGE_RATING])
         self.assign(self.actual_capacitance, row[self.CAPACITANCE])
 
-    @override
-    def _row_filter(self, row: PartsTableRow) -> bool:
+    @cached_property
+    def _row_filter_derated_voltage(self) -> Range:
         if not math.isnan(self.get(self.voltage_rating_derating)):
-            derated_voltage = self.get(self.voltage) / self.get(self.voltage_rating_derating)
             warnings.warn(
                 f"voltage_rating_derating is deprecated and should be replaced with voltage_margin which has inverted semantics",
                 DeprecationWarning,
             )
             # 2.0 must be sync'd up with the default value
             assert self.get(self.voltage_margin) == 2.0, "cannot use both voltage_rating_derating and voltage_margin"
+            return self.get(self.voltage) / self.get(self.voltage_rating_derating)
         else:
-            derated_voltage = self.get(self.voltage) * self.get(self.voltage_margin)
+            return self.get(self.voltage) * self.get(self.voltage_margin)
 
+    @override
+    def _row_filter(self, row: PartsTableRow) -> bool:
+        derated_voltage = self._row_filter_derated_voltage
         return (
-            super()._row_filter(row)
-            and derated_voltage.fuzzy_in(row[self.VOLTAGE_RATING])
+            derated_voltage.fuzzy_in(row[self.VOLTAGE_RATING])
             and self._row_filter_capacitance(row)
+            and super()._row_filter(row)
         )
 
     def _row_filter_capacitance(self, row: PartsTableRow) -> bool:
@@ -277,8 +282,10 @@ class TableDeratingCapacitor(TableCapacitor):
 
     @override
     def _row_filter_capacitance(self, row: PartsTableRow) -> bool:
-        # post-derating capacitance filtering is in _table_postprocess
-        return Range.exact(row[self.NOMINAL_CAPACITANCE]).fuzzy_in(self.get(self.single_nominal_capacitance))
+        # do a quick pre-filtering on capacitance, for efficiency
+        return (row[self.CAPACITANCE] * Range(self.DERATE_LOWEST, self.MAX_PARALLEL_COUNT)).intersects(
+            self.get(self.capacitance)
+        ) and Range.exact(row[self.NOMINAL_CAPACITANCE]).fuzzy_in(self.get(self.single_nominal_capacitance))
 
     @override
     def _table_postprocess(self, table: PartsTable) -> PartsTable:
@@ -526,13 +533,6 @@ class DigitalCapacitor(DiscreteApplication, KiCadImportableBlock):
         return self
 
 
-class CombinedCapacitorElement(Capacitor):  # to avoid an abstract part error
-    @override
-    def contents(self) -> None:
-        super().contents()
-        self.assign(self.actual_capacitance, self.capacitance)  # fake it, since a combined capacitance is handwavey
-
-
 class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     """A packed capacitor that combines multiple individual capacitors into a single component,
     with the sum of or taking the max of the constituent capacitances."""
@@ -540,9 +540,7 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
     def __init__(self, *, extend_upper: BoolLike = False) -> None:
         super().__init__()
 
-        self.elements = self.PackedPart(
-            PackedBlockArray(CombinedCapacitorElement(capacitance=RangeExpr(), voltage=RangeExpr()))
-        )
+        self.elements = self.PackedPart(PackedBlockArray(Capacitor(capacitance=RangeExpr(), voltage=RangeExpr())))
         self.pos = self.PackedExport(self.elements.ports_array(lambda x: x.pos))
         self.neg = self.PackedExport(self.elements.ports_array(lambda x: x.neg))
         self.capacitances = self.PackedParameter(self.elements.params_array(lambda x: x.capacitance))
@@ -555,6 +553,7 @@ class CombinedCapacitor(MultipackDevice, MultipackBlock, GeneratorBlock):
         self.actual_capacitance = self.Parameter(RangeExpr())
         self.actual_voltage_rating = self.Parameter(RangeExpr())
         self.unpacked_assign(self.elements.params(lambda x: x.actual_voltage_rating), self.actual_voltage_rating)
+        # TODO unpacked_assign actual capacitance, need some way to divide it proportionally
 
         self.extend_upper = self.ArgParameter(extend_upper)
         self.generator_param(self.pos.requested(), self.neg.requested(), self.extend_upper)

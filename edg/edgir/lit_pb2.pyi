@@ -8,190 +8,168 @@ Package : edg.lit
 Literals for assorted priitive types, i.e fixed constant values.
 """
 
-from collections import abc as _abc
-from edgir import common_pb2 as _common_pb2
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-from google.protobuf.internal import containers as _containers
-import builtins as _builtins
+import builtins
+import collections.abc
+from .. import edgir
+import google.protobuf.descriptor
+import google.protobuf.internal.containers
+import google.protobuf.message
 import sys
-import typing as _typing
+import typing
 
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
-@_typing.final
-class FloatLit(_message.Message):
+@typing.final
+class FloatLit(google.protobuf.message.Message):
     """* The core expression primitives we start with are the value
     literals that we can use
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    VAL_FIELD_NUMBER: _builtins.int
-    val: _builtins.float
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    VAL_FIELD_NUMBER: builtins.int
+    val: builtins.float
 
-    def __init__(self, *, val: _builtins.float = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["val", b"val"]
+    def __init__(self, *, val: builtins.float = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["val", b"val"]) -> None: ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+Global___FloatLit: typing_extensions.TypeAlias = FloatLit
 
-Global___FloatLit: _TypeAlias = FloatLit
+@typing.final
+class IntLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    VAL_FIELD_NUMBER: builtins.int
+    val: builtins.int
 
-@_typing.final
-class IntLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    VAL_FIELD_NUMBER: _builtins.int
-    val: _builtins.int
+    def __init__(self, *, val: builtins.int = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["val", b"val"]) -> None: ...
 
-    def __init__(self, *, val: _builtins.int = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["val", b"val"]
+Global___IntLit: typing_extensions.TypeAlias = IntLit
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+@typing.final
+class BoolLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    VAL_FIELD_NUMBER: builtins.int
+    val: builtins.bool
 
-Global___IntLit: _TypeAlias = IntLit
+    def __init__(self, *, val: builtins.bool = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["val", b"val"]) -> None: ...
 
-@_typing.final
-class BoolLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    VAL_FIELD_NUMBER: _builtins.int
-    val: _builtins.bool
+Global___BoolLit: typing_extensions.TypeAlias = BoolLit
 
-    def __init__(self, *, val: _builtins.bool = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["val", b"val"]
+@typing.final
+class TextLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    VAL_FIELD_NUMBER: builtins.int
+    val: builtins.str
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def __init__(self, *, val: builtins.str = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["val", b"val"]) -> None: ...
 
-Global___BoolLit: _TypeAlias = BoolLit
+Global___TextLit: typing_extensions.TypeAlias = TextLit
 
-@_typing.final
-class TextLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    VAL_FIELD_NUMBER: _builtins.int
-    val: _builtins.str
+@typing.final
+class RangeLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    MINIMUM_FIELD_NUMBER: builtins.int
+    MAXIMUM_FIELD_NUMBER: builtins.int
 
-    def __init__(self, *, val: _builtins.str = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["val", b"val"]
-
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___TextLit: _TypeAlias = TextLit
-
-@_typing.final
-class RangeLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    MINIMUM_FIELD_NUMBER: _builtins.int
-    MAXIMUM_FIELD_NUMBER: _builtins.int
-
-    @_builtins.property
+    @property
     def minimum(self) -> Global___ValueLit: ...
-    @_builtins.property
+    @property
     def maximum(self) -> Global___ValueLit: ...
     def __init__(self, *, minimum: Global___ValueLit | None = ..., maximum: Global___ValueLit | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum"]
+    def HasField(self, field_name: typing.Literal["maximum", b"maximum", "minimum", b"minimum"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["maximum", b"maximum", "minimum", b"minimum"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum"]
+Global___RangeLit: typing_extensions.TypeAlias = RangeLit
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+@typing.final
+class StructLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-Global___RangeLit: _TypeAlias = RangeLit
+    @typing.final
+    class MembersEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
 
-@_typing.final
-class StructLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-
-    @_typing.final
-    class MembersEntry(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
-        KEY_FIELD_NUMBER: _builtins.int
-        VALUE_FIELD_NUMBER: _builtins.int
-        key: _builtins.str
-
-        @_builtins.property
+        @property
         def value(self) -> Global___ValueLit: ...
-        def __init__(self, *, key: _builtins.str = ..., value: Global___ValueLit | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
+        def __init__(self, *, key: builtins.str = ..., value: Global___ValueLit | None = ...) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
-        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
+    MEMBERS_FIELD_NUMBER: builtins.int
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def members(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, Global___ValueLit]: ...
+    def __init__(self, *, members: collections.abc.Mapping[builtins.str, Global___ValueLit] | None = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["members", b"members"]) -> None: ...
 
-    MEMBERS_FIELD_NUMBER: _builtins.int
+Global___StructLit: typing_extensions.TypeAlias = StructLit
 
-    @_builtins.property
-    def members(self) -> _containers.MessageMap[_builtins.str, Global___ValueLit]: ...
-    def __init__(self, *, members: _abc.Mapping[_builtins.str, Global___ValueLit] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["members", b"members"]
+@typing.final
+class ArrayLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    ELTS_FIELD_NUMBER: builtins.int
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def elts(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ValueLit]: ...
+    def __init__(self, *, elts: collections.abc.Iterable[Global___ValueLit] | None = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["elts", b"elts"]) -> None: ...
 
-Global___StructLit: _TypeAlias = StructLit
+Global___ArrayLit: typing_extensions.TypeAlias = ArrayLit
 
-@_typing.final
-class ArrayLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    ELTS_FIELD_NUMBER: _builtins.int
-
-    @_builtins.property
-    def elts(self) -> _containers.RepeatedCompositeFieldContainer[Global___ValueLit]: ...
-    def __init__(self, *, elts: _abc.Iterable[Global___ValueLit] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["elts", b"elts"]
-
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___ArrayLit: _TypeAlias = ArrayLit
-
-@_typing.final
-class ErrorLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    MESSAGE_FIELD_NUMBER: _builtins.int
-    message: _builtins.str
+@typing.final
+class ErrorLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    MESSAGE_FIELD_NUMBER: builtins.int
+    message: builtins.str
     "if errors propagate, empty means this was propagated to avoid error spam"
 
-    def __init__(self, *, message: _builtins.str = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["message", b"message"]
+    def __init__(self, *, message: builtins.str = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["message", b"message"]) -> None: ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+Global___ErrorLit: typing_extensions.TypeAlias = ErrorLit
 
-Global___ErrorLit: _TypeAlias = ErrorLit
+@typing.final
+class ValueLit(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    FLOATING_FIELD_NUMBER: builtins.int
+    INTEGER_FIELD_NUMBER: builtins.int
+    BOOLEAN_FIELD_NUMBER: builtins.int
+    TEXT_FIELD_NUMBER: builtins.int
+    STRUCT_FIELD_NUMBER: builtins.int
+    RANGE_FIELD_NUMBER: builtins.int
+    ARRAY_FIELD_NUMBER: builtins.int
+    ERROR_FIELD_NUMBER: builtins.int
+    META_FIELD_NUMBER: builtins.int
 
-@_typing.final
-class ValueLit(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    FLOATING_FIELD_NUMBER: _builtins.int
-    INTEGER_FIELD_NUMBER: _builtins.int
-    BOOLEAN_FIELD_NUMBER: _builtins.int
-    TEXT_FIELD_NUMBER: _builtins.int
-    STRUCT_FIELD_NUMBER: _builtins.int
-    RANGE_FIELD_NUMBER: _builtins.int
-    ARRAY_FIELD_NUMBER: _builtins.int
-    ERROR_FIELD_NUMBER: _builtins.int
-    META_FIELD_NUMBER: _builtins.int
-
-    @_builtins.property
+    @property
     def floating(self) -> Global___FloatLit: ...
-    @_builtins.property
+    @property
     def integer(self) -> Global___IntLit: ...
-    @_builtins.property
+    @property
     def boolean(self) -> Global___BoolLit: ...
-    @_builtins.property
+    @property
     def text(self) -> Global___TextLit: ...
-    @_builtins.property
+    @property
     def struct(self) -> Global___StructLit: ...
-    @_builtins.property
+    @property
     def range(self) -> Global___RangeLit: ...
-    @_builtins.property
+    @property
     def array(self) -> Global___ArrayLit: ...
-    @_builtins.property
+    @property
     def error(self) -> Global___ErrorLit:
         """may either propagate or be treated as unsolved"""
 
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata: ...
     def __init__(
         self,
         *,
@@ -203,61 +181,60 @@ class ValueLit(_message.Message):
         range: Global___RangeLit | None = ...,
         array: Global___ArrayLit | None = ...,
         error: Global___ErrorLit | None = ...,
-        meta: _common_pb2.Metadata | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "array",
-        b"array",
-        "boolean",
-        b"boolean",
-        "error",
-        b"error",
-        "floating",
-        b"floating",
-        "integer",
-        b"integer",
-        "meta",
-        b"meta",
-        "range",
-        b"range",
-        "struct",
-        b"struct",
-        "text",
-        b"text",
-        "type",
-        b"type",
-    ]
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "boolean",
+            b"boolean",
+            "error",
+            b"error",
+            "floating",
+            b"floating",
+            "integer",
+            b"integer",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "struct",
+            b"struct",
+            "text",
+            b"text",
+            "type",
+            b"type",
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "boolean",
+            b"boolean",
+            "error",
+            b"error",
+            "floating",
+            b"floating",
+            "integer",
+            b"integer",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "struct",
+            b"struct",
+            "text",
+            b"text",
+            "type",
+            b"type",
+        ],
+    ) -> None: ...
+    def WhichOneof(
+        self, oneof_group: typing.Literal["type", b"type"]
+    ) -> typing.Literal["floating", "integer", "boolean", "text", "struct", "range", "array", "error"] | None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "array",
-        b"array",
-        "boolean",
-        b"boolean",
-        "error",
-        b"error",
-        "floating",
-        b"floating",
-        "integer",
-        b"integer",
-        "meta",
-        b"meta",
-        "range",
-        b"range",
-        "struct",
-        b"struct",
-        "text",
-        b"text",
-        "type",
-        b"type",
-    ]
-
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_type: _TypeAlias = _typing.Literal[
-        "floating", "integer", "boolean", "text", "struct", "range", "array", "error"
-    ]
-    _WhichOneofArgType_type: _TypeAlias = _typing.Literal["type", b"type"]
-
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_type) -> _WhichOneofReturnType_type | None: ...
-
-Global___ValueLit: _TypeAlias = ValueLit
+Global___ValueLit: typing_extensions.TypeAlias = ValueLit

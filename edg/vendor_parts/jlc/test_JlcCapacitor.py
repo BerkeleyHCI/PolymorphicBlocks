@@ -1,8 +1,9 @@
 import unittest
+from typing_extensions import override
 from .JlcCapacitor import *
 
 
-class JlcCapacitorTestTop(Block):
+class JlcCapacitorTestTop(DesignTop):
     def __init__(self) -> None:
         super().__init__()
         self.dut = self.Block(JlcCapacitor(capacitance=10 * nFarad(tol=0.1), voltage=(0, 3.3) * Volt))
@@ -10,7 +11,25 @@ class JlcCapacitorTestTop(Block):
         self.dummyb = self.Block(DummyPassive()).connected(self.dut.neg)
 
 
-class JlcBigCapacitorTestTop(Block):
+class JlcCapacitorTestPart(JlcCapacitorTestTop):
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(instance_values=[(["dut", "part"], "CL21B103KBANNNC")])
+
+
+class JlcCapacitorTestMinPackage(JlcCapacitorTestTop):
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(instance_values=[(["dut", "filter_area"], Range.from_lower(4.0))])
+
+
+class JlcCapacitorTestFootprint(JlcCapacitorTestTop):
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(instance_values=[(["dut", "filter_footprints"], ["Capacitor_SMD:C_0805_2012Metric"])])
+
+
+class JlcBigCapacitorTestTop(DesignTop):
     def __init__(self) -> None:
         super().__init__()
         self.dut = self.Block(JlcCapacitor(capacitance=(50, 1000) * uFarad, voltage=(0, 3.3) * Volt))
@@ -26,25 +45,18 @@ class CapacitorTestCase(unittest.TestCase):
         self.assertEqual(compiled.get_value(["dut", "lcsc_part"]), "C15195")
 
     def test_capacitor_part(self) -> None:
-        compiled = ScalaCompiler.compile(
-            JlcCapacitorTestTop, Refinements(instance_values=[(["dut", "part"], "CL21B103KBANNNC")])
-        )
+        compiled = ScalaCompiler.compile(JlcCapacitorTestPart)
         self.assertEqual(compiled.get_value(["dut", "fp_footprint"]), "Capacitor_SMD:C_0805_2012Metric")
         self.assertEqual(compiled.get_value(["dut", "fp_part"]), "CL21B103KBANNNC")
 
     def test_capacitor_min_package(self) -> None:
-        compiled = ScalaCompiler.compile(
-            JlcCapacitorTestTop, Refinements(instance_values=[(["dut", "filter_area"], Range.from_lower(4.0))])
-        )
+        compiled = ScalaCompiler.compile(JlcCapacitorTestMinPackage)
         self.assertEqual(compiled.get_value(["dut", "fp_footprint"]), "Capacitor_SMD:C_0603_1608Metric")
         self.assertEqual(compiled.get_value(["dut", "fp_part"]), "0603B103K500NT")
         self.assertEqual(compiled.get_value(["dut", "lcsc_part"]), "C57112")
 
     def test_capacitor_footprint(self) -> None:
-        compiled = ScalaCompiler.compile(
-            JlcCapacitorTestTop,
-            Refinements(instance_values=[(["dut", "filter_footprints"], ["Capacitor_SMD:C_0805_2012Metric"])]),
-        )
+        compiled = ScalaCompiler.compile(JlcCapacitorTestFootprint)
         self.assertEqual(compiled.get_value(["dut", "fp_footprint"]), "Capacitor_SMD:C_0805_2012Metric")
 
     def test_multi_capacitor(self) -> None:

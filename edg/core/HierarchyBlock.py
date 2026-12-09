@@ -128,6 +128,7 @@ class BlockPrototype(Generic[BlockPrototypeType]):
     This class is automatically created on Block instantiations by the BlockMeta metaclass __init__ hook."""
 
     def __init__(self, tpe: Type[BlockPrototypeType], args: Tuple[Any, ...], kwargs: Dict[str, Any]) -> None:
+        assert issubclass(tpe, Block)
         self._tpe = tpe
         self._args = args
         self._kwargs = kwargs
@@ -558,7 +559,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
             raise EdgTypeError("with_mixin param", tpe, BlockInterfaceMixin)
         if isinstance(self, BlockInterfaceMixin) and self._is_mixin():
             raise BlockDefinitionError(type(self), "mixins can not have with_mixin")
-        if (self.__class__, AbstractBlockProperty) not in self._elt_properties:
+        if not self.is_abstract():
             raise BlockDefinitionError(type(self), "mixins can only be added to abstract classes")
         if not isinstance(self, tpe_cls._get_mixin_base()):
             raise EdgTypeError(f"block not an instance of mixin base", self, tpe_cls._get_mixin_base())

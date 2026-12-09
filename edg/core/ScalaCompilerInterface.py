@@ -137,9 +137,7 @@ class ScalaCompilerInstance:
                 [str(java_bin), "-jar", jar_path], stdin=subprocess.PIPE, stdout=subprocess.PIPE
             )
 
-    def compile(
-        self, block: Type[Block], refinements: Refinements = Refinements(), *, ignore_errors: bool = False
-    ) -> CompiledDesign:
+    def compile(self, block: Type[Block], *, ignore_errors: bool = False) -> CompiledDesign:
         from ..hdl_server.__main__ import process_request
 
         self.check_started()
@@ -149,13 +147,9 @@ class ScalaCompilerInstance:
         assert self.process.stdout is not None
         request_serializer = BufferSerializer[edgrpc.CompilerRequest](self.process.stdin)
 
-        block_obj = block()
-        request = edgrpc.CompilerRequest(design=edgir.Design(contents=builder.elaborate_toplevel(block_obj)))
-        if isinstance(block_obj, DesignTop):
-            refinements = block_obj.refinements() + refinements
-        refinements.populate_proto(request.refinements)
-
         # write the initial request to the compiler process
+        request = edgrpc.CompilerRequest()
+        request.top.target.name = block._static_def_name()
         request_serializer.write(request)
 
         # until the compiler gives back the response, this acts as the HDL server,

@@ -76,7 +76,7 @@ class TableCrystal(PartsTableSelector, Crystal):
 
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
-        return super()._row_filter(row) and (row[self.FREQUENCY] in self.get(self.frequency))
+        return (row[self.FREQUENCY] in self.get(self.frequency)) and super()._row_filter(row)
 
     @override
     def _row_generate(self, row: PartsTableRow) -> None:

@@ -52,7 +52,7 @@ class UartTestCase(unittest.TestCase):
 
     def test_overconnect(self) -> None:
         with self.assertRaises(UnconnectableError):
-            ScalaCompiler.compile(UartOverconnectTest)
+            UartOverconnectTest()
 
     def test_frequency(self) -> None:
         ScalaCompiler.compile(UartFrequencyTest)

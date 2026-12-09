@@ -52,3 +52,38 @@ class CompiledDesignExportTestCase(unittest.TestCase):
         compiled = ScalaCompiler.compile(ParamErrorsBlock, ignore_errors=True)
         result = CompiledDesignExportTransform(compiled).transform()
         self.assertEqual(result.params["param_a"].value, None)
+
+    def test_prettify_json(self) -> None:
+        TEST_STR = """\
+            "led": {
+              "params": {
+                "input_thresholds": {
+                  "type": "range",
+                  "value": [
+                    0.800000011920929,
+                    2.0
+                  ],
+                  "doc": "test"
+                },
+                "output_thresholds": {
+                  "type": "range",
+                  "value": [
+                    0.0,
+                    3.134999990463257
+                  ]
+                },
+                "pullup_capable": {
+                  "type": "boolean",
+                  "value": true
+                },
+              },
+            },"""
+        EXPECTED_STR = """\
+            "led": {
+              "params": {
+                "input_thresholds": { "type": "range", "value": [0.800000011920929, 2.0], "doc": "test" },
+                "output_thresholds": { "type": "range", "value": [0.0, 3.134999990463257] },
+                "pullup_capable": { "type": "boolean", "value": true },
+              },
+            },"""
+        self.assertEqual(CompiledDesignExportTransform.prettify_serialized_json(TEST_STR), EXPECTED_STR)

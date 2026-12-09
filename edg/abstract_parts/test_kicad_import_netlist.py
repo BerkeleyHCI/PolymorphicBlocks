@@ -1,6 +1,8 @@
 # this class lives in electronics_abstract_parts since it requires the Resistor
 import unittest
 
+from typing_extensions import override
+
 # to avoid re-defining NetBlock, this makes specific imports instead of 'from . import *'
 from ..core import *
 from ..electronics_model import Passive, FootprintBlock, Ohm, Volt, Watt, DummyDevice
@@ -15,13 +17,21 @@ class PassiveDummy(Block):
         self.port = self.Port(Passive(), [InOut])
 
 
-class KiCadBlackboxTop(Block):
+class KiCadBlackboxTop(DesignTop):
     def __init__(self) -> None:
         super().__init__()
         self.dut = self.Block(KiCadBlackboxBlock())
         (self.dummypwr,), _ = self.chain(self.dut.pwr, self.Block(PassiveDummy()))
         (self.dummygnd,), _ = self.chain(self.dut.gnd, self.Block(PassiveDummy()))
         (self.dummyout,), _ = self.chain(self.dut.out, self.Block(PassiveDummy()))
+
+    @override
+    def refinements(self) -> Refinements:
+        return Refinements(
+            class_refinements=[
+                (Resistor, DummyResistor),
+            ]
+        )
 
 
 class DummyResistor(Resistor, DummyDevice, FootprintBlock):
@@ -42,14 +52,7 @@ class DummyResistor(Resistor, DummyDevice, FootprintBlock):
 
 class KiCadImportBlackboxTestCase(unittest.TestCase):
     def test_netlist(self) -> None:
-        net = NetlistTestCase.generate_single_net(
-            KiCadBlackboxTop,
-            refinements=Refinements(
-                class_refinements=[
-                    (Resistor, DummyResistor),
-                ]
-            ),
-        )
+        net = NetlistTestCase.generate_single_net(KiCadBlackboxTop)
         # note, dut pruned out from paths since it's the only block in the top-level
         self.assertIn(
             Net(

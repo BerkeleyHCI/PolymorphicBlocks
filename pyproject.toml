@@ -17,7 +17,7 @@ classifiers = [
 ]
 keywords = ["PCB", "hardware description language"]
 dependencies = [
-    "protobuf >= 3.20.0",
+    "protobuf >= 5.29.6",
     "sexpdata ~= 1.0",
     "Deprecated ~= 1.0",
     "typing_extensions >= 4.4.0",
@@ -32,6 +32,12 @@ dev = [
     "types-Deprecated==1.2.9.20240311",
     "types-protobuf"
 ]
+protobuild = [
+    "protobuf==5.29.6",  # last version < 6
+    "grpcio-tools==1.71.0",
+    "mypy-protobuf==3.7.0",
+    "protoletariat==3.3.10",  # last version, no longer updated, requires protobuf < 6
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -41,6 +47,7 @@ include = ["edg*"]
 "edg" = ["core/resources/edg-compiler-precompiled.jar", "**/*.kicad_sch", "**/*.json", "**/*.csv", "**/py.typed"]
 
 [tool.mypy]
+exclude = ["build/"]
 enable_error_code = ["explicit-override"]
 strict = true
 

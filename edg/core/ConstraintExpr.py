@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from abc import abstractmethod
+from functools import cached_property
 from typing import Generic, Any, TYPE_CHECKING, Tuple, Type, Optional, Union, Iterable, overload, NoReturn
 
 from deprecated import deprecated
@@ -28,7 +29,6 @@ from .. import edgir
 
 if TYPE_CHECKING:
     from .Ports import BasePort
-    from .Blocks import BaseBlock
 
 
 SelfType = TypeVar("SelfType", bound="ConstraintExpr")
@@ -39,6 +39,9 @@ CastableType = TypeVar("CastableType", contravariant=True, default=Any)
 class ConstraintExpr(Refable, Generic[WrappedType, CastableType]):
     """Base class for constraint expressions. Basically a container for operations.
     Actual meaning is held in the Binding.
+
+    ConstraintExpr is not context-dependent and references the same target (when bound)
+    regardless of where it is constructed.
     """
 
     _CASTABLE_TYPES: Tuple[Type[CastableType], ...]  # for use in ininstance(), excluding self-cls
@@ -80,7 +83,6 @@ class ConstraintExpr(Refable, Generic[WrappedType, CastableType]):
             self.initializer = None
         else:
             self.initializer = self._to_expr_type(initializer)
-        self._context: Optional[BaseBlock] = builder._current_block()
 
     def _get_exprs(self) -> Iterable[Union[ConstraintExpr, BasePort]]:
         assert self.binding is not None
@@ -96,9 +98,6 @@ class ConstraintExpr(Refable, Generic[WrappedType, CastableType]):
     def _bind(self: SelfType, binding: Binding) -> SelfType:
         """Returns a clone of this object with the specified binding. This object must be unbound."""
         assert not self._is_bound()
-        assert (
-            self._context is None or builder.block() is self._context
-        ), f"can't clone in original context {self._context} to different new context {builder.block()}"
         if not isinstance(binding, ParamBinding):
             assert self.initializer is None, "Only Parameters may have initializers"
         clone: SelfType = type(self)(self.initializer)
@@ -452,8 +451,6 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         if initializer is not None and not isinstance(initializer, RangeExpr):
             initializer = self._to_expr_type(initializer)
         super().__init__(initializer)
-        self._lower = FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.min))
-        self._upper = FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
 
     def _initializer_to(self, target: ConstraintExpr) -> BoolExpr:
         # must also handle initializer mode (subset, superset) here
@@ -479,13 +476,13 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         return self._create_binary_op(self._to_expr_type(other), self, RangeSetOp.hull)
 
     def lower(self) -> FloatExpr:
-        return self._lower
+        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.min))
 
     def upper(self) -> FloatExpr:
-        return self._upper
+        return FloatExpr()._bind(UnaryOpBinding(self, RangeSetOp.max))
 
     def center(self) -> FloatExpr:
-        return (self._lower + self._upper) / 2
+        return (self.lower() + self.upper()) / 2
 
     @classmethod
     def _create_range_float_binary_op(

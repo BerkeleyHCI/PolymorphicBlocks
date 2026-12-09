@@ -1,6 +1,7 @@
 import warnings
 from abc import abstractmethod
-from typing import Optional, Union, Any
+from functools import cached_property
+from typing import Optional, Union, Any, List
 
 from typing_extensions import override
 
@@ -129,11 +130,16 @@ class PartsTableFootprintFilter(PartsTableSelector, SelectorFootprint):
         if self.get(self.footprint_spec):
             warnings.warn(f"footprint_spec replaced with filter_footprints taking an array", DeprecationWarning)
 
-    @override
-    def _row_filter(self, row: PartsTableRow) -> bool:
-        filter_footprints = self.get(self.filter_footprints)
+    @cached_property  # avoid recomputing for every row
+    def _row_filter_filter_footprints(self) -> List[str]:
+        filter_footprints = list(self.get(self.filter_footprints))
         if self.get(self.footprint_spec):
             filter_footprints.append(self.get(self.footprint_spec))
+        return filter_footprints
+
+    @override
+    def _row_filter(self, row: PartsTableRow) -> bool:
+        filter_footprints = self._row_filter_filter_footprints
         return super()._row_filter(row) and ((not filter_footprints or row[self.KICAD_FOOTPRINT] in filter_footprints))
 
 

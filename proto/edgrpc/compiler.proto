@@ -9,7 +9,6 @@ package edgrpc.compiler;
 import "edgir/schema.proto";
 import "edgir/ref.proto";
 import "edgir/lit.proto";
-import "edgrpc/hdl.proto";
 
 
 message ErrorRecord {
@@ -21,8 +20,7 @@ message ErrorRecord {
 
 
 message CompilerRequest {
-  edgir.schema.Design design = 2;
-  edgrpc.hdl.Refinements refinements = 3;
+  edgir.ref.LibraryPath top = 4;
 }
 
 message CompilerResult {

@@ -535,25 +535,24 @@ class Compiler private (
   }
 
   // Recursively resolves the refined library, accounting for instance, class, and default refinements.
-  // Returns none of no further refinement is specified.
+  // Returns none if no further refinement is specified.
   protected def resolveRefinementLibrary(
       path: DesignPath,
       blockLibrary: ref.LibraryPath,
-      blockPb: elem.HierarchyBlock,
-      applyInstanceRefinement: Boolean = true // should only be true at the beginning
-  ): Option[(ref.LibraryPath, elem.HierarchyBlock)] = {
-    val nextLibrary = Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
-      .orElse(refinements.classRefinements.get(blockLibrary))
-      .orElse(blockPb.defaultRefinement)
+      mixins: Seq[ref.LibraryPath], // applies for first (non-recursive) iteration only, for mixin defaults
+      applyInstanceRefinement: Boolean = true // only true for the first (non-recursive) iteration
+  ): Option[ref.LibraryPath] = {
+    if (refinements.packedBlocks.contains(path)) {
+      return None // packed blocks are not refined
+    }
+
+    val nextLibrary =
+      Option.when(applyInstanceRefinement)(refinements.instanceRefinements.get(path)).flatten
+        .orElse(refinements.classRefinements.get(blockLibrary))
+        .orElse(library.getBlock(blockLibrary, mixins).toOption.flatMap(_.defaultRefinement))
 
     nextLibrary.map { nextLibrary =>
-      val nextBlockPb = library.getBlock(nextLibrary) match {
-        case Errorable.Success(blockPb) => blockPb
-        case Errorable.Error(err) =>
-          errors += CompilerError.LibraryError(path, nextLibrary, err)
-          elem.HierarchyBlock()
-      }
-      resolveRefinementLibrary(path, nextLibrary, nextBlockPb, false).getOrElse((nextLibrary, nextBlockPb))
+      resolveRefinementLibrary(path, nextLibrary, Seq(), false).getOrElse(nextLibrary)
     }
   }
 
@@ -565,17 +564,35 @@ class Compiler private (
   protected def expandBlock(path: DesignPath, progress: Float): Unit = {
     val block = resolveBlock(path).asInstanceOf[wir.BlockLibrary]
 
+    // this version materializes mixin ports / params into the abstract block
     val prerefineBlockPb = library.getBlock(block.target, block.mixins) match {
       case Errorable.Success(blockPb) => blockPb
       case Errorable.Error(err) =>
         errors += CompilerError.LibraryError(path, block.target, err)
         elem.HierarchyBlock()
     }
-    val (isRefined, refinedLibrary, refinedPb) =
-      resolveRefinementLibrary(path, block.target, prerefineBlockPb) match {
-        case Some((refinedPath, refinedPb)) => (true, refinedPath, refinedPb)
-        case None => (false, block.target, prerefineBlockPb)
+
+    val (isRefined, refinedLibrary, rawRefinedPb) = resolveRefinementLibrary(path, block.target, block.mixins) match {
+      case Some(refinedPath) =>
+        val refinedPb = library.getBlock(refinedPath) match {
+          case Errorable.Success(blockPb) => blockPb
+          case Errorable.Error(err) =>
+            errors += CompilerError.LibraryError(path, refinedPath, err)
+            elem.HierarchyBlock()
+        }
+        (true, refinedPath, refinedPb)
+      case None => (false, block.target, prerefineBlockPb)
+    }
+
+    // packed blocks drop their abstract flags to not error
+    val refinedPb = refinements.packedBlocks.get(path) match {
+      case Some(cls) if block.target == cls && block.mixins.isEmpty => rawRefinedPb.copy(isAbstract = false)
+      case Some(cls) => {
+        errors += CompilerError.PackedBlockClassError(path, cls, block.target)
+        elem.HierarchyBlock()
       }
+      case None => rawRefinedPb
+    }
 
     // add class-based refinements - must be set before refinement params
     // note that this operates on the post-refinement class

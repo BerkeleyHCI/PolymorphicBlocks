@@ -26,34 +26,34 @@ I don't think we should be using sorts at all in this module, but it's
 defined for the sake on completeness.
 """
 
-from collections import abc as _abc
-from edgir import common_pb2 as _common_pb2
-from edgir import lit_pb2 as _lit_pb2
-from edgir import ref_pb2 as _ref_pb2
-from google.protobuf import descriptor as _descriptor
-from google.protobuf import message as _message
-from google.protobuf.internal import containers as _containers
-from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
-import builtins as _builtins
+import builtins
+import collections.abc
+from .. import edgir
+import google.protobuf.descriptor
+import google.protobuf.internal.containers
+import google.protobuf.internal.enum_type_wrapper
+import google.protobuf.message
 import sys
-import typing as _typing
+import typing
 
 if sys.version_info >= (3, 10):
-    from typing import TypeAlias as _TypeAlias
+    import typing as typing_extensions
 else:
-    from typing_extensions import TypeAlias as _TypeAlias
-DESCRIPTOR: _descriptor.FileDescriptor
+    import typing_extensions
+DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
-@_typing.final
-class UnaryExpr(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+@typing.final
+class UnaryExpr(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     class _Op:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
 
-    class _OpEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UnaryExpr._Op.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
+    class _OpEnumTypeWrapper(
+        google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[UnaryExpr._Op.ValueType], builtins.type
+    ):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         UNDEFINED: UnaryExpr._Op.ValueType
         NEGATE: UnaryExpr._Op.ValueType
         "* Negate :: Numeric a =>       a -> a\n        :: Numeric a => Range a -> Range a\n        "
@@ -86,32 +86,30 @@ class UnaryExpr(_message.Message):
     "* Center :: Range a -> a"
     WIDTH: UnaryExpr.Op.ValueType
     "* Width :: Range a -> a"
-    OP_FIELD_NUMBER: _builtins.int
-    VAL_FIELD_NUMBER: _builtins.int
+    OP_FIELD_NUMBER: builtins.int
+    VAL_FIELD_NUMBER: builtins.int
     op: Global___UnaryExpr.Op.ValueType
 
-    @_builtins.property
+    @property
     def val(self) -> Global___ValueExpr: ...
     def __init__(self, *, op: Global___UnaryExpr.Op.ValueType = ..., val: Global___ValueExpr | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["val", b"val"]
+    def HasField(self, field_name: typing.Literal["val", b"val"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["op", b"op", "val", b"val"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["op", b"op", "val", b"val"]
+Global___UnaryExpr: typing_extensions.TypeAlias = UnaryExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___UnaryExpr: _TypeAlias = UnaryExpr
-
-@_typing.final
-class UnarySetExpr(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+@typing.final
+class UnarySetExpr(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     class _Op:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
 
-    class _OpEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UnarySetExpr._Op.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
+    class _OpEnumTypeWrapper(
+        google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[UnarySetExpr._Op.ValueType], builtins.type
+    ):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         UNDEFINED: UnarySetExpr._Op.ValueType
         SUM: UnarySetExpr._Op.ValueType
         "* Sum :: (Numeric a) => Set a -> a\n        :: (Numeric a) => Set (Range a) -> Range a\n\n        Sum({}) = 0\n        "
@@ -168,14 +166,14 @@ class UnarySetExpr(_message.Message):
     "* Invert :: Set Float         -> Set Float\n    :: Set (Range Float) -> Set (Range Float)\n\n    Pointwise Invert\n    "
     FLATTEN: UnarySetExpr.Op.ValueType
     "Flatten[A] : Set[Set[A]] -> Set[A]\n    Given an array of array of elements, flattens the inner array.\n    Alternatively stated, concatenates all of the elements of the outer arrary\n    "
-    OP_FIELD_NUMBER: _builtins.int
-    VALS_FIELD_NUMBER: _builtins.int
-    EMPTY_VALUE_FIELD_NUMBER: _builtins.int
+    OP_FIELD_NUMBER: builtins.int
+    VALS_FIELD_NUMBER: builtins.int
+    EMPTY_VALUE_FIELD_NUMBER: builtins.int
     op: Global___UnarySetExpr.Op.ValueType
 
-    @_builtins.property
+    @property
     def vals(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def empty_value(self) -> Global___ValueExpr:
         """value returned on an empty set, especially for reductions"""
 
@@ -186,25 +184,25 @@ class UnarySetExpr(_message.Message):
         vals: Global___ValueExpr | None = ...,
         empty_value: Global___ValueExpr | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["empty_value", b"empty_value", "vals", b"vals"]
+    def HasField(self, field_name: typing.Literal["empty_value", b"empty_value", "vals", b"vals"]) -> builtins.bool: ...
+    def ClearField(
+        self, field_name: typing.Literal["empty_value", b"empty_value", "op", b"op", "vals", b"vals"]
+    ) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["empty_value", b"empty_value", "op", b"op", "vals", b"vals"]
+Global___UnarySetExpr: typing_extensions.TypeAlias = UnarySetExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___UnarySetExpr: _TypeAlias = UnarySetExpr
-
-@_typing.final
-class BinaryExpr(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+@typing.final
+class BinaryExpr(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     class _Op:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
 
-    class _OpEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[BinaryExpr._Op.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
+    class _OpEnumTypeWrapper(
+        google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[BinaryExpr._Op.ValueType], builtins.type
+    ):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         UNDEFINED: BinaryExpr._Op.ValueType
         ADD: BinaryExpr._Op.ValueType
         "* Add :: Numeric a => (lhs ::       a, rhs ::       a) -> a\n        :: Numeric a => (lhs ::       a, rhs :: Range a) -> Range a\n        :: Numeric a => (lhs :: Range a, rhs ::       a) -> Range a\n        :: Numeric a => (lhs :: Range a, rhs :: Range a) -> Range a\n        "
@@ -289,14 +287,14 @@ class BinaryExpr(_message.Message):
     "INTERSECTS = 52;\n\n    * Within :: (Numeric a) => (lhs :: Range a, rhs :: Range a) -> Bool\n    :: (Numeric a) => (lhs ::       a, rhs :: Range a) -> Bool\n\n    Whether the lhs range or point is entirely within (contained by) the rhs.\n    Used to be named SUBSET changed to a name that doesn't also imply a set op.\n    "
     RANGE: BinaryExpr.Op.ValueType
     "* Range :: (Comparable a) => (lower :: a, upper :: a) -> Range a"
-    OP_FIELD_NUMBER: _builtins.int
-    LHS_FIELD_NUMBER: _builtins.int
-    RHS_FIELD_NUMBER: _builtins.int
+    OP_FIELD_NUMBER: builtins.int
+    LHS_FIELD_NUMBER: builtins.int
+    RHS_FIELD_NUMBER: builtins.int
     op: Global___BinaryExpr.Op.ValueType
 
-    @_builtins.property
+    @property
     def lhs(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def rhs(self) -> Global___ValueExpr: ...
     def __init__(
         self,
@@ -305,25 +303,23 @@ class BinaryExpr(_message.Message):
         lhs: Global___ValueExpr | None = ...,
         rhs: Global___ValueExpr | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["lhs", b"lhs", "rhs", b"rhs"]
+    def HasField(self, field_name: typing.Literal["lhs", b"lhs", "rhs", b"rhs"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["lhs", b"lhs", "op", b"op", "rhs", b"rhs"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["lhs", b"lhs", "op", b"op", "rhs", b"rhs"]
+Global___BinaryExpr: typing_extensions.TypeAlias = BinaryExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___BinaryExpr: _TypeAlias = BinaryExpr
-
-@_typing.final
-class BinarySetExpr(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
+@typing.final
+class BinarySetExpr(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     class _Op:
-        ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
 
-    class _OpEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[BinarySetExpr._Op.ValueType], _builtins.type):
-        DESCRIPTOR: _descriptor.EnumDescriptor
+    class _OpEnumTypeWrapper(
+        google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[BinarySetExpr._Op.ValueType], builtins.type
+    ):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         UNDEFINED: BinarySetExpr._Op.ValueType
         ADD: BinarySetExpr._Op.ValueType
         "* Add :: Numeric a => (lhset :         Set a, rhs :       a) -> Set a\n        :: Numeric a => (lhset :         Set a, rhs : Range a) -> Set (Range a)\n        :: Numeric a => (lhset : Set (Range a), rhs :       a) -> Set (Range a)\n        :: Numeric a => (lhset : Set (Range a), rhs : Range a) -> Set (Range a)\n        "
@@ -344,14 +340,14 @@ class BinarySetExpr(_message.Message):
     "String concatenate operator\n    Concatenate : (lhs: String, rhss: Set[String]) -> Set[String] (prepend lhs to all elements)\n                : (lhss: Set[String], rhs: String) -> Set[String] (append rhs to all elements)\n    "
     EQ: BinarySetExpr.Op.ValueType
     "Equality operator\n    (lhss: Set[A], elt: A) -> Set[Bool] (pointwise equality of all elements in the set to the element)\n    "
-    OP_FIELD_NUMBER: _builtins.int
-    LHSET_FIELD_NUMBER: _builtins.int
-    RHS_FIELD_NUMBER: _builtins.int
+    OP_FIELD_NUMBER: builtins.int
+    LHSET_FIELD_NUMBER: builtins.int
+    RHS_FIELD_NUMBER: builtins.int
     op: Global___BinarySetExpr.Op.ValueType
 
-    @_builtins.property
+    @property
     def lhset(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def rhs(self) -> Global___ValueExpr: ...
     def __init__(
         self,
@@ -360,157 +356,137 @@ class BinarySetExpr(_message.Message):
         lhset: Global___ValueExpr | None = ...,
         rhs: Global___ValueExpr | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["lhset", b"lhset", "rhs", b"rhs"]
+    def HasField(self, field_name: typing.Literal["lhset", b"lhset", "rhs", b"rhs"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["lhset", b"lhset", "op", b"op", "rhs", b"rhs"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["lhset", b"lhset", "op", b"op", "rhs", b"rhs"]
+Global___BinarySetExpr: typing_extensions.TypeAlias = BinarySetExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___BinarySetExpr: _TypeAlias = BinarySetExpr
-
-@_typing.final
-class ArrayExpr(_message.Message):
+@typing.final
+class ArrayExpr(google.protobuf.message.Message):
     """* Creates an array from element exprs"""
 
-    DESCRIPTOR: _descriptor.Descriptor
-    VALS_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    VALS_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def vals(self) -> _containers.RepeatedCompositeFieldContainer[Global___ValueExpr]: ...
-    def __init__(self, *, vals: _abc.Iterable[Global___ValueExpr] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["vals", b"vals"]
+    @property
+    def vals(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ValueExpr]: ...
+    def __init__(self, *, vals: collections.abc.Iterable[Global___ValueExpr] | None = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["vals", b"vals"]) -> None: ...
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+Global___ArrayExpr: typing_extensions.TypeAlias = ArrayExpr
 
-Global___ArrayExpr: _TypeAlias = ArrayExpr
-
-@_typing.final
-class RangeExpr(_message.Message):
+@typing.final
+class RangeExpr(google.protobuf.message.Message):
     """* Ranges have an expression form, allowing you to constrain them without
     specifying them fully
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    MINIMUM_FIELD_NUMBER: _builtins.int
-    MAXIMUM_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    MINIMUM_FIELD_NUMBER: builtins.int
+    MAXIMUM_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
+    @property
     def minimum(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def maximum(self) -> Global___ValueExpr: ...
     def __init__(
         self, *, minimum: Global___ValueExpr | None = ..., maximum: Global___ValueExpr | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum"]
+    def HasField(self, field_name: typing.Literal["maximum", b"maximum", "minimum", b"minimum"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["maximum", b"maximum", "minimum", b"minimum"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum"]
+Global___RangeExpr: typing_extensions.TypeAlias = RangeExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___RangeExpr: _TypeAlias = RangeExpr
-
-@_typing.final
-class StructExpr(_message.Message):
+@typing.final
+class StructExpr(google.protobuf.message.Message):
     """* Structs have an expression form, allowing you to constrain them without
     specifying them fully
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
-    @_typing.final
-    class ValsEntry(_message.Message):
-        DESCRIPTOR: _descriptor.Descriptor
-        KEY_FIELD_NUMBER: _builtins.int
-        VALUE_FIELD_NUMBER: _builtins.int
-        key: _builtins.str
+    @typing.final
+    class ValsEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
 
-        @_builtins.property
+        @property
         def value(self) -> Global___ValueExpr: ...
-        def __init__(self, *, key: _builtins.str = ..., value: Global___ValueExpr | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
+        def __init__(self, *, key: builtins.str = ..., value: Global___ValueExpr | None = ...) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
-        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
+    VALS_FIELD_NUMBER: builtins.int
 
-        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    @property
+    def vals(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, Global___ValueExpr]: ...
+    def __init__(self, *, vals: collections.abc.Mapping[builtins.str, Global___ValueExpr] | None = ...) -> None: ...
+    def ClearField(self, field_name: typing.Literal["vals", b"vals"]) -> None: ...
 
-    VALS_FIELD_NUMBER: _builtins.int
+Global___StructExpr: typing_extensions.TypeAlias = StructExpr
 
-    @_builtins.property
-    def vals(self) -> _containers.MessageMap[_builtins.str, Global___ValueExpr]: ...
-    def __init__(self, *, vals: _abc.Mapping[_builtins.str, Global___ValueExpr] | None = ...) -> None: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["vals", b"vals"]
-
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___StructExpr: _TypeAlias = StructExpr
-
-@_typing.final
-class IfThenElseExpr(_message.Message):
+@typing.final
+class IfThenElseExpr(google.protobuf.message.Message):
     """* IfThenElse :: (cond :: Bool, tru :: a, fal :: a) -> a"""
 
-    DESCRIPTOR: _descriptor.Descriptor
-    COND_FIELD_NUMBER: _builtins.int
-    TRU_FIELD_NUMBER: _builtins.int
-    FAL_FIELD_NUMBER: _builtins.int
-    META_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    COND_FIELD_NUMBER: builtins.int
+    TRU_FIELD_NUMBER: builtins.int
+    FAL_FIELD_NUMBER: builtins.int
+    META_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
+    @property
     def cond(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def tru(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def fal(self) -> Global___ValueExpr: ...
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata: ...
     def __init__(
         self,
         *,
         cond: Global___ValueExpr | None = ...,
         tru: Global___ValueExpr | None = ...,
         fal: Global___ValueExpr | None = ...,
-        meta: _common_pb2.Metadata | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["cond", b"cond", "fal", b"fal", "meta", b"meta", "tru", b"tru"]
+    def HasField(
+        self, field_name: typing.Literal["cond", b"cond", "fal", b"fal", "meta", b"meta", "tru", b"tru"]
+    ) -> builtins.bool: ...
+    def ClearField(
+        self, field_name: typing.Literal["cond", b"cond", "fal", b"fal", "meta", b"meta", "tru", b"tru"]
+    ) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["cond", b"cond", "fal", b"fal", "meta", b"meta", "tru", b"tru"]
+Global___IfThenElseExpr: typing_extensions.TypeAlias = IfThenElseExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___IfThenElseExpr: _TypeAlias = IfThenElseExpr
-
-@_typing.final
-class ExtractExpr(_message.Message):
+@typing.final
+class ExtractExpr(google.protobuf.message.Message):
     """* Extract :: (container :: Array a           , index :: Int) -> a
     Extract :: (container :: Struct{index :: a}, index :: string)     -> a
     Extract :: (container :: Range a           , index :: {"minimum"|"maximum"}) -> a
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    CONTAINER_FIELD_NUMBER: _builtins.int
-    INDEX_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    CONTAINER_FIELD_NUMBER: builtins.int
+    INDEX_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
+    @property
     def container(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def index(self) -> Global___ValueExpr: ...
     def __init__(
         self, *, container: Global___ValueExpr | None = ..., index: Global___ValueExpr | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["container", b"container", "index", b"index"]
+    def HasField(self, field_name: typing.Literal["container", b"container", "index", b"index"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["container", b"container", "index", b"index"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["container", b"container", "index", b"index"]
+Global___ExtractExpr: typing_extensions.TypeAlias = ExtractExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___ExtractExpr: _TypeAlias = ExtractExpr
-
-@_typing.final
-class MapExtractExpr(_message.Message):
+@typing.final
+class MapExtractExpr(google.protobuf.message.Message):
     """/** MapExtract :: (container :: Array a , path :: LocalRef{from :: a, to :: b}) -> Array b
     MapExtract :: (container :: Set   a , path :: LocalRef{from :: a, to :: b}) -> Set   b
 
@@ -518,44 +494,40 @@ class MapExtractExpr(_message.Message):
     the relevant subexpression determined by a path. */
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    CONTAINER_FIELD_NUMBER: _builtins.int
-    PATH_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    CONTAINER_FIELD_NUMBER: builtins.int
+    PATH_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
+    @property
     def container(self) -> Global___ValueExpr: ...
-    @_builtins.property
-    def path(self) -> _ref_pb2.LocalPath: ...
+    @property
+    def path(self) -> edgir.ref_pb2.LocalPath: ...
     def __init__(
-        self, *, container: Global___ValueExpr | None = ..., path: _ref_pb2.LocalPath | None = ...
+        self, *, container: Global___ValueExpr | None = ..., path: edgir.ref_pb2.LocalPath | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["container", b"container", "path", b"path"]
+    def HasField(self, field_name: typing.Literal["container", b"container", "path", b"path"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["container", b"container", "path", b"path"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["container", b"container", "path", b"path"]
+Global___MapExtractExpr: typing_extensions.TypeAlias = MapExtractExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___MapExtractExpr: _TypeAlias = MapExtractExpr
-
-@_typing.final
-class ConnectedExpr(_message.Message):
+@typing.final
+class ConnectedExpr(google.protobuf.message.Message):
     """* isConnected :: Port -> Port -> Bool
 
     This tells us whether the specified ports are connected
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    BLOCK_PORT_FIELD_NUMBER: _builtins.int
-    LINK_PORT_FIELD_NUMBER: _builtins.int
-    EXPANDED_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    BLOCK_PORT_FIELD_NUMBER: builtins.int
+    LINK_PORT_FIELD_NUMBER: builtins.int
+    EXPANDED_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
+    @property
     def block_port(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def link_port(self) -> Global___ValueExpr: ...
-    @_builtins.property
-    def expanded(self) -> _containers.RepeatedCompositeFieldContainer[Global___ConnectedExpr]:
+    @property
+    def expanded(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ConnectedExpr]:
         """During compilation, ConnectedExpr may be expanded (allocate replaced with concrete path indices,
         and arrays replaced with individual element connects).
         The expanded forms are stored here (including multiple elements in the array case),
@@ -567,40 +539,39 @@ class ConnectedExpr(_message.Message):
         *,
         block_port: Global___ValueExpr | None = ...,
         link_port: Global___ValueExpr | None = ...,
-        expanded: _abc.Iterable[Global___ConnectedExpr] | None = ...,
+        expanded: collections.abc.Iterable[Global___ConnectedExpr] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["block_port", b"block_port", "link_port", b"link_port"]
+    def HasField(
+        self, field_name: typing.Literal["block_port", b"block_port", "link_port", b"link_port"]
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal["block_port", b"block_port", "expanded", b"expanded", "link_port", b"link_port"],
+    ) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "block_port", b"block_port", "expanded", b"expanded", "link_port", b"link_port"
-    ]
+Global___ConnectedExpr: typing_extensions.TypeAlias = ConnectedExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___ConnectedExpr: _TypeAlias = ConnectedExpr
-
-@_typing.final
-class ExportedExpr(_message.Message):
+@typing.final
+class ExportedExpr(google.protobuf.message.Message):
     """* isExported :: Port -> Port -> Bool
 
     This tells us whether the specified port is exported to the hierarchy block exterior port
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    EXTERIOR_PORT_FIELD_NUMBER: _builtins.int
-    INTERNAL_BLOCK_PORT_FIELD_NUMBER: _builtins.int
-    TAP_FIELD_NUMBER: _builtins.int
-    EXPANDED_FIELD_NUMBER: _builtins.int
-    tap: _builtins.bool
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    EXTERIOR_PORT_FIELD_NUMBER: builtins.int
+    INTERNAL_BLOCK_PORT_FIELD_NUMBER: builtins.int
+    TAP_FIELD_NUMBER: builtins.int
+    EXPANDED_FIELD_NUMBER: builtins.int
+    tap: builtins.bool
     "if true, this is a tap, which allows the exterior port to have multiple internal connections"
 
-    @_builtins.property
+    @property
     def exterior_port(self) -> Global___ValueExpr: ...
-    @_builtins.property
+    @property
     def internal_block_port(self) -> Global___ValueExpr: ...
-    @_builtins.property
-    def expanded(self) -> _containers.RepeatedCompositeFieldContainer[Global___ExportedExpr]:
+    @property
+    def expanded(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ExportedExpr]:
         """(one non-tap connection, and optionally multiple tap connections)
         These additional rules apply to export taps:
         - parameters do not propagate, internal port should not have parameter values
@@ -614,126 +585,122 @@ class ExportedExpr(_message.Message):
         *,
         exterior_port: Global___ValueExpr | None = ...,
         internal_block_port: Global___ValueExpr | None = ...,
-        tap: _builtins.bool = ...,
-        expanded: _abc.Iterable[Global___ExportedExpr] | None = ...,
+        tap: builtins.bool = ...,
+        expanded: collections.abc.Iterable[Global___ExportedExpr] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "exterior_port", b"exterior_port", "internal_block_port", b"internal_block_port"
-    ]
+    def HasField(
+        self,
+        field_name: typing.Literal["exterior_port", b"exterior_port", "internal_block_port", b"internal_block_port"],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "expanded",
+            b"expanded",
+            "exterior_port",
+            b"exterior_port",
+            "internal_block_port",
+            b"internal_block_port",
+            "tap",
+            b"tap",
+        ],
+    ) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "expanded",
-        b"expanded",
-        "exterior_port",
-        b"exterior_port",
-        "internal_block_port",
-        b"internal_block_port",
-        "tap",
-        b"tap",
-    ]
+Global___ExportedExpr: typing_extensions.TypeAlias = ExportedExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-
-Global___ExportedExpr: _TypeAlias = ExportedExpr
-
-@_typing.final
-class AssignExpr(_message.Message):
+@typing.final
+class AssignExpr(google.protobuf.message.Message):
     """Variable assignment (from an expression value), which allows dataflow to be directioned and explicit.
     Assignments should not be cyclic.
     """
 
-    DESCRIPTOR: _descriptor.Descriptor
-    DST_FIELD_NUMBER: _builtins.int
-    SRC_FIELD_NUMBER: _builtins.int
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    DST_FIELD_NUMBER: builtins.int
+    SRC_FIELD_NUMBER: builtins.int
 
-    @_builtins.property
-    def dst(self) -> _ref_pb2.LocalPath: ...
-    @_builtins.property
+    @property
+    def dst(self) -> edgir.ref_pb2.LocalPath: ...
+    @property
     def src(self) -> Global___ValueExpr: ...
-    def __init__(self, *, dst: _ref_pb2.LocalPath | None = ..., src: Global___ValueExpr | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["dst", b"dst", "src", b"src"]
+    def __init__(self, *, dst: edgir.ref_pb2.LocalPath | None = ..., src: Global___ValueExpr | None = ...) -> None: ...
+    def HasField(self, field_name: typing.Literal["dst", b"dst", "src", b"src"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["dst", b"dst", "src", b"src"]) -> None: ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dst", b"dst", "src", b"src"]
+Global___AssignExpr: typing_extensions.TypeAlias = AssignExpr
 
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+@typing.final
+class ValueExpr(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+    LITERAL_FIELD_NUMBER: builtins.int
+    BINARY_FIELD_NUMBER: builtins.int
+    BINARY_SET_FIELD_NUMBER: builtins.int
+    UNARY_FIELD_NUMBER: builtins.int
+    UNARY_SET_FIELD_NUMBER: builtins.int
+    ARRAY_FIELD_NUMBER: builtins.int
+    STRUCT_FIELD_NUMBER: builtins.int
+    RANGE_FIELD_NUMBER: builtins.int
+    IFTHENELSE_FIELD_NUMBER: builtins.int
+    EXTRACT_FIELD_NUMBER: builtins.int
+    MAP_EXTRACT_FIELD_NUMBER: builtins.int
+    CONNECTED_FIELD_NUMBER: builtins.int
+    EXPORTED_FIELD_NUMBER: builtins.int
+    CONNECTEDARRAY_FIELD_NUMBER: builtins.int
+    EXPORTEDARRAY_FIELD_NUMBER: builtins.int
+    ASSIGN_FIELD_NUMBER: builtins.int
+    EXPORTEDTUNNEL_FIELD_NUMBER: builtins.int
+    ASSIGNTUNNEL_FIELD_NUMBER: builtins.int
+    REF_FIELD_NUMBER: builtins.int
+    META_FIELD_NUMBER: builtins.int
 
-Global___AssignExpr: _TypeAlias = AssignExpr
-
-@_typing.final
-class ValueExpr(_message.Message):
-    DESCRIPTOR: _descriptor.Descriptor
-    LITERAL_FIELD_NUMBER: _builtins.int
-    BINARY_FIELD_NUMBER: _builtins.int
-    BINARY_SET_FIELD_NUMBER: _builtins.int
-    UNARY_FIELD_NUMBER: _builtins.int
-    UNARY_SET_FIELD_NUMBER: _builtins.int
-    ARRAY_FIELD_NUMBER: _builtins.int
-    STRUCT_FIELD_NUMBER: _builtins.int
-    RANGE_FIELD_NUMBER: _builtins.int
-    IFTHENELSE_FIELD_NUMBER: _builtins.int
-    EXTRACT_FIELD_NUMBER: _builtins.int
-    MAP_EXTRACT_FIELD_NUMBER: _builtins.int
-    CONNECTED_FIELD_NUMBER: _builtins.int
-    EXPORTED_FIELD_NUMBER: _builtins.int
-    CONNECTEDARRAY_FIELD_NUMBER: _builtins.int
-    EXPORTEDARRAY_FIELD_NUMBER: _builtins.int
-    ASSIGN_FIELD_NUMBER: _builtins.int
-    EXPORTEDTUNNEL_FIELD_NUMBER: _builtins.int
-    ASSIGNTUNNEL_FIELD_NUMBER: _builtins.int
-    REF_FIELD_NUMBER: _builtins.int
-    META_FIELD_NUMBER: _builtins.int
-
-    @_builtins.property
-    def literal(self) -> _lit_pb2.ValueLit: ...
-    @_builtins.property
+    @property
+    def literal(self) -> edgir.lit_pb2.ValueLit: ...
+    @property
     def binary(self) -> Global___BinaryExpr: ...
-    @_builtins.property
+    @property
     def binary_set(self) -> Global___BinarySetExpr: ...
-    @_builtins.property
+    @property
     def unary(self) -> Global___UnaryExpr: ...
-    @_builtins.property
+    @property
     def unary_set(self) -> Global___UnarySetExpr: ...
-    @_builtins.property
+    @property
     def array(self) -> Global___ArrayExpr:
         """SetExpr          set         = 5;"""
 
-    @_builtins.property
+    @property
     def struct(self) -> Global___StructExpr: ...
-    @_builtins.property
+    @property
     def range(self) -> Global___RangeExpr: ...
-    @_builtins.property
+    @property
     def ifThenElse(self) -> Global___IfThenElseExpr: ...
-    @_builtins.property
+    @property
     def extract(self) -> Global___ExtractExpr: ...
-    @_builtins.property
+    @property
     def map_extract(self) -> Global___MapExtractExpr: ...
-    @_builtins.property
+    @property
     def connected(self) -> Global___ConnectedExpr:
         """single port to single port connect"""
 
-    @_builtins.property
+    @property
     def exported(self) -> Global___ExportedExpr:
         """single port to single port export"""
 
-    @_builtins.property
+    @property
     def connectedArray(self) -> Global___ConnectedExpr:
         """array to array connect, where allocate means allocate a subarray"""
 
-    @_builtins.property
+    @property
     def exportedArray(self) -> Global___ExportedExpr:
         """array to array export, where allocate means allocate a subarray"""
 
-    @_builtins.property
+    @property
     def assign(self) -> Global___AssignExpr: ...
-    @_builtins.property
+    @property
     def exportedTunnel(self) -> Global___ExportedExpr:
         """These Exprs support cross-hierarchy operations
         single port to single port tunneling (cross-hierarchy) export:
         """
 
-    @_builtins.property
+    @property
     def assignTunnel(self) -> Global___AssignExpr:
         """- the exterior port may be a top-level port on any (recursive) sub-block
           for the exterior port, all path components except the last must be block
@@ -747,14 +714,14 @@ class ValueExpr(_message.Message):
         parameter assignment which may be cross-hierarchy
         """
 
-    @_builtins.property
-    def ref(self) -> _ref_pb2.LocalPath: ...
-    @_builtins.property
-    def meta(self) -> _common_pb2.Metadata: ...
+    @property
+    def ref(self) -> edgir.ref_pb2.LocalPath: ...
+    @property
+    def meta(self) -> edgir.common_pb2.Metadata: ...
     def __init__(
         self,
         *,
-        literal: _lit_pb2.ValueLit | None = ...,
+        literal: edgir.lit_pb2.ValueLit | None = ...,
         binary: Global___BinaryExpr | None = ...,
         binary_set: Global___BinarySetExpr | None = ...,
         unary: Global___UnaryExpr | None = ...,
@@ -772,124 +739,126 @@ class ValueExpr(_message.Message):
         assign: Global___AssignExpr | None = ...,
         exportedTunnel: Global___ExportedExpr | None = ...,
         assignTunnel: Global___AssignExpr | None = ...,
-        ref: _ref_pb2.LocalPath | None = ...,
-        meta: _common_pb2.Metadata | None = ...,
+        ref: edgir.ref_pb2.LocalPath | None = ...,
+        meta: edgir.common_pb2.Metadata | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "array",
-        b"array",
-        "assign",
-        b"assign",
-        "assignTunnel",
-        b"assignTunnel",
-        "binary",
-        b"binary",
-        "binary_set",
-        b"binary_set",
-        "connected",
-        b"connected",
-        "connectedArray",
-        b"connectedArray",
-        "exported",
-        b"exported",
-        "exportedArray",
-        b"exportedArray",
-        "exportedTunnel",
-        b"exportedTunnel",
-        "expr",
-        b"expr",
-        "extract",
-        b"extract",
-        "ifThenElse",
-        b"ifThenElse",
-        "literal",
-        b"literal",
-        "map_extract",
-        b"map_extract",
-        "meta",
-        b"meta",
-        "range",
-        b"range",
-        "ref",
-        b"ref",
-        "struct",
-        b"struct",
-        "unary",
-        b"unary",
-        "unary_set",
-        b"unary_set",
-    ]
+    def HasField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "assign",
+            b"assign",
+            "assignTunnel",
+            b"assignTunnel",
+            "binary",
+            b"binary",
+            "binary_set",
+            b"binary_set",
+            "connected",
+            b"connected",
+            "connectedArray",
+            b"connectedArray",
+            "exported",
+            b"exported",
+            "exportedArray",
+            b"exportedArray",
+            "exportedTunnel",
+            b"exportedTunnel",
+            "expr",
+            b"expr",
+            "extract",
+            b"extract",
+            "ifThenElse",
+            b"ifThenElse",
+            "literal",
+            b"literal",
+            "map_extract",
+            b"map_extract",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "ref",
+            b"ref",
+            "struct",
+            b"struct",
+            "unary",
+            b"unary",
+            "unary_set",
+            b"unary_set",
+        ],
+    ) -> builtins.bool: ...
+    def ClearField(
+        self,
+        field_name: typing.Literal[
+            "array",
+            b"array",
+            "assign",
+            b"assign",
+            "assignTunnel",
+            b"assignTunnel",
+            "binary",
+            b"binary",
+            "binary_set",
+            b"binary_set",
+            "connected",
+            b"connected",
+            "connectedArray",
+            b"connectedArray",
+            "exported",
+            b"exported",
+            "exportedArray",
+            b"exportedArray",
+            "exportedTunnel",
+            b"exportedTunnel",
+            "expr",
+            b"expr",
+            "extract",
+            b"extract",
+            "ifThenElse",
+            b"ifThenElse",
+            "literal",
+            b"literal",
+            "map_extract",
+            b"map_extract",
+            "meta",
+            b"meta",
+            "range",
+            b"range",
+            "ref",
+            b"ref",
+            "struct",
+            b"struct",
+            "unary",
+            b"unary",
+            "unary_set",
+            b"unary_set",
+        ],
+    ) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["expr", b"expr"]) -> (
+        typing.Literal[
+            "literal",
+            "binary",
+            "binary_set",
+            "unary",
+            "unary_set",
+            "array",
+            "struct",
+            "range",
+            "ifThenElse",
+            "extract",
+            "map_extract",
+            "connected",
+            "exported",
+            "connectedArray",
+            "exportedArray",
+            "assign",
+            "exportedTunnel",
+            "assignTunnel",
+            "ref",
+        ]
+        | None
+    ): ...
 
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "array",
-        b"array",
-        "assign",
-        b"assign",
-        "assignTunnel",
-        b"assignTunnel",
-        "binary",
-        b"binary",
-        "binary_set",
-        b"binary_set",
-        "connected",
-        b"connected",
-        "connectedArray",
-        b"connectedArray",
-        "exported",
-        b"exported",
-        "exportedArray",
-        b"exportedArray",
-        "exportedTunnel",
-        b"exportedTunnel",
-        "expr",
-        b"expr",
-        "extract",
-        b"extract",
-        "ifThenElse",
-        b"ifThenElse",
-        "literal",
-        b"literal",
-        "map_extract",
-        b"map_extract",
-        "meta",
-        b"meta",
-        "range",
-        b"range",
-        "ref",
-        b"ref",
-        "struct",
-        b"struct",
-        "unary",
-        b"unary",
-        "unary_set",
-        b"unary_set",
-    ]
-
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_expr: _TypeAlias = _typing.Literal[
-        "literal",
-        "binary",
-        "binary_set",
-        "unary",
-        "unary_set",
-        "array",
-        "struct",
-        "range",
-        "ifThenElse",
-        "extract",
-        "map_extract",
-        "connected",
-        "exported",
-        "connectedArray",
-        "exportedArray",
-        "assign",
-        "exportedTunnel",
-        "assignTunnel",
-        "ref",
-    ]
-    _WhichOneofArgType_expr: _TypeAlias = _typing.Literal["expr", b"expr"]
-
-    def WhichOneof(self, oneof_group: _WhichOneofArgType_expr) -> _WhichOneofReturnType_expr | None: ...
-
-Global___ValueExpr: _TypeAlias = ValueExpr
+Global___ValueExpr: typing_extensions.TypeAlias = ValueExpr

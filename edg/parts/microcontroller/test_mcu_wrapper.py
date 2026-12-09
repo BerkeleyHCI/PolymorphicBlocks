@@ -1,4 +1,6 @@
+import io
 import unittest
+from contextlib import redirect_stderr
 from typing_extensions import override
 
 from .Esp32c3 import Xiao_Esp32c3
@@ -110,7 +112,10 @@ class AssignedI2cTest(DesignTop):
 
 class McuWrapperTestCase(unittest.TestCase):
     def test_overallocate(self) -> None:
-        with self.assertRaises(CompilerCheckError):
+        with (
+            self.assertRaises(CompilerCheckError),
+            redirect_stderr(io.StringIO()),
+        ):
             ScalaCompiler.compile(OverallocateTest)
 
     def test_unpowered_mcu(self) -> None:
@@ -125,11 +130,17 @@ class McuWrapperTestCase(unittest.TestCase):
         self.assertEqual(compiled.get_value(["dut", "model", "actual_pin_assigns"]), ["0=MTMS, 9", "1=MTCK, 12"])
 
     def test_assigned_invalid_name(self) -> None:
-        with self.assertRaises(CompilerCheckError):
+        with (
+            self.assertRaises(CompilerCheckError),
+            redirect_stderr(io.StringIO()),
+        ):
             ScalaCompiler.compile(AssignedInvalidNameTest)
 
     def test_assigned_invalid_pinnumber(self) -> None:
-        with self.assertRaises(CompilerCheckError):
+        with (
+            self.assertRaises(CompilerCheckError),
+            redirect_stderr(io.StringIO()),
+        ):
             ScalaCompiler.compile(AssignedInvalidPinNumberTest)
 
     def test_assigned_i2c(self) -> None:

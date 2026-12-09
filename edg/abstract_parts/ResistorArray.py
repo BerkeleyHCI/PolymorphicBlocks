@@ -8,11 +8,6 @@ from .PartsTablePart import PartsTableSelector
 from .StandardFootprint import StandardFootprint, HasStandardFootprint
 
 
-class ResistorArrayElement(Resistor):  # to avoid an abstract part error
-    def __init__(self) -> None:
-        super().__init__(resistance=RangeExpr(), power=RangeExpr())
-
-
 @abstract_block
 class ResistorArray(MultipackDevice, MultipackBlock, HasStandardFootprint):
     """An n-element resistor array, where all resistors have the same resistance and power rating."""
@@ -24,7 +19,7 @@ class ResistorArray(MultipackDevice, MultipackBlock, HasStandardFootprint):
 
         self.count = self.ArgParameter(count)
 
-        self.elements = self.PackedPart(PackedBlockArray(ResistorArrayElement()))
+        self.elements = self.PackedPart(PackedBlockArray(Resistor(resistance=RangeExpr(), power=RangeExpr())))
         self.a = self.PackedExport(self.elements.ports_array(lambda x: x.a))
         self.b = self.PackedExport(self.elements.ports_array(lambda x: x.b))
         self.resistances = self.PackedParameter(self.elements.params_array(lambda x: x.resistance))
@@ -119,14 +114,14 @@ class TableResistorArray(PartsTableSelector, ResistorArray):
         powers_hull = Range(powers_min, powers_max)
 
         return (
-            super()._row_filter(row)
+            row[self.RESISTANCE].fuzzy_in(resistance_intersect)
+            and powers_hull.fuzzy_in(row[self.POWER_RATING])
             and (self.get(self.count) == 0 or self.get(self.count) == row[self.COUNT])
             and (
                 row[self.COUNT] >= len(self.get(self.a.requested()))
                 and row[self.COUNT] >= len(self.get(self.b.requested()))
             )
-            and row[self.RESISTANCE].fuzzy_in(resistance_intersect)
-            and powers_hull.fuzzy_in(row[self.POWER_RATING])
+            and super()._row_filter(row)
         )
 
     @override

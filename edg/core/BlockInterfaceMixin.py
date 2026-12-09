@@ -61,7 +61,7 @@ class BlockInterfaceMixin(Block, Generic[MixinBaseType]):
                 mixin_base = bcls_args[0]
         if mixin_base is None:
             raise BlockDefinitionError(cls, "no mixin base defined")
-        if (mixin_base, AbstractBlockProperty) not in mixin_base._elt_properties and mixin_base is not Block:
+        if not mixin_base.is_abstract() and mixin_base is not Block:
             raise BlockDefinitionError(cls, "mixin base must be abstract")
         return mixin_base
 
@@ -74,7 +74,8 @@ class BlockInterfaceMixin(Block, Generic[MixinBaseType]):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         if self._is_mixin():  # all mixins must be abstract
-            if (self.__class__, AbstractBlockProperty) not in self._elt_properties:
+            # define all mixins to be abstract
+            if not self.is_abstract():
                 # don't overwrite if exists, it may define a default refinement
                 self._elt_properties[(self.__class__, AbstractBlockProperty)] = None
 

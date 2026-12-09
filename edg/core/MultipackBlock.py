@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any, override
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload
 from typing_extensions import TypeVar
 from deprecated import deprecated
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import ParamBinding
+from .Binding import InitParamBinding, ParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
@@ -46,21 +46,29 @@ class PackedBlockParam(NamedTuple):  # a parameter replicated from an array of b
     param: ConstraintExpr
 
 
-PackedBlockElementType = TypeVar("PackedBlockElementType", covariant=True, bound=Block, default=Block)
+PackedBlockElement = TypeVar("PackedBlockElement", covariant=True, bound=Block, default=Block)
 
 
-class PackedBlockArray(Generic[PackedBlockElementType]):
-    """A container "block" (for multipack packing only) for an arbitrary-length array of abstract Blocks.
-    This is meant to be analogous to Vector (port arrays), though there isn't a use case for this in general
-    (non-multipack) core infrastructure yet."""
+class PackedBlockArray(Generic[PackedBlockElement]):
+    """A container "block" (for multipack packing only) for an arbitrary-length array of Blocks.
+    This is meant to be analogous to Vector (port arrays), though there isn't an use case for this in general
+    (non-multipack) core infrastructure yet.
 
-    def __init__(self, tpe: PackedBlockElementType):
+    Same rules for tpe as PackedPart()"""
+
+    def __init__(self, tpe: PackedBlockElement):
         self._tpe = tpe
-        self._elt_sample: Optional[PackedBlockElementType] = None  # inner facing only
+        self._elt_sample: Optional[PackedBlockElement] = None  # inner facing only
         self._parent: Optional[Block] = None
         self._allocates: List[Tuple[Optional[str], Block]] = []  # outer facing only, to track allocate for ref_map
+        if isinstance(tpe, BlockPrototype):
+            tpe_cls = tpe._tpe
+        else:
+            tpe_cls = tpe.__class__
+        if not tpe_cls.is_abstract():
+            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
 
-    def _bind(self, parent: Block) -> PackedBlockArray[PackedBlockElementType]:
+    def _bind(self, parent: Block) -> PackedBlockArray[PackedBlockElement]:
         clone = PackedBlockArray(self._tpe)
         clone._parent = parent
         clone._elt_sample = self._tpe._bind(parent)
@@ -79,7 +87,7 @@ class PackedBlockArray(Generic[PackedBlockElementType]):
     # TODO would it be useful to return a proper Vector type, instead of this special PackedBlockPortArray?
     PortType = TypeVar("PortType", bound=Port)
 
-    def ports_array(self, selector: Callable[[PackedBlockElementType], PortType]) -> PackedBlockPortArray[PortType]:
+    def ports_array(self, selector: Callable[[PackedBlockElement], PortType]) -> PackedBlockPortArray[PortType]:
         """Return an array of ports, packed from the selected port of each array element."""
         assert self._elt_sample is not None, "no sample element set, cannot allocate"
         return PackedBlockPortArray(self, selector(self._elt_sample))
@@ -88,14 +96,14 @@ class PackedBlockArray(Generic[PackedBlockElementType]):
     # TODO would it be useful to return a proper ConstraintExpr type, instead of this special PackedBlockParamArray?
     ParamType = TypeVar("ParamType", bound=ConstraintExpr)
 
-    def params_array(self, selector: Callable[[PackedBlockElementType], ParamType]) -> PackedBlockParamArray[ParamType]:
+    def params_array(self, selector: Callable[[PackedBlockElement], ParamType]) -> PackedBlockParamArray[ParamType]:
         """Return an array of params, packed from the selected param of each array element."""
         assert self._elt_sample is not None, "no sample element set, cannot allocate"
         return PackedBlockParamArray(self, selector(self._elt_sample))
 
     # TODO does this need to return a narrower type?
     # TODO would it be useful to return a proper ConstraintExpr type, instead of this special PackedBlockParamArray?
-    def params(self, selector: Callable[[PackedBlockElementType], ConstraintExpr]) -> PackedBlockParam:
+    def params(self, selector: Callable[[PackedBlockElement], ConstraintExpr]) -> PackedBlockParam:
         """Return the selected param on each array element. Only valid for unpacked assign, where the assign
         is replicated to the selected param on each packed block."""
         assert self._elt_sample is not None, "no sample element set, cannot allocate"
@@ -161,7 +169,7 @@ class MultipackBlock(Block):
     PackedPartType = TypeVar("PackedPartType", bound=Union[Block, PackedBlockArray])
 
     def PackedPart(self, tpe: PackedPartType) -> PackedPartType:
-        """Adds a block type that can be packed into this block.
+        """Adds a block type (as a concrete block instance) that can be packed into this block.
         The block is a "virtual block" that will not appear in the design tree."""
         if isinstance(tpe, PackedBlockArray):
             unpacked_tpe: Any = tpe._tpe
@@ -169,6 +177,8 @@ class MultipackBlock(Block):
             unpacked_tpe = tpe
         else:
             raise EdgTypeError(f"PackedPart(...) param", tpe, Block)
+        if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
+            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
 
@@ -238,9 +248,13 @@ class MultipackBlock(Block):
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
-            assert type(self_param) == type(packed_param), "packed_assign parameters must be of the same type"
-            block_parent = packed_param._context
-            assert isinstance(block_parent, Block)
+            if type(self_param) != type(packed_param):
+                raise BlockDefinitionError(type(self), "parameters must be of the same type")
+            if not isinstance(packed_param.binding, ParamBinding):
+                raise BlockDefinitionError(type(self), "packed_param must be a direct Parameter(...)")
+            block_parent = packed_param.binding.parent
+            if not isinstance(block_parent, Block):
+                raise BlockDefinitionError(type(self), "packed_param must be a Block Parameter")
             self._packed_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParamArray):
             assert isinstance(self_param, ArrayExpr), "can only assign array expr from packed param array"
@@ -291,9 +305,13 @@ class MultipackBlock(Block):
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
         if isinstance(packed_param, ConstraintExpr):
-            assert type(packed_param) == type(self_param), "unpacked_assign parameters must be of the same type"
-            block_parent = packed_param._context
-            assert isinstance(block_parent, Block)
+            if type(packed_param) != type(self_param):
+                raise BlockDefinitionError(type(self), "parameters must be of the same type")
+            if not isinstance(packed_param.binding, ParamBinding):
+                raise BlockDefinitionError(type(self), "packed_param must be a direct Parameter(...)")
+            block_parent = packed_param.binding.parent
+            if not isinstance(block_parent, Block):
+                raise BlockDefinitionError(type(self), "packed_param must be a Block Parameter")
             self._unpacked_assigns_by_packed_block[block_parent][self_param] = packed_param
         elif isinstance(packed_param, PackedBlockParam):
             assert type(packed_param.param) == type(self_param), "unpacked_assign parameters must be of the same type"
