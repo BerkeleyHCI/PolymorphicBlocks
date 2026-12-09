@@ -156,7 +156,7 @@ class Drv8313(BldcDriver, GeneratorBlock):
         self.pgnd_sense.defined()
         self.outs.defined()
 
-        if self.nsleep.is_connected():
+        if self.get(self.nsleep.is_connected()):
             self.connect(self.nsleep, self.ic.nsleep)
         else:
             self.connect(self.ic.nsleep, self.ic.v3p3.as_digital_source())
