@@ -539,8 +539,6 @@ class Block(BaseBlock, metaclass=BlockMeta):
             raise EdgTypeError("with_mixin param", tpe, BlockInterfaceMixin)
         if isinstance(self, BlockInterfaceMixin) and self._is_mixin():
             raise BlockDefinitionError(type(self), "mixins can not have with_mixin")
-        if not self.is_abstract():
-            raise BlockDefinitionError(type(self), "mixins can only be added to abstract classes")
         if not isinstance(self, tpe_cls._get_mixin_base()):
             raise EdgTypeError(f"block not an instance of mixin base", self, tpe_cls._get_mixin_base())
         assert self._parent is not None
