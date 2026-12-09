@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, override
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, override, Any
 from typing_extensions import TypeVar
 from deprecated import deprecated
 
@@ -159,6 +159,17 @@ class MultipackBlock(Block):
             PackedBlockTypes, IdentityDict[ConstraintExpr, UnpackedParamTypes]
         ]()
 
+    def _collect_unassigned_params(self) -> List[List[str]]:
+        # filter out unassigned params that are packed assigns
+        base_unassigned_params = super()._collect_unassigned_params()
+
+        packed_params_names = []
+        for block, params_map in self._packed_assigns_by_packed_block.items():
+            for self_param, packed_param in params_map.items():
+                packed_params_names.append(self._name_of(self_param))
+
+        return [path for path in base_unassigned_params if path[0] not in packed_params_names]
+
     @override
     def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
         if container_port in self._packed_connected_ports:
@@ -177,10 +188,6 @@ class MultipackBlock(Block):
             unpacked_tpe = tpe
         else:
             raise EdgTypeError(f"PackedPart(...) param", tpe, Block)
-        if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
-            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
-        if self._elaboration_state != BlockElaborationState.init:
-            raise BlockDefinitionError(type(self), "can only define multipack in init")
 
         if isinstance(unpacked_tpe, Block):
             tpe_cls = type(unpacked_tpe)
@@ -189,8 +196,10 @@ class MultipackBlock(Block):
         else:
             raise ValueError("unexpected unpacked_tpe")
 
-        if tpe_cls._is_abstract():
-            raise BlockDefinitionError(type(self), "multipack PackedPart must not be abstract")
+        if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
+            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
+        if self._elaboration_state != BlockElaborationState.init:
+            raise BlockDefinitionError(type(self), "can only define multipack in init")
 
         elt = tpe._bind(self)  # TODO: does this actually need to be bound?
         self._namer.add_expected(elt, SourceLocator.from_caller())

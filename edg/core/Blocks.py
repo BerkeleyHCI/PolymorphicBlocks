@@ -367,10 +367,6 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
                 metadata_dict[self._name_of(port)] = self._port_docs[port]
         self._docs = self.Metadata(metadata_dict)
 
-    @classmethod
-    def _is_abstract(cls) -> bool:
-        return (cls, AbstractBlockProperty) in cls._elt_properties
-
     def _populate_def_proto_block_base(self, pb: edgir.BlockLikeTypes) -> None:
         """Populates the structural parts of a block proto: parameters, ports, superclasses"""
         assert (
