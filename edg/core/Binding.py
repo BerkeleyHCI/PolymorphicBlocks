@@ -122,7 +122,11 @@ class ParamBinding(Binding):
         pb.ref.CopyFrom(ref_map[expr])
 
 
-class InitParamBinding(ParamBinding):
+class ExternallyAssignedParamBinding(ParamBinding):
+    """Nominal type (tag) for params that are externally assigned."""
+
+
+class InitParamBinding(ExternallyAssignedParamBinding):
     """Binding that indicates this is a parameter from an __init__ argument.
     Can optionally take a value, which is the raw value passed into __init__."""
 

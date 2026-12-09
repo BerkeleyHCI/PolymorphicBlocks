@@ -8,12 +8,11 @@ from typing_extensions import override
 from .. import edgir
 from .Builder import builder
 from .Ports import BasePort, Port
-from .PortTag import PortTag
 from .IdentityDict import IdentityDict
-from .Binding import InitParamBinding, AllocatedBinding, IsConnectedBinding
-from .Blocks import BlockElaborationState, AbstractBlockProperty
+from .Binding import InitParamBinding, AllocatedBinding, IsConnectedBinding, ExternallyAssignedParamBinding
+from .Blocks import BlockElaborationState
 from .ConstraintExpr import ConstraintExpr
-from .Core import non_library, Refable
+from .Core import non_library
 from .HdlUserExceptions import *
 from .HierarchyBlock import Block
 
@@ -48,10 +47,10 @@ class GeneratorBlock(Block):
                 )
             if param.binding is None:
                 raise BlockDefinitionError(type(self), "generator_param(...) param must be bound")
-            if not isinstance(param.binding, (InitParamBinding, AllocatedBinding, IsConnectedBinding)):
+            if not isinstance(param.binding, (ExternallyAssignedParamBinding, AllocatedBinding, IsConnectedBinding)):
                 raise BlockDefinitionError(
                     type(self),
-                    f"generator_param(...) param {self._name_of(param, debug=True)} must be an __init__ param, port requested, or port is_connected",
+                    f"generator_param(...) param {self._name_of(param, debug=True)} must be an __init__ param, packed param, port requested, or port is_connected",
                 )
 
             self._generator_params_list.append(param)

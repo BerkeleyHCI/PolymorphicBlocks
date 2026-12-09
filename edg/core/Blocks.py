@@ -10,7 +10,7 @@ from typing_extensions import override
 
 from .. import edgir
 from .Array import BaseVector, Vector
-from .Binding import AssignBinding, NameBinding, InitParamBinding
+from .Binding import AssignBinding, NameBinding, InitParamBinding, ExternallyAssignedParamBinding
 from .ConstraintExpr import ConstraintExpr, BoolExpr, ParamBinding, AssignExpr, StringExpr, BoolLike
 from .Core import (
     Refable,
@@ -448,7 +448,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             if (
                 param not in self._assigns
                 and param.initializer is None
-                and not isinstance(param.binding, InitParamBinding)
+                and not isinstance(param.binding, ExternallyAssignedParamBinding)
             ):
                 unassigned.append([self._name_of(param)])
 

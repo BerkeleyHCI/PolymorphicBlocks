@@ -7,7 +7,7 @@ from deprecated import deprecated
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import ParamBinding
+from .Binding import ParamBinding, ExternallyAssignedParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
@@ -159,17 +159,6 @@ class MultipackBlock(Block):
             PackedBlockTypes, IdentityDict[ConstraintExpr, UnpackedParamTypes]
         ]()
 
-    def _collect_unassigned_params(self) -> List[List[str]]:
-        # filter out unassigned params that are packed assigns
-        base_unassigned_params = super()._collect_unassigned_params()
-
-        packed_params_names = []
-        for block, params_map in self._packed_assigns_by_packed_block.items():
-            for self_param, packed_param in params_map.items():
-                packed_params_names.append(self._name_of(self_param))
-
-        return [path for path in base_unassigned_params if path[0] not in packed_params_names]
-
     @override
     def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
         if container_port in self._packed_connected_ports:
@@ -297,9 +286,9 @@ class MultipackBlock(Block):
         Combines self.Parameter(...) with self.packed_assign(...), and additionally compatible with generators
         where self.Parameter(...) would error out."""
         if isinstance(packed_param, ConstraintExpr):
-            new_param = type(packed_param)()._bind(ParamBinding(self))
+            new_param = type(packed_param)()._bind(ExternallyAssignedParamBinding(self))
         elif isinstance(packed_param, PackedBlockParamArray):
-            new_param = ArrayExpr.array_of_elt(packed_param.param)._bind(ParamBinding(self))
+            new_param = ArrayExpr.array_of_elt(packed_param.param)._bind(ExternallyAssignedParamBinding(self))
         else:
             raise TypeError()
         self.packed_assign(new_param, packed_param)
