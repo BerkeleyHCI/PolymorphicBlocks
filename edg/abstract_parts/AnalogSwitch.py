@@ -35,7 +35,6 @@ class AnalogSwitch(Interface, KiCadImportableBlock, Block):
         self.analog_on_resistance = self.Parameter(RangeExpr())
 
 
-@abstract_block
 class AnalogSwitchControlGnd(BlockInterfaceMixin[AnalogSwitch]):
     """Mixin for dual-supply AnalogSwitch that provides a separate ground for the control line."""
 
@@ -143,7 +142,6 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
         self.pwr = self.Export(self.device.pwr, [Power])
         self.gnd = self.Export(self.device.gnd, [Common])
 
-        self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
         self.control = self.Export(self.device.control)
 
         self.inputs = self.Port(Vector(AnalogSink.empty()))
@@ -156,7 +154,7 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
             )
         )
 
-        self.generator_param(self.inputs.requested(), self.control_gnd.is_connected())
+        self.generator_param(self.inputs.requested())
 
     @override
     def generate(self) -> None:
@@ -176,9 +174,6 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
             )
             self.connect(input.net, self.device.inputs.request(elt))
 
-        if self.get(self.control_gnd.is_connected()):
-            self.connect(self.control_gnd, self.device.with_mixin(AnalogSwitchControlGnd()).control_gnd)
-
     def mux_to(
         self, inputs: Optional[List[Port[AnalogLink]]] = None, output: Optional[Port[AnalogLink]] = None
     ) -> "AnalogMuxer":
@@ -190,6 +185,25 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
         return self
 
 
+@abstract_block_default(lambda: AnalogMuxerControlGndImpl)
+class AnalogMuxerControlGnd(BlockInterfaceMixin[AnalogMuxer]):
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
+
+
+class AnalogMuxerControlGndImpl(AnalogMuxer, AnalogMuxerControlGnd):
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self.generator_param(self.control_gnd.is_connected())
+
+    @override
+    def generate(self) -> None:
+        super().generate()
+        if self.get(self.control_gnd.is_connected()):
+            self.connect(self.device.with_mixin(AnalogSwitchControlGnd()).control_gnd, self.control_gnd)
+
+
 class AnalogDemuxer(Interface, GeneratorBlock):
     """Wrapper around AnalogSwitch that provides demuxing functionality - multiple source ports, one sink port."""
 
@@ -199,7 +213,6 @@ class AnalogDemuxer(Interface, GeneratorBlock):
         self.pwr = self.Export(self.device.pwr, [Power])
         self.gnd = self.Export(self.device.gnd, [Common])
 
-        self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
         self.control = self.Export(self.device.control)
 
         self.outputs = self.Port(Vector(AnalogSource.empty()))
@@ -232,9 +245,6 @@ class AnalogDemuxer(Interface, GeneratorBlock):
             )
             self.connect(output.net, self.device.inputs.request(elt))
 
-        if self.get(self.control_gnd.is_connected()):
-            self.connect(self.control_gnd, self.device.with_mixin(AnalogSwitchControlGnd()).control_gnd)
-
     def demux_to(
         self, input: Optional[Port[AnalogLink]] = None, outputs: Optional[List[Port[AnalogLink]]] = None
     ) -> "AnalogDemuxer":
@@ -244,3 +254,22 @@ class AnalogDemuxer(Interface, GeneratorBlock):
         if input is not None:
             builder.block().connect(input, self.input)
         return self
+
+
+@abstract_block_default(lambda: AnalogDemuxerControlGndImpl)
+class AnalogDemuxerControlGnd(BlockInterfaceMixin[AnalogDemuxer]):
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
+
+
+class AnalogDemuxerControlGndImpl(AnalogDemuxer, AnalogDemuxerControlGnd):
+    def __init__(self, *args: Any) -> None:
+        super().__init__(*args)
+        self.generator_param(self.control_gnd.is_connected())
+
+    @override
+    def generate(self) -> None:
+        super().generate()
+        if self.get(self.control_gnd.is_connected()):
+            self.connect(self.control_gnd, self.device.with_mixin(AnalogSwitchControlGnd()).control_gnd)
