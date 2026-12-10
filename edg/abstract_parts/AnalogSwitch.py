@@ -1,6 +1,7 @@
+from functools import cached_property
 from typing import List, Optional, Dict, Any
 
-from typing_extensions import override
+from typing_extensions import override, deprecated
 
 from ..electronics_interfaces import *
 
@@ -33,6 +34,14 @@ class AnalogSwitch(Interface, KiCadImportableBlock, Block):
         self.analog_voltage_limits = self.Parameter(RangeExpr())  # for all analog ports
         self.analog_current_limits = self.Parameter(RangeExpr())  # for all analog ports
         self.analog_on_resistance = self.Parameter(RangeExpr())
+
+    @cached_property
+    @deprecated("use .with_mixin(AnalogSwitchControlGnd()).control_gnd instead")
+    def control_gnd(self) -> Ground:
+        if self.__class__ in (AnalogSwitch, AnalogSwitchTree):
+            return self.with_mixin(AnalogSwitchControlGnd()).control_gnd
+        else:
+            raise AttributeError("control_gnd")
 
 
 class AnalogSwitchControlGnd(BlockInterfaceMixin[AnalogSwitch]):
@@ -184,6 +193,14 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
             builder.block().connect(output, self.out)
         return self
 
+    @cached_property
+    @deprecated("use .with_mixin(AnalogMuxerControlGnd()).control_gnd instead")
+    def control_gnd(self) -> Ground:
+        if self.__class__ is AnalogMuxer:
+            return self.with_mixin(AnalogMuxerControlGnd()).control_gnd
+        else:
+            raise AttributeError("control_gnd")
+
 
 @abstract_block_default(lambda: AnalogMuxerControlGndImpl)
 class AnalogMuxerControlGnd(BlockInterfaceMixin[AnalogMuxer]):
@@ -254,6 +271,14 @@ class AnalogDemuxer(Interface, GeneratorBlock):
         if input is not None:
             builder.block().connect(input, self.input)
         return self
+
+    @cached_property
+    @deprecated("use .with_mixin(AnalogDemuxerControlGnd()).control_gnd instead")
+    def control_gnd(self) -> Ground:
+        if self.__class__ is AnalogDemuxer:
+            return self.with_mixin(AnalogDemuxerControlGnd()).control_gnd
+        else:
+            raise AttributeError("control_gnd")
 
 
 @abstract_block_default(lambda: AnalogDemuxerControlGndImpl)
