@@ -62,12 +62,10 @@ class BaseIoController(PinMappable, Block):
     def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
         # note, getattr ONLY called when the field does not exist, and hasattr is implemented via getattr
+        if self.__class__ is IoController:
+            from .IoControllerInterfaceMixins import IoControllerCan
 
-                self._can_mixin = self.with_mixin(IoControllerCan())
-            warnings.warn(
-                f"can is now a mixin, use .with_mixin(IoControllerCan()).can mixin instead",
-            )
-            return self._can_mixin.can
+            return self.with_mixin(IoControllerCan()).can
         else:
             raise AttributeError("can")
 
@@ -118,7 +116,6 @@ class BaseIoController(PinMappable, Block):
         """
         from ..core.Blocks import BlockElaborationState
 
-        assert isinstance(self, GeneratorBlock)
         assert self._elaboration_state in (
             BlockElaborationState.contents,
             BlockElaborationState.generate,
@@ -161,6 +158,7 @@ class BaseIoController(PinMappable, Block):
                     # using inner_io.request_vector is not yet supported
                     self.connect(self_io, inner_io)
                 else:
+                    assert isinstance(self, GeneratorBlock)
                     self_io.defined()
                     for io_requested in self.get(self_io.requested()):
                         self_io_elt = self_io.append_elt(self_io.elt_type().empty(), io_requested)
