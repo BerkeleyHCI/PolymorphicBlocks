@@ -1,10 +1,9 @@
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..circuits import *
-from deprecated import deprecated
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class LeadFreeIndicator(Label, FootprintBlock):
     @override
     def contents(self) -> None:
@@ -12,7 +11,7 @@ class LeadFreeIndicator(Label, FootprintBlock):
         self.footprint("U", "edg:Indicator_LeadFree", {}, value="LeadFree")
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class IdDots4(Label, FootprintBlock):
     @override
     def contents(self) -> None:
@@ -20,7 +19,7 @@ class IdDots4(Label, FootprintBlock):
         self.footprint("U", "edg:Indicator_IdDots_4", {}, value="IdDots4")
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class DuckLogo(Label, FootprintBlock):
     @override
     def contents(self) -> None:
@@ -28,7 +27,7 @@ class DuckLogo(Label, FootprintBlock):
         self.footprint("U", "edg:Symbol_Duckling", {}, value="Duck")
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class LemurLogo(Label, FootprintBlock):
     @override
     def contents(self) -> None:

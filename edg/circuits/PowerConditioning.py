@@ -1,7 +1,6 @@
 from typing import Optional
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..abstract_parts import *
 
@@ -293,12 +292,12 @@ class PmosChargerReverseProtection(PowerConditioner, KiCadSchematicBlock, Block)
         )
 
     @property
-    @deprecated(f"chg_in is deprecated and unified with sink-capable (bidirectional) pwr_out")
+    @deprecated(f"chg_in is deprecated, use sink-capable (bidirectional) pwr_out")
     def chg_in(self) -> VoltageSource:
         return self.pwr_out
 
     @property
-    @deprecated(f"chg_out is deprecated and unified with source-capable (bidirectional) pwr_in")
+    @deprecated(f"chg_out is deprecated, use source-capable (bidirectional) pwr_in")
     def chg_out(self) -> VoltageSink:
         return self.pwr_in
 

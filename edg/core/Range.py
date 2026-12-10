@@ -1,7 +1,6 @@
 import math
 from typing import Tuple, Union, Any
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import override, deprecated
 
 
 class Range:
@@ -10,7 +9,7 @@ class Range:
     """
 
     @staticmethod
-    @deprecated("Use shrink_multiply")
+    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)")
     def cancel_multiply(input_side: "Range", output_side: "Range") -> "Range":
         """IMPORTANT - this has REVERSED arguments of shrink_multiply!"""
         return output_side.shrink_multiply(input_side)

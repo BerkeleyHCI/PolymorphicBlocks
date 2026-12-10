@@ -1,4 +1,4 @@
-from deprecated import deprecated
+from typing_extensions import deprecated
 
 from ..electronics_model import *
 from .DummyDevices import BaseDummyBlock
@@ -30,12 +30,12 @@ class DummyVoltageSource(BaseDummyBlock[VoltageLink]):
         self.reverse_voltage = self.Parameter(RangeExpr(self.io.link().reverse_voltage))
 
     @property
-    @deprecated(f"DummyVoltageSource.pwr is deprecated, use .io instead.")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks")
     def pwr(self) -> VoltageSource:
         return self.io
 
     @property
-    @deprecated(f"Use current_draw")
+    @deprecated(f"renamed to current_draw")
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -65,6 +65,6 @@ class DummyVoltageSink(BaseDummyBlock[VoltageLink]):
         self.current_limits = self.Parameter(RangeExpr(self.io.link().current_limits))
 
     @property
-    @deprecated(f"DummyVoltageSink.pwr is deprecated, use .io instead.")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks")
     def pwr(self) -> VoltageSink:
         return self.io

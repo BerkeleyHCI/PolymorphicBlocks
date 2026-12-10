@@ -1,5 +1,4 @@
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ....circuits import *
 from ....vendor_parts.jlc.JlcPart import JlcPart
@@ -59,7 +58,7 @@ class Nlas4157_Device(InternalSubcircuit, FootprintBlock, JlcPart):
         self.assign(self.actual_basic_part, False)
 
 
-@deprecated("obsolete part")
+@deprecated("Nlas4157 is obsolete", stacklevel=2)
 class Nlas4157(AnalogSwitch):
     """NLAS4157 2:1 analog switch, 1ohm Ron, in SOT-363. OBSOLETE.
     Pin compatible with:
@@ -70,8 +69,6 @@ class Nlas4157(AnalogSwitch):
     @override
     def contents(self) -> None:
         super().contents()
-
-        self.require(~self.control_gnd.is_connected(), "device does not support control ground")
 
         self.ic = self.Block(Nlas4157_Device())
         self.connect(self.pwr, self.ic.vcc)

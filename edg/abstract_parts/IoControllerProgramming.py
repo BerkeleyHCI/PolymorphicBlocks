@@ -47,8 +47,8 @@ class IoControllerWithSwdTargetConnector(IoController, GeneratorBlock):
         self.connect(self.swd_node, self.swd.swd)
 
         if self.get(self.swd_connect_swo):
-            self.connect(self.ic.gpio.request("swd_swo"), self.swd.with_mixin(SwdCortexTargetConnectorSwo()).swo)
+            self.connect(self.ic.gpio.request("swd_swo"), self.swd.with_mixin(SwdCortexTargetConnectorSwo()).swo)  # type: ignore
         if self.get(self.swd_connect_tdi):
-            self.connect(self.ic.gpio.request("swd_tdi"), self.swd.with_mixin(SwdCortexTargetConnectorTdi()).tdi)
+            self.connect(self.ic.gpio.request("swd_tdi"), self.swd.with_mixin(SwdCortexTargetConnectorTdi()).tdi)  # type: ignore
         if self.get(self.swd_connect_reset):  # reset commonly connected but not required by SWD
             self.connect(self.reset_node, self.swd.with_mixin(SwdCortexTargetConnectorReset()).reset)

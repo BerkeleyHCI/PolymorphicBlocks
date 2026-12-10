@@ -1,4 +1,4 @@
-from deprecated import deprecated
+from typing_extensions import deprecated
 
 from ..electronics_model import *
 from .DummyDevices import BaseDummyBlock
@@ -11,6 +11,6 @@ class DummyGround(BaseDummyBlock[GroundLink]):
         self.io: Ground = self.Port(Ground(), [Common, InOut])
 
     @property
-    @deprecated(f"DummyGround.gnd is deprecated, use .io instead.")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks")
     def gnd(self) -> Ground:
         return self.io

@@ -80,7 +80,8 @@ from .Fet import SwitchFet, TableSwitchFet
 
 from .Antenna import Antenna, TableAntenna
 from .SolidStateRelay import SolidStateRelay, VoltageIsolatedSwitch, AnalogIsolatedSwitch
-from .AnalogSwitch import AnalogSwitch, AnalogSwitchTree, AnalogDemuxer, AnalogMuxer
+from .AnalogSwitch import AnalogSwitch, AnalogSwitchControlGnd, AnalogSwitchTree
+from .AnalogSwitch import AnalogDemuxer, AnalogDemuxerControlGnd, AnalogMuxer, AnalogMuxerControlGnd
 from .Neopixel import Neopixel
 from .Switch import Switch, TactileSwitch, MechanicalKeyswitch, DigitalSwitch
 from .Switch import RotaryEncoder, RotaryEncoderSwitch, DigitalRotaryEncoder, DigitalRotaryEncoderSwitch

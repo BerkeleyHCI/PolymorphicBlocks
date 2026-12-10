@@ -4,8 +4,7 @@ from abc import abstractmethod
 from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List
 
-from deprecated import deprecated
-from typing_extensions import TypeVar, override
+from typing_extensions import deprecated, TypeVar, override
 
 from .Binding import ParamBinding, IsConnectedBinding, NameBinding
 from .Builder import builder
@@ -23,6 +22,10 @@ if TYPE_CHECKING:
 
 
 class InitializerContextMeta(type):
+    def __new__(cls, *args: Any, **kwargs: Any) -> Any:
+        # adds a stack level to unify @deprecated(..., stacklevel=2) for port subclass and instance creation
+        return super().__new__(cls, *args, **kwargs)
+
     @override
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
         """Hook on construction to store some metadata about its creation.
@@ -333,6 +336,6 @@ class Port(BasePort, Generic[PortLinkType]):
 
 
 @non_library
-@deprecated(reason="merged with Port, use Port instead")
+@deprecated("Bundle functionality merged into Port, use Port instead", stacklevel=2)
 class Bundle(Port[PortLinkType], Generic[PortLinkType]):
     SelfType = TypeVar("SelfType", bound="Bundle")

@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import warnings
 from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, override, Any
-from typing_extensions import TypeVar
-from deprecated import deprecated
+from typing_extensions import deprecated, TypeVar
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
@@ -74,7 +73,7 @@ class PackedBlockArray(Generic[PackedBlockElement]):
         clone._elt_sample = self._tpe._bind(parent)
         return clone
 
-    @deprecated(reason="renamed to request")
+    @deprecated("renamed to request(...)")
     def allocate(self, suggested_name: Optional[str] = None) -> PackedBlockAllocate:
         return self.request(suggested_name)
 

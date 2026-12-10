@@ -17,9 +17,10 @@ class BlockInterfaceMixin(Block, Generic[MixinBaseType]):
 
     This class should be directly part of the superclass list for an implementing class
     (e.g. Nrf52840 which has I2S should extend HasI2s).
+    This class should NOT extend the mixin base type.
 
     This class should only be directly instantiated when adding the mixin interfaces to an abstract
-    class, e.g. IoController.with(HasI2s()). Instances of this class are not really valid on their own.
+    class, e.g. IoController.with_mixin(HasI2s()). Instances of this class are not really valid on their own.
 
     This may define __init__ parameters as keyword arguments ONLY. Otherwise, this can mess up
     parameter propagation in super().__init__ calls in implementing classes.
@@ -61,8 +62,6 @@ class BlockInterfaceMixin(Block, Generic[MixinBaseType]):
                 mixin_base = bcls_args[0]
         if mixin_base is None:
             raise BlockDefinitionError(cls, "no mixin base defined")
-        if not mixin_base.is_abstract() and mixin_base is not Block:
-            raise BlockDefinitionError(cls, "mixin base must be abstract")
         return mixin_base
 
     @classmethod

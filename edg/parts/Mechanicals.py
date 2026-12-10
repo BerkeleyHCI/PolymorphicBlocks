@@ -1,10 +1,10 @@
-from deprecated import deprecated
-from typing_extensions import override
+import warnings
+from typing_extensions import deprecated, override
 
 from ..circuits import *
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class Outline_Pn1332(Mechanical, FootprintBlock):
     @override
     def contents(self) -> None:
@@ -20,7 +20,7 @@ class Outline_Pn1332(Mechanical, FootprintBlock):
 
 
 @abstract_block
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
+@deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
 class MountingHole(Mechanical, FootprintBlock):
     FOOTPRINT: str = ""
     VALUE: str = ""
@@ -35,25 +35,26 @@ class MountingHole(Mechanical, FootprintBlock):
         self.footprint("H", self.FOOTPRINT, {}, value=self.VALUE)
 
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
-class MountingHole_NoPad_M2_5(MountingHole):
-    FOOTPRINT = "MountingHole:MountingHole_2.5mm"
-    VALUE = "M2.5"
+with warnings.catch_warnings():
+    # suppress subclass deprecation warnings purely within the library
+    warnings.simplefilter("ignore", DeprecationWarning)
 
+    @deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
+    class MountingHole_NoPad_M2_5(MountingHole):
+        FOOTPRINT = "MountingHole:MountingHole_2.5mm"
+        VALUE = "M2.5"
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
-class MountingHole_M2_5(MountingHole):
-    FOOTPRINT = "MountingHole:MountingHole_2.7mm_M2.5_Pad_Via"
-    VALUE = "M2.5"
+    @deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
+    class MountingHole_M2_5(MountingHole):
+        FOOTPRINT = "MountingHole:MountingHole_2.7mm_M2.5_Pad_Via"
+        VALUE = "M2.5"
 
+    @deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
+    class MountingHole_M3(MountingHole):
+        FOOTPRINT = "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+        VALUE = "M3"
 
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
-class MountingHole_M3(MountingHole):
-    FOOTPRINT = "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
-    VALUE = "M3"
-
-
-@deprecated("non-circuit footprints should be added in layout as non-schematic items")
-class MountingHole_M4(MountingHole):
-    FOOTPRINT = "MountingHole:MountingHole_4.3mm_M4_Pad_Via"
-    VALUE = "M4"
+    @deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
+    class MountingHole_M4(MountingHole):
+        FOOTPRINT = "MountingHole:MountingHole_4.3mm_M4_Pad_Via"
+        VALUE = "M4"

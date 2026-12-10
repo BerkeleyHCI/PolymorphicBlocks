@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from functools import cached_property
 from typing import Generic, Any, TYPE_CHECKING, Tuple, Type, Optional, Union, Iterable, overload, NoReturn
 
-from deprecated import deprecated
 from itertools import chain
-from typing_extensions import TypeVar, override
+from typing_extensions import deprecated, TypeVar, override
 
 from .Binding import (
     Binding,
@@ -22,7 +20,6 @@ from .Binding import (
     IfThenElseBinding,
 )
 from .Binding import NumericOp, BoolOp, EqOp, OrdOp, RangeSetOp
-from .Builder import builder
 from .Core import Refable
 from .Range import Range
 from .. import edgir
@@ -441,7 +438,7 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         return Range(pb.range.minimum.floating.val, pb.range.maximum.floating.val)
 
     @classmethod
-    @deprecated("Use shrink_multiply")
+    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)")
     def cancel_multiply(cls, input_side: RangeLike, output_side: RangeLike) -> RangeExpr:
         return RangeExpr._to_expr_type(output_side).shrink_multiply(input_side)
 

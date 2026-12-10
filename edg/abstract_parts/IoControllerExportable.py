@@ -1,14 +1,12 @@
 from typing import List, Optional, TypeVar, cast, Any
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .IoController import BaseIoController
 
 
 @non_library
-@deprecated("use explicit BaseIoController._export_ios_inner")
+@deprecated("use explicit BaseIoController._export_ios_inner", stacklevel=2)
 class BaseIoControllerExportable(BaseIoController, GeneratorBlock):
     """BaseIoController wrapper (this is a BaseIoController, which wraps another BaseIoController)
     which automatically exports my IOs from the internal IOs in an extensible way (additional connects

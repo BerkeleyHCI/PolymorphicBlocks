@@ -3,8 +3,7 @@ import inspect
 import warnings
 from contextlib import suppress
 from typing import Type, Optional
-
-from deprecated import deprecated
+from typing_extensions import deprecated
 
 from . import edgir
 from .core import Block, ScalaCompiler, CompiledDesign, CompiledDesignExportTransform

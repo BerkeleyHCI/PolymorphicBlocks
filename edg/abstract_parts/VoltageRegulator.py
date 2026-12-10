@@ -1,7 +1,4 @@
 from abc import abstractmethod
-from typing import Any, Optional
-
-from deprecated import deprecated
 from typing_extensions import override
 
 from .Resettable import Resettable

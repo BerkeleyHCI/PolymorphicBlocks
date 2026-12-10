@@ -57,7 +57,7 @@ class Dg468_Device(InternalSubcircuit, FootprintBlock, JlcPart):
         self.assign(self.actual_basic_part, False)
 
 
-class Dg468(AnalogSwitch, GeneratorBlock):
+class Dg468(AnalogSwitchControlGnd, AnalogSwitch, GeneratorBlock):
     """DG468 36V 10ohm SPST switch in normally-open configuration"""
 
     def __init__(self) -> None:

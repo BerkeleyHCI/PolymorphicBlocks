@@ -1,7 +1,5 @@
 from typing import Any, Optional
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 from .VoltageRegulator import VoltageRegulator, IdealVoltageRegulator

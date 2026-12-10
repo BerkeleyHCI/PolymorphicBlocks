@@ -1,5 +1,4 @@
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from ..util import deprecated_param_remap
@@ -47,6 +46,6 @@ class CrystalDriver(Port[CrystalLink]):
         self.frequency_limits = self.Parameter(RangeExpr(frequency_limits))
 
     @property
-    @deprecated("use voltage")
+    @deprecated("renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage

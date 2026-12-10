@@ -282,7 +282,7 @@ Guidance:
 
 ### Mixins
 
-`BlockInterfaceMixin`s define an interface that can be added to an `abstract_block`.
+`BlockInterfaceMixin`s define an interface that can be added to any block.
 
 ```python
 # mixin interface definition
@@ -300,6 +300,10 @@ class Ec11eWithSwitch(RotaryEncoderSwitch, RotaryEncoder):
 - A `Block` instantiation can use multiple mixins (requiring the concrete `Block` refinement to implement those mixins).
 - Mixin interface ports are typically `optional` to allow usage without the mixin.
   This may be a generator that provides a default connection in a basic usage configuration.
+- Mixins support the `@abstract_block_default(lambda: ...)` decorator to provide a default refinement when the mixin is applied.
+- Mixins are typically interfaces on top of abstract blocks and always apply via refinement.
+- Mixins are supported on concrete blocks, one typical pattern is a parallel type hierarchy for wrapper blocks, like `DigitalRotaryEncoder` and its mixin `DigitalRotaryEncoderSwitch`.
+  This is typically used with the `@abstract_block_default(lambda: ...)` decorator.
 
 ### Abstract Passives and Parts Tables
 

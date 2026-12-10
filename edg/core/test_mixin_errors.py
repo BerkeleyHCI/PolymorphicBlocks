@@ -16,16 +16,6 @@ class BadMixinDefinitionTestCase(unittest.TestCase):
         with self.assertRaises(BlockDefinitionError):
             self.BaselessMixin()._elaborated_def_to_proto()
 
-    class MixinConcreteBase(Block):
-        pass
-
-    class ConcreteMixin(BlockInterfaceMixin[MixinConcreteBase]):
-        pass
-
-    def test_mixin_concrete_base(self) -> None:
-        with self.assertRaises(BlockDefinitionError):
-            self.ConcreteMixin()._elaborated_def_to_proto()
-
 
 @abstract_block
 class UnrelatedAbstractBlock(Block):
@@ -42,17 +32,6 @@ class BadMixinUsageTestCase(unittest.TestCase):
     def test_standalone_mixin(self) -> None:
         with self.assertRaises(TypeError):
             self.StandaloneMixinBlock()._elaborated_def_to_proto()
-
-    class ConcreteMixinBlock(Block):
-        @override
-        def contents(self) -> None:
-            super().contents()
-            self.block = self.Block(TestMixinConcreteBlock())
-            self.mixin = self.block.with_mixin(TestMixin())
-
-    def test_concrete_mixin(self) -> None:
-        with self.assertRaises(BlockDefinitionError):
-            self.ConcreteMixinBlock()._elaborated_def_to_proto()
 
     class BadBaseMixin(Block):
         @override
