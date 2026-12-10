@@ -51,9 +51,8 @@ trait Library {
           mixinBlockErrs.head
         } else {
           val mixinBlocks = mixinBlockRaw.map(_.get)
-          require(mixinBlocks.isEmpty || baseBlock.isAbstract, s"non-abstract block cannot have mixins")
-          // TODO this is not the most accurate algorithm, but this doesn't matter since mixins are only created
-          // for abstract parts or port indexing, and never in the final design (where a single concrete block is used)
+          // this only adds some mixin data and isn't meant to materialize a block,
+          // and relies on refinements to define a coherent block implementation
           val mixedBlock = baseBlock
             .withPorts((baseBlock.ports.toSeqMap ++ mixinBlocks.map(_.ports.toSeqMap).fold(SeqMap())(_ ++ _)).toPb)
             .withParams((baseBlock.params.toSeqMap ++ mixinBlocks.map(_.params.toSeqMap).fold(SeqMap())(_ ++ _)).toPb)

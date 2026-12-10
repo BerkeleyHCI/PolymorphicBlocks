@@ -151,6 +151,7 @@ class BaseIoControllerWrapped(BaseIoController):
 
         This wraps the above helpers, this should be used in most cases.
         """
+        assert isinstance(self, GeneratorBlock)
         remapped_pin_assigns = self._remap_model_pin_assigns(remapping, self.get(self.pin_assigns))
         pin_dict = self._generator_pin_dict()
         pinning = dict(fixed_pinning)

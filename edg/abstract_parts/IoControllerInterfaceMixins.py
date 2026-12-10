@@ -139,7 +139,7 @@ class IoControllerPowerOut(BlockInterfaceMixin[IoController]):
 
         Requires self.gnd.is_connected() as a generator param.
         """
-        assert isinstance(self, IoController)
+        assert isinstance(self, IoController) and isinstance(self, GeneratorBlock)
         if self.get(self.gnd.is_connected()):  # gnd connected externally
             return self.gnd
         else:
@@ -153,7 +153,7 @@ class IoControllerPowerOut(BlockInterfaceMixin[IoController]):
 
         Requires self.pwr.is_connected(), self.pwr_out.is_connected as generator params.
         """
-        assert isinstance(self, IoController)
+        assert isinstance(self, IoController) and isinstance(self, GeneratorBlock)
         if self.get(self.pwr.is_connected()):  # power supplied externally
             return self.pwr
         else:

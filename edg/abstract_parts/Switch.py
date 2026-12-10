@@ -104,7 +104,6 @@ class DigitalSwitch(HumanInterface):
         self.connect(self.gnd.net, self.package.com)
 
 
-@abstract_block_default(lambda: DigitalWrapperRotaryEncoder)
 class DigitalRotaryEncoder(HumanInterface):
     """Wrapper around RotaryEncoder that provides digital ports that are pulled low (to GND) when pressed."""
 
@@ -114,10 +113,6 @@ class DigitalRotaryEncoder(HumanInterface):
         self.gnd = self.Port(Ground.empty(), [Common])
         self.a = self.Port(DigitalSource.empty())
         self.b = self.Port(DigitalSource.empty())
-
-
-class DigitalWrapperRotaryEncoder(DigitalRotaryEncoder):
-    """Basic implementation for DigitalRotaryEncoder as a wrapper around a passive-typed RotaryEncoder."""
 
     @override
     def contents(self) -> None:
@@ -139,7 +134,7 @@ class DigitalWrapperRotaryEncoder(DigitalRotaryEncoder):
         self.connect(self.gnd.net, self.package.com)
 
 
-@abstract_block_default(lambda: DigitalWrapperRotaryEncoderWithSwitch)
+@abstract_block_default(lambda: DigitalRotaryEncoderSwitchImpl)
 class DigitalRotaryEncoderSwitch(BlockInterfaceMixin[DigitalRotaryEncoder]):
     """DigitalRotaryEncoder mixin adding a switch pin."""
 
@@ -149,7 +144,7 @@ class DigitalRotaryEncoderSwitch(BlockInterfaceMixin[DigitalRotaryEncoder]):
         self.sw = self.Port(DigitalSource.empty(), optional=True)
 
 
-class DigitalWrapperRotaryEncoderWithSwitch(DigitalRotaryEncoderSwitch, DigitalWrapperRotaryEncoder, GeneratorBlock):
+class DigitalRotaryEncoderSwitchImpl(DigitalRotaryEncoderSwitch, DigitalRotaryEncoder, GeneratorBlock):
     @override
     def contents(self) -> None:
         super().contents()
@@ -164,7 +159,6 @@ class DigitalWrapperRotaryEncoderWithSwitch(DigitalRotaryEncoderSwitch, DigitalW
             self.connect(self.sw.net, package_sw.sw)
 
 
-@abstract_block_default(lambda: DigitalWrapperDirectionSwitch)
 class DigitalDirectionSwitch(HumanInterface):
     """Wrapper around DirectionSwitch that provides digital ports that are pulled low (to GND) when pressed."""
 
@@ -176,10 +170,6 @@ class DigitalDirectionSwitch(HumanInterface):
         self.b = self.Port(DigitalSource.empty())
         self.c = self.Port(DigitalSource.empty())
         self.d = self.Port(DigitalSource.empty())
-
-
-class DigitalWrapperDirectionSwitch(DigitalDirectionSwitch):
-    """Basic implementation for DigitalDirectionSwitch as a wrapper around a passive-typed DirectionSwitch."""
 
     @override
     def contents(self) -> None:
@@ -205,7 +195,7 @@ class DigitalWrapperDirectionSwitch(DigitalDirectionSwitch):
         self.connect(self.gnd.net, self.package.com)
 
 
-@abstract_block_default(lambda: DigitalWrapperDirectionSwitchWithCenter)
+@abstract_block_default(lambda: DigitalDirectionSwitchCenterImpl)
 class DigitalDirectionSwitchCenter(BlockInterfaceMixin[DigitalDirectionSwitch]):
     """DigitalRotaryEncoder mixin adding a switch pin."""
 
@@ -215,9 +205,7 @@ class DigitalDirectionSwitchCenter(BlockInterfaceMixin[DigitalDirectionSwitch]):
         self.center = self.Port(DigitalSource.empty(), optional=True)
 
 
-class DigitalWrapperDirectionSwitchWithCenter(
-    DigitalDirectionSwitchCenter, DigitalWrapperDirectionSwitch, GeneratorBlock
-):
+class DigitalDirectionSwitchCenterImpl(DigitalDirectionSwitchCenter, DigitalDirectionSwitch, GeneratorBlock):
     @override
     def contents(self) -> None:
         super().contents()

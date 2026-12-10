@@ -1,4 +1,4 @@
-import warnings
+from functools import cached_property
 from itertools import chain
 from typing import List, Dict, Tuple, Type, Optional, Any, Union, Callable, Mapping, Iterable
 from typing_extensions import override
@@ -38,13 +38,6 @@ class BaseIoController(PinMappable, Block):
         # USB should be a mixin, but because it's probably common, it's in base until mixins have GUI support
         self.usb = self.Port(Vector(UsbDevicePort.empty()), optional=True, doc="Microcontroller USB device ports")
 
-        # CAN is now mixins, but automatically materialized for compatibility
-        # In new code, explicit mixin syntax should be used.
-        self.can: Vector[CanControllerPort]
-        from .IoControllerInterfaceMixins import IoControllerCan
-
-        self._can_mixin: Optional[IoControllerCan] = None
-
         self.io_current_draw = self.Parameter(RangeExpr())  # total current draw for all leaf-level IO sinks
 
         self._io_ports: List[BasePort] = [  # ordered by assignment order, most restrictive should be first
@@ -56,24 +49,16 @@ class BaseIoController(PinMappable, Block):
             self.gpio,
         ]
 
-    def __getattr__(self, item: str) -> Any:
+    @cached_property
+    @deprecated("use .with_mixin(IoControllerCan()).can instead")
+    def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
-        # note, getattr ONLY called when the field does not exist, and hasattr is implemented via getattr
-        if self.__class__ is IoController and item == "can":
-            if self._can_mixin is None:
-                from .IoControllerInterfaceMixins import IoControllerCan
+        if self.__class__ is IoController:
+            from .IoControllerInterfaceMixins import IoControllerCan
 
-                self._can_mixin = self.with_mixin(IoControllerCan())
-            warnings.warn(
-                f"can is now a mixin, use .with_mixin(IoControllerCan()).can mixin instead",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return self._can_mixin.can
+            return self.with_mixin(IoControllerCan()).can
         else:
-            raise AttributeError(
-                item
-            )  # ideally we'd use super().__getattr__(...), but that's not defined in base classes
+            raise AttributeError("can")
 
     def _type_of_io(self, io_port: BasePort) -> Type[Port]:
         if isinstance(io_port, Vector):
@@ -164,6 +149,7 @@ class BaseIoController(PinMappable, Block):
                     # using inner_io.request_vector is not yet supported
                     self.connect(self_io, inner_io)
                 else:
+                    assert isinstance(self, GeneratorBlock)
                     self_io.defined()
                     for io_requested in self.get(self_io.requested()):
                         self_io_elt = self_io.append_elt(self_io.elt_type().empty(), io_requested)
