@@ -1,7 +1,8 @@
 from functools import cached_property
 from typing import List, Optional, Dict, Any
+from deprecated import deprecated
 
-from typing_extensions import override, deprecated
+from typing_extensions import override
 
 from ..electronics_interfaces import *
 
@@ -38,7 +39,7 @@ class AnalogSwitch(Interface, KiCadImportableBlock, Block):
     @cached_property
     @deprecated("use .with_mixin(AnalogSwitchControlGnd()).control_gnd instead")
     def control_gnd(self) -> Ground:
-        if self.__class__ in (AnalogSwitch, AnalogSwitchTree):
+        if self.__class__ is AnalogSwitch:
             return self.with_mixin(AnalogSwitchControlGnd()).control_gnd
         else:
             raise AttributeError("control_gnd")
@@ -52,7 +53,7 @@ class AnalogSwitchControlGnd(BlockInterfaceMixin[AnalogSwitch]):
         self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
 
 
-class AnalogSwitchTree(AnalogSwitch, GeneratorBlock):
+class AnalogSwitchTree(AnalogSwitchControlGnd, AnalogSwitch, GeneratorBlock):
     """Generates an n-ported analog switch by creating a tree of individual, smaller switches.
     Parameterized by the size of the element switches."""
 
@@ -60,6 +61,9 @@ class AnalogSwitchTree(AnalogSwitch, GeneratorBlock):
         super().__init__()
         self.switch_size = self.ArgParameter(switch_size)
         self.generator_param(self.switch_size, self.inputs.requested())
+        # TODO: control_gnd should be part of a mixin, but there isn't currently a way to do a default refinement
+        # for AnalogSwitchTree specifically
+        self.generator_param(self.control_gnd.is_connected())
 
     @override
     def generate(self) -> None:
@@ -94,6 +98,8 @@ class AnalogSwitchTree(AnalogSwitch, GeneratorBlock):
                 all_switches.append(sw)
                 self.connect(sw.pwr, self.pwr)
                 self.connect(sw.gnd, self.gnd)
+                if self.get(self.control_gnd.is_connected()):
+                    self.connect(sw.with_mixin(AnalogSwitchControlGnd()).control_gnd, self.control_gnd)
 
                 for sw_port_i in range(switch_size):
                     port_i = sw_i * switch_size + sw_port_i
@@ -119,19 +125,6 @@ class AnalogSwitchTree(AnalogSwitch, GeneratorBlock):
         )
         # On resistance sums through each stage
         self.assign(self.analog_on_resistance, all_switches[0].analog_on_resistance * switch_stage)
-
-
-class AnalogSwitchTreeControlGnd(AnalogSwitchControlGnd, AnalogSwitchTree):
-    def __init__(self, *args: Any) -> None:
-        super().__init__(*args)
-        self.generator_param(self.control_gnd.is_connected())
-
-    @override
-    def generate(self) -> None:
-        super().generate()
-        for _, sw in self.sw.items():
-            if self.get(self.control_gnd.is_connected()):
-                self.connect(sw.with_mixin(AnalogSwitchControlGnd()).control_gnd, self.control_gnd)
 
 
 class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
@@ -204,14 +197,14 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
 
 @abstract_block_default(lambda: AnalogMuxerControlGndImpl)
 class AnalogMuxerControlGnd(BlockInterfaceMixin[AnalogMuxer]):
-    def __init__(self, *args: Any) -> None:
-        super().__init__(*args)
+    def __init__(self) -> None:
+        super().__init__()
         self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
 
 
 class AnalogMuxerControlGndImpl(AnalogMuxerControlGnd, AnalogMuxer):
-    def __init__(self, *args: Any) -> None:
-        super().__init__(*args)
+    def __init__(self) -> None:
+        super().__init__()
         self.generator_param(self.control_gnd.is_connected())
 
     @override
@@ -283,14 +276,14 @@ class AnalogDemuxer(Interface, GeneratorBlock):
 
 @abstract_block_default(lambda: AnalogDemuxerControlGndImpl)
 class AnalogDemuxerControlGnd(BlockInterfaceMixin[AnalogDemuxer]):
-    def __init__(self, *args: Any) -> None:
-        super().__init__(*args)
+    def __init__(self) -> None:
+        super().__init__()
         self.control_gnd = self.Port(Ground.empty(), optional=True)  # optional separate ground for control signal
 
 
 class AnalogDemuxerControlGndImpl(AnalogDemuxerControlGnd, AnalogDemuxer):
-    def __init__(self, *args: Any) -> None:
-        super().__init__(*args)
+    def __init__(self) -> None:
+        super().__init__()
         self.generator_param(self.control_gnd.is_connected())
 
     @override

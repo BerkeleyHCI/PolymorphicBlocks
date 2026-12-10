@@ -1,4 +1,3 @@
-import warnings
 from functools import cached_property
 from itertools import chain
 from typing import List, Dict, Tuple, Type, Optional, Any, Union, Callable, Mapping, Iterable
