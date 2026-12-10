@@ -7,7 +7,7 @@ from .GroundPort import Ground, GroundReference
 from .VoltagePorts import VoltageSource, VoltageSink
 
 
-@deprecated("use PackedPassive with compositional passive")
+@deprecated("use PackedPassive with compositional passive", stacklevel=2)
 @abstract_block
 class NetPackingBlock(InternalBlock, Block):
     def packed(self, elts: BasePort, merged: BasePort) -> None:

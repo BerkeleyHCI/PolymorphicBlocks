@@ -86,7 +86,7 @@ class ProtectionZenerDiode(Protection):
         self.assign(self.pwr.voltage_limits, (0, self.diode.actual_zener_voltage.lower()))
 
 
-@deprecated("use AnalogClampResistor, which should be cheaper and cause less signal distortion")
+@deprecated("use AnalogClampResistor, which should be cheaper and cause less signal distortion", stacklevel=2)
 class AnalogClampZenerDiode(Protection, KiCadImportableBlock):
     """Analog overvoltage protection diode to clamp the input voltage"""
 

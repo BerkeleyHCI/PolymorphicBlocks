@@ -148,6 +148,6 @@ class TableFuse(PartsTableSelector, Fuse):
         self.assign(self.actual_voltage_rating, row[self.VOLTAGE_RATING])
 
 
-@deprecated("use SeriesPowerFuse and a top-level refinement to specify a PPTC fuse")
+@deprecated("use SeriesPowerFuse and a top-level refinement to specify a PPTC fuse", stacklevel=2)
 class SeriesPowerPptcFuse(SeriesPowerFuse):
     FUSE_TYPE = PptcFuse

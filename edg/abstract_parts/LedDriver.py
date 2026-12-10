@@ -4,7 +4,7 @@ from typing_extensions import deprecated
 from ..abstract_parts import *
 
 
-@deprecated("LedDriver is not a stabilized API, use the concrete block directly")
+@deprecated("LedDriver is not a stabilized API, use the concrete block directly", stacklevel=2)
 @abstract_block
 class LedDriver(PowerConditioner, Interface):
     """Abstract current-regulated high-power LED driver.

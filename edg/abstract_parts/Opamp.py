@@ -29,7 +29,7 @@ class Opamp(Analog, KiCadInstantiableBlock, Block):
         self.out = self.Port(AnalogSource.empty())
 
 
-@deprecated("abstract Opamp used directly in packing")
+@deprecated("abstract Opamp used directly in packing", stacklevel=2)
 class OpampElement(Opamp):
     """Packed opamp element"""
 

@@ -44,7 +44,7 @@ class Ap3418_Device(InternalSubcircuit, FootprintBlock, JlcPart):
         self.assign(self.actual_basic_part, False)
 
 
-@deprecated("Ap3418 is obsolete")
+@deprecated("Ap3418 is obsolete", stacklevel=2)
 class Ap3418(VoltageRegulatorEnableWrapper, DiscreteBuckConverter):
     """Adjustable synchronous buck converter in SOT-23-5 with integrated switch"""
 
