@@ -35,7 +35,7 @@ class AnalogSwitch(Interface, KiCadImportableBlock, Block):
         self.analog_on_resistance = self.Parameter(RangeExpr())
 
     @cached_property
-    @deprecated("use .with_mixin(AnalogSwitchControlGnd()).control_gnd instead")
+    @deprecated("use .with_mixin(AnalogSwitchControlGnd()).control_gnd instead", stacklevel=2)
     def control_gnd(self) -> Ground:
         if self.__class__ is AnalogSwitch:
             return self.with_mixin(AnalogSwitchControlGnd()).control_gnd
@@ -185,7 +185,7 @@ class AnalogMuxer(Interface, KiCadImportableBlock, GeneratorBlock):
         return self
 
     @cached_property
-    @deprecated("use .with_mixin(AnalogMuxerControlGnd()).control_gnd instead")
+    @deprecated("use .with_mixin(AnalogMuxerControlGnd()).control_gnd instead", stacklevel=2)
     def control_gnd(self) -> Ground:
         if self.__class__ is AnalogMuxer:
             return self.with_mixin(AnalogMuxerControlGnd()).control_gnd
@@ -264,7 +264,7 @@ class AnalogDemuxer(Interface, GeneratorBlock):
         return self
 
     @cached_property
-    @deprecated("use .with_mixin(AnalogDemuxerControlGnd()).control_gnd instead")
+    @deprecated("use .with_mixin(AnalogDemuxerControlGnd()).control_gnd instead", stacklevel=2)
     def control_gnd(self) -> Ground:
         if self.__class__ is AnalogDemuxer:
             return self.with_mixin(AnalogDemuxerControlGnd()).control_gnd

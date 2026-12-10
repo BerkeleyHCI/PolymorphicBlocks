@@ -49,7 +49,7 @@ class BaseIoController(PinMappable, Block):
         ]
 
     @cached_property
-    @deprecated("can is now a mixin, use .with_mixin(IoControllerCan()).can instead")
+    @deprecated("can is now a mixin, use .with_mixin(IoControllerCan()).can instead", stacklevel=2)
     def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
         if self.__class__ is IoController:
