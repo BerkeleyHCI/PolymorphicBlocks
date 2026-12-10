@@ -31,6 +31,7 @@ class LedDriverSwitchingConverter(BlockInterfaceMixin[LedDriver]):
         self.ripple_limit = self.ArgParameter(ripple_limit)
 
 
+@deprecated("LedDriver is not a stabilized API, use the concrete block directly")
 class LedDriverPwm(BlockInterfaceMixin[LedDriver]):
     """LED driver mixin with PWM input for dimming control."""
 
