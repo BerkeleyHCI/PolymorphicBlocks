@@ -38,13 +38,6 @@ class BaseIoController(PinMappable, Block):
         # USB should be a mixin, but because it's probably common, it's in base until mixins have GUI support
         self.usb = self.Port(Vector(UsbDevicePort.empty()), optional=True, doc="Microcontroller USB device ports")
 
-        # CAN is now mixins, but automatically materialized for compatibility
-        # In new code, explicit mixin syntax should be used.
-        self.can: Vector[CanControllerPort]
-        from .IoControllerInterfaceMixins import IoControllerCan
-
-        self._can_mixin: Optional[IoControllerCan] = None
-
         self.io_current_draw = self.Parameter(RangeExpr())  # total current draw for all leaf-level IO sinks
 
         self._io_ports: List[BasePort] = [  # ordered by assignment order, most restrictive should be first
@@ -60,7 +53,6 @@ class BaseIoController(PinMappable, Block):
     @deprecated("use .with_mixin(IoControllerCan()).can instead")
     def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
-        # note, getattr ONLY called when the field does not exist, and hasattr is implemented via getattr
         if self.__class__ is IoController:
             from .IoControllerInterfaceMixins import IoControllerCan
 

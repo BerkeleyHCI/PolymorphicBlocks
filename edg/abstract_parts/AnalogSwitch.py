@@ -1,5 +1,5 @@
 from functools import cached_property
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict
 from deprecated import deprecated
 
 from typing_extensions import override
@@ -61,8 +61,8 @@ class AnalogSwitchTree(AnalogSwitchControlGnd, AnalogSwitch, GeneratorBlock):
         super().__init__()
         self.switch_size = self.ArgParameter(switch_size)
         self.generator_param(self.switch_size, self.inputs.requested())
-        # TODO: control_gnd should be part of a mixin, but there isn't currently a way to do a default refinement
-        # for AnalogSwitchTree specifically
+        # TODO: AnalogSwitchTree implements AnalogSwitchControlGnd directly, but control_gnd really should be a mixin.
+        # However, there isn't currently a way to do a default refinement for AnalogSwitchTree specifically.
         self.generator_param(self.control_gnd.is_connected())
 
     @override
