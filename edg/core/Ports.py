@@ -22,6 +22,10 @@ if TYPE_CHECKING:
 
 
 class InitializerContextMeta(type):
+    def __new__(cls, *args: Any, **kwargs: Any) -> Any:
+        # adds a stack level to unify @deprecated(..., stacklevel=2) for port subclass and instance creation
+        return super().__new__(cls, *args, **kwargs)
+
     @override
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
         """Hook on construction to store some metadata about its creation.
