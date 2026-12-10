@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from typing import Optional, Tuple
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .GroundPort import GroundLink
@@ -163,7 +162,7 @@ class DigitalLink(Link):
         )
 
     @property
-    @deprecated(f"Use current_draw")
+    @deprecated(f"renamed to current_draw")
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -453,7 +452,7 @@ class DigitalSource(HasPassivePort, DigitalBase):
         return self._convert(DigitalSourceAdapterVoltageSource())
 
     @property
-    @deprecated(f"use voltage")
+    @deprecated(f"renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
@@ -623,14 +622,14 @@ class DigitalBidir(HasPassivePort, DigitalBase):
         return self._convert(DigitalSourceAdapterVoltageSource())
 
     @property
-    @deprecated(f"use voltage")
+    @deprecated(f"renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
 
 class DigitalSingleSourceFake:
     @staticmethod
-    @deprecated("use DigitalSource.sink_from_supply")
+    @deprecated("renamed to DigitalSource.sink_from_supply")
     def low_from_supply(neg: Port[GroundLink], is_pulldown: bool = False) -> DigitalSource:
         if not is_pulldown:
             return DigitalSource.low_from_supply(neg)
@@ -638,7 +637,7 @@ class DigitalSingleSourceFake:
             return DigitalSource.pulldown_from_supply(neg)
 
     @staticmethod
-    @deprecated("use DigitalSource.source_from_supply")
+    @deprecated("renamed to DigitalSource.source_from_supply")
     def high_from_supply(pos: Port[VoltageLink], is_pullup: bool = False) -> DigitalSource:
         if not is_pullup:
             return DigitalSource.high_from_supply(pos)

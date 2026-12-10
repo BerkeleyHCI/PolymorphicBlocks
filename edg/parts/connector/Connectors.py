@@ -1,7 +1,6 @@
 from typing import Any
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ...circuits import *
 from .Jst import JstShSmHorizontal
@@ -99,7 +98,7 @@ class LipoConnector(Connector, Battery):
         self.assign(self.actual_capacity, (500, 600) * mAmp)  # arbitrary
 
     @property
-    @deprecated(f"chg is deprecated and unified with sink-capable (bidirectional) pwr")
+    @deprecated(f"chg is deprecated, use sink-capable (bidirectional) pwr")
     def chg(self) -> VoltageSource:
         return self.pwr
 

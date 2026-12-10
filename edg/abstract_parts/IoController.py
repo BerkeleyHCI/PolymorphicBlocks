@@ -1,8 +1,7 @@
 from functools import cached_property
 from itertools import chain
 from typing import List, Dict, Tuple, Type, Optional, Any, Union, Callable, Mapping, Iterable
-from typing_extensions import override
-from deprecated import deprecated
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 from .PinMappable import AllocatedResource, PinMappable, PinMapUtil
@@ -50,7 +49,7 @@ class BaseIoController(PinMappable, Block):
         ]
 
     @cached_property
-    @deprecated("use .with_mixin(IoControllerCan()).can instead")
+    @deprecated("can is now a mixin, use .with_mixin(IoControllerCan()).can instead", stacklevel=2)
     def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
         if self.__class__ is IoController:

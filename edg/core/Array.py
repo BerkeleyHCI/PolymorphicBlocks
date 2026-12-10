@@ -19,8 +19,7 @@ from typing import (
     Dict,
 )
 
-from deprecated import deprecated
-from typing_extensions import TypeVar, override
+from typing_extensions import deprecated, TypeVar, override
 
 from .ArrayExpr import ArrayExpr, ArrayRangeExpr, ArrayStringExpr, ArrayBoolExpr, ArrayFloatExpr, ArrayIntExpr
 from .Binding import LengthBinding, AllocatedBinding
@@ -242,7 +241,7 @@ class Vector(BaseVector, Generic[VectorType]):
         self._elts[suggested_name] = tpe._bind(self)
         return self._elts[suggested_name]
 
-    @deprecated(reason="renamed to request")
+    @deprecated("renamed to request")
     def allocate(self, suggested_name: Optional[str] = None) -> VectorType:
         return self.request(suggested_name)
 
@@ -265,7 +264,7 @@ class Vector(BaseVector, Generic[VectorType]):
         self._requests.append((suggested_name, allocated))
         return allocated
 
-    @deprecated(reason="renamed to request_vector")
+    @deprecated("renamed to request_vector")
     def allocate_vector(self, suggested_name: Optional[str] = None) -> Vector[VectorType]:
         return self.request_vector(suggested_name)
 
@@ -295,7 +294,7 @@ class Vector(BaseVector, Generic[VectorType]):
     def length(self) -> IntExpr:
         return self._length
 
-    @deprecated(reason="renamed to requested")
+    @deprecated("renamed to requested")
     def allocated(self) -> ArrayStringExpr:
         return self.requested()
 

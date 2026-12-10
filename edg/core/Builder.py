@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 from typing import *
-
-from deprecated import deprecated
+from typing_extensions import deprecated
 
 from .HdlUserExceptions import EdgContextError
 from .. import edgir

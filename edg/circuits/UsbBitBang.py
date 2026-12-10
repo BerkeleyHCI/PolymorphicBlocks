@@ -1,5 +1,4 @@
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..abstract_parts import *
 
@@ -11,7 +10,7 @@ class UsbBitBang(BitBangAdapter, Block):
     TODO: a more formal analysis of tolerances"""
 
     @staticmethod
-    @deprecated("Use DigitalBidirSeriesResistor instead")
+    @deprecated("insert a DigitalBidirSeriesResistor")
     def digital_external_from_link(link_port: DigitalBidir) -> DigitalBidir:
         """Creates a DigitalBidir model that is the external-facing port that exports from
         an internal-facing (link-side) port. The internal-facing port should be ideal.

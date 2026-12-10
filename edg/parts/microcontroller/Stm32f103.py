@@ -1,7 +1,6 @@
 from typing import *
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ...circuits import *
 from ...vendor_parts.jlc.JlcPart import JlcPart
@@ -329,6 +328,6 @@ class Stm32f103(
         )
 
 
-@deprecated("Use Stm32f103 instead of Stm32f103_48")
+@deprecated("use Stm32f103", stacklevel=2)
 class Stm32f103_48(Stm32f103):
     pass

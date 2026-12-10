@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 from typing import *
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .GroundPort import GroundLink, GroundReference
@@ -104,12 +102,12 @@ class VoltageLink(Link):
         )
 
     @property
-    @deprecated(f"Use current_draw")
+    @deprecated(f"renamed to current_draw")
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
     @property
-    @deprecated(f"Use reverse_current_draw")
+    @deprecated(f"renamed to reverse_current_draw")
     def reverse_current_drawn(self) -> RangeExpr:
         return self.reverse_current_draw
 
@@ -244,7 +242,7 @@ class VoltageSink(HasPassivePort, VoltageBase):
         self.reverse_current_limits: RangeExpr = self.Parameter(RangeExpr(reverse_current_limits))
 
     @property
-    @deprecated(f"use reverse_voltage")
+    @deprecated(f"renamed to reverse_voltage")
     def reverse_voltage_out(self) -> RangeExpr:
         return self.reverse_voltage
 
@@ -315,7 +313,7 @@ class VoltageSource(HasPassivePort, VoltageBase):
         self.reverse_current_draw: RangeExpr = self.Parameter(RangeExpr(reverse_current_draw))
 
     @property
-    @deprecated(f"use voltage")
+    @deprecated(f"renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 

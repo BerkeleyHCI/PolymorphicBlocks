@@ -1,7 +1,5 @@
 from typing import Any, Optional
-from typing_extensions import override
-
-from deprecated import deprecated
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 from .PartsTable import PartsTableColumn, PartsTableRow
@@ -150,6 +148,6 @@ class TableFuse(PartsTableSelector, Fuse):
         self.assign(self.actual_voltage_rating, row[self.VOLTAGE_RATING])
 
 
-@deprecated("Use SeriesPowerFuse and a top-level refinement to specify a PPTC fuse")
+@deprecated("use SeriesPowerFuse and a top-level refinement to specify a PPTC fuse", stacklevel=2)
 class SeriesPowerPptcFuse(SeriesPowerFuse):
     FUSE_TYPE = PptcFuse

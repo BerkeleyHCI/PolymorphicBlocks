@@ -19,22 +19,22 @@ from .LightSensor_As7341 import As7341
 from .Rtc_Pcf2129 import Pcf2129
 
 # compatibility shims
-import deprecated as __deprecated  # not to be exported
+from typing_extensions import deprecated as __deprecated  # not to be exported
 
 
 from ...abstract_parts import DeprecatedBlock
 
 
-@__deprecated.deprecated("new naming convention")
+@__deprecated("renamed to Vl53l0x", stacklevel=2)
 class Vl53l0xApplication(Vl53l0x, DeprecatedBlock):
     pass
 
 
-@__deprecated.deprecated("new naming convention")
+@__deprecated("renamed to Lsm6ds3trc", stacklevel=2)
 class Imu_Lsm6ds3trc(Lsm6ds3trc, DeprecatedBlock):
     pass
 
 
-@__deprecated.deprecated("new naming convention")
+@__deprecated("renamed to Qmc5883l", stacklevel=2)
 class Mag_Qmc5883l(Qmc5883l, DeprecatedBlock):
     pass

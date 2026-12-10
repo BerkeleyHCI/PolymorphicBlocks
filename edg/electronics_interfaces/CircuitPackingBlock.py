@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .GroundPort import Ground, GroundReference
 from .VoltagePorts import VoltageSource, VoltageSink
 
 
-@deprecated("Use PackedPassive with compositional passive")
+@deprecated("use PackedPassive with compositional passive", stacklevel=2)
 @abstract_block
 class NetPackingBlock(InternalBlock, Block):
     def packed(self, elts: BasePort, merged: BasePort) -> None:

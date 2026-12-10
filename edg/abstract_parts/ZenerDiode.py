@@ -1,6 +1,5 @@
 from typing import Any, Dict
-from typing_extensions import override
-from deprecated import deprecated
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 from .Diode import BaseDiode
@@ -87,7 +86,7 @@ class ProtectionZenerDiode(Protection):
         self.assign(self.pwr.voltage_limits, (0, self.diode.actual_zener_voltage.lower()))
 
 
-@deprecated("Use AnalogClampResistor, which should be cheaper and cause less signal distortion")
+@deprecated("use AnalogClampResistor, which should be cheaper and cause less signal distortion", stacklevel=2)
 class AnalogClampZenerDiode(Protection, KiCadImportableBlock):
     """Analog overvoltage protection diode to clamp the input voltage"""
 
