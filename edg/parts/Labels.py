@@ -1,7 +1,6 @@
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..circuits import *
-from deprecated import deprecated
 
 
 @deprecated("non-circuit footprints should be added in layout as non-schematic items")

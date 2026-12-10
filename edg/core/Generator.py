@@ -2,13 +2,11 @@ from __future__ import annotations
 
 from typing import *
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from .. import edgir
 from .Builder import builder
 from .Ports import BasePort, Port
-from .PortTag import PortTag
 from .IdentityDict import IdentityDict
 from .Binding import InitParamBinding, AllocatedBinding, IsConnectedBinding
 from .Blocks import BlockElaborationState, AbstractBlockProperty
@@ -66,7 +64,9 @@ class GeneratorBlock(Block):
         req_params: Tuple[ConstraintExpr, ...]  # all required params for generator to fire
         fn_args: Tuple[ConstraintExpr, ...]  # params to unpack for the generator function
 
-    @deprecated(reason="implement self.generate() instead (using self.get(...), self.generator_param(...))")
+    @deprecated(
+        "generator(...) is deprecated, implement self.generate() instead using self.get(...), self.generator_param(...)"
+    )
     def generator(self, fn: Callable[..., None], *reqs: Any) -> None:
         """
         Registers a generator function

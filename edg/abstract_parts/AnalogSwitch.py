@@ -1,8 +1,6 @@
 from functools import cached_property
 from typing import List, Optional, Dict
-from deprecated import deprecated
-
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 

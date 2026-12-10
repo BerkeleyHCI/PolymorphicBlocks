@@ -1,7 +1,5 @@
 from typing import Mapping, Tuple, List, NamedTuple
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
 
@@ -31,7 +29,7 @@ class Opamp(Analog, KiCadInstantiableBlock, Block):
         self.out = self.Port(AnalogSource.empty())
 
 
-@deprecated("abstract block used directly in packing")
+@deprecated("abstract Opamp used directly in packing")
 class OpampElement(Opamp):
     """Packed opamp element"""
 

@@ -1,5 +1,4 @@
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..circuits import *
 

@@ -1,7 +1,6 @@
 from typing import *
 
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ...circuits import *
 from ...vendor_parts.jlc.JlcPart import JlcPart

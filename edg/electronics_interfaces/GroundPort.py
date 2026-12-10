@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from ..util import deprecated_param_remap
@@ -140,12 +138,12 @@ class GroundReference(HasPassivePort, Port[GroundLink]):
         self.voltage = self.Parameter(RangeExpr(voltage))
 
     @property
-    @deprecated("use voltage")
+    @deprecated("renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
 
-@deprecated("Use Ground() or GroundReference(...), Ground is no longer directioned")
+@deprecated("use Ground() or GroundReference(...), Ground is no longer directioned")
 def GroundSource(*args: Any, **kwargs: Any) -> Ground:
     return Ground()
 

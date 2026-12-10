@@ -2,8 +2,7 @@ from __future__ import annotations
 
 from typing import Generic, Any, Optional, Mapping, Dict, Union, TYPE_CHECKING, Tuple, Iterable, overload, Set
 
-from deprecated import deprecated
-from typing_extensions import TypeVar, override
+from typing_extensions import deprecated, TypeVar, override
 
 from .KiCadImportableBlock import KiCadImportableBlock
 from ..core import *
@@ -175,7 +174,7 @@ class KicadImportablePortAdapter(KiCadImportableBlock, PortAdapter[AdapterDstTyp
 CircuitLinkType = TypeVar("CircuitLinkType", bound=Link, covariant=True, default=Link)
 
 
-@deprecated("Use compositional Passive sub-port instead")
+@deprecated("use compositional Passive sub-port instead")
 class CircuitPort(Port[CircuitLinkType], Generic[CircuitLinkType]):
     """Electrical connection that represents a single port into a single copper net"""
 
@@ -183,7 +182,7 @@ class CircuitPort(Port[CircuitLinkType], Generic[CircuitLinkType]):
 
 
 @non_library
-@deprecated("Use compositional passive and connect nets instead of inheriting")
+@deprecated("use compositional Passive and connect nets instead of inheriting")
 class NetBaseBlock(BaseBlock):
     def net(self) -> None:
         """Defines all ports on this block as copper-connected"""
@@ -191,7 +190,7 @@ class NetBaseBlock(BaseBlock):
 
 
 @abstract_block
-@deprecated("Use compositional passive and connect nets instead of inheriting")
+@deprecated("use compositional Passive and connect nets instead of inheriting")
 class NetBlock(InternalBlock, NetBaseBlock, Block):
     @override
     def contents(self) -> None:
@@ -200,7 +199,7 @@ class NetBlock(InternalBlock, NetBaseBlock, Block):
 
 
 @abstract_block
-@deprecated("Use compositional passive and connect nets instead of inheriting")
+@deprecated("use compositional Passive and connect nets instead of inheriting")
 class CircuitPortBridge(NetBaseBlock, PortBridge):
     @override
     def contents(self) -> None:
@@ -209,7 +208,7 @@ class CircuitPortBridge(NetBaseBlock, PortBridge):
 
 
 @abstract_block
-@deprecated("Use compositional passive and connect nets instead of inheriting")
+@deprecated("use compositional Passive and connect nets instead of inheriting")
 class CircuitPortAdapter(KicadImportablePortAdapter[AdapterDstType], NetBaseBlock, Generic[AdapterDstType]):
     @override
     def contents(self) -> None:
@@ -218,7 +217,7 @@ class CircuitPortAdapter(KicadImportablePortAdapter[AdapterDstType], NetBaseBloc
 
 
 @non_library
-@deprecated("Use compositional passive and connect nets instead of inheriting")
+@deprecated("use compositional Passive and connect nets instead of inheriting")
 class CircuitLink(NetBaseBlock, Link):
     @override
     def contents(self) -> None:

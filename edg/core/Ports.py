@@ -4,8 +4,7 @@ from abc import abstractmethod
 from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List
 
-from deprecated import deprecated
-from typing_extensions import TypeVar, override
+from typing_extensions import deprecated, TypeVar, override
 
 from .Binding import ParamBinding, IsConnectedBinding, NameBinding
 from .Builder import builder
@@ -333,6 +332,6 @@ class Port(BasePort, Generic[PortLinkType]):
 
 
 @non_library
-@deprecated(reason="merged with Port, use Port instead")
+@deprecated("Bundle functionality merged into Port, use Port instead")
 class Bundle(Port[PortLinkType], Generic[PortLinkType]):
     SelfType = TypeVar("SelfType", bound="Bundle")

@@ -1,4 +1,4 @@
-from deprecated import deprecated
+from typing_extensions import deprecated
 
 from ..electronics_interfaces import *
 
@@ -15,6 +15,6 @@ class Neopixel(Light, Block):
         self.dout = self.Port(DigitalSource.empty(), optional=True)
 
     @property
-    @deprecated(f"use pwr")
+    @deprecated(f"renamed to pwr")
     def vdd(self) -> VoltageSink:
         return self.pwr

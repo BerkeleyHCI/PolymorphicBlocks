@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 from typing import Optional, Tuple
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .GroundPort import GroundLink
@@ -67,7 +65,7 @@ class AnalogLink(Link):
         self.require(self.current_limits.contains(self.current_draw), "overcurrent")
 
     @property
-    @deprecated(f"Use current_draw")
+    @deprecated(f"renamed to current_draw")
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -274,11 +272,11 @@ class AnalogSource(HasPassivePort, AnalogBase):
         self.impedance = self.Parameter(RangeExpr(impedance))
 
     @property
-    @deprecated(f"use voltage")
+    @deprecated(f"renamed to voltage")
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
     @property
-    @deprecated(f"use signal")
+    @deprecated(f"renamed to signal")
     def signal_out(self) -> RangeExpr:
         return self.signal

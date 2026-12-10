@@ -1,7 +1,5 @@
 from typing import List, Optional, TypeVar, cast, Any
-
-from deprecated import deprecated
-from typing_extensions import override
+from typing_extensions import deprecated, override
 
 from ..electronics_model import *
 from .IoController import BaseIoController
