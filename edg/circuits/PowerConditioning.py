@@ -297,7 +297,7 @@ class PmosChargerReverseProtection(PowerConditioner, KiCadSchematicBlock, Block)
         return self.pwr_out
 
     @property
-    @deprecated(f"chg_out is deprecated, use sink-capable (bidirectional) pwr_in")
+    @deprecated(f"chg_out is deprecated, use source-capable (bidirectional) pwr_in")
     def chg_out(self) -> VoltageSink:
         return self.pwr_in
 
