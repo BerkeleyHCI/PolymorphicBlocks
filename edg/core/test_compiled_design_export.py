@@ -1,5 +1,6 @@
 import unittest
-from typing import cast, override
+from typing import cast
+from typing_extensions import override
 
 from . import *
 from .CompiledDesignExport import CompiledPort
