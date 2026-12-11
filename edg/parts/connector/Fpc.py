@@ -312,7 +312,7 @@ class Afc07Top(Fpc050Top, FootprintPassiveConnector, JlcPart):
 class Te1734839(Fpc050Top, FootprintPassiveConnector):
     """TE x-1734839 FFC/FPC connector, 0.50mm pitch horizontal top contacts."""
 
-    allowed_positions = range(5, 50)
+    allowed_pins = range(5, 50)
 
     @override
     def part_footprint_mfr_name(self, length: int) -> Tuple[str, str, str]:
