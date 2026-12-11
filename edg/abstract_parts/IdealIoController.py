@@ -101,4 +101,6 @@ class IdealIoController(
         for elt in self.get(self.i2s.requested()):
             self.i2s.append_elt(I2sController(dio_model), elt)
 
-        self.assign(self.pwr.current_draw, io_current_draw_builder)
+        self.assign(self.io_current_draw, io_current_draw_builder)
+        self.assign(self.pwr.current_draw, self.io_current_draw)
+        self.assign(self.actual_pin_assigns, [])

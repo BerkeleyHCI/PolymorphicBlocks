@@ -80,7 +80,7 @@ class Ucc27282(HalfBridgeDriver, HalfBridgeDriverIndependent):
         super().contents()
 
         self.require(self.has_boot_diode)
-        self.require(~self.high_pwr.is_connected())  # not supported
+        self.high_pwr.init_from(VoltageSink())  # unused
 
         self.ic = self.Block(Ucc27282_Device())
         self.connect(self.pwr, self.ic.vdd)

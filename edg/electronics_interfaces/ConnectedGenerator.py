@@ -1,4 +1,6 @@
 from typing import Type, Generic
+
+from deprecated import deprecated
 from typing_extensions import TypeVar, override
 
 from ..electronics_model import *
@@ -6,6 +8,7 @@ from .VoltagePorts import VoltageSource, VoltageSink, VoltageLink
 from .DigitalPorts import DigitalSource, DigitalSink, DigitalLink
 
 
+@deprecated("Use generators instead")
 @abstract_block  # really this is just a category
 class DefaultConnectionBlock(InternalBlock):
     """A utility block that takes in an input port that may be connected
@@ -25,6 +28,7 @@ SelfType = TypeVar("SelfType", bound="BaseConnectedGenerator")
 
 
 @non_library  # this can't be instantiated
+@deprecated("Use generators instead")
 class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[OutputType, InputsType, LinkType]):
     """The template actually lives here"""
 
@@ -63,11 +67,13 @@ class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[Out
         return self
 
 
+@deprecated("Use generators instead")
 class VoltageSourceConnected(BaseConnectedGenerator[VoltageSource, VoltageSink, VoltageLink]):
     OUTPUT_TYPE = VoltageSource
     INPUTS_TYPE = VoltageSink
 
 
+@deprecated("Use generators instead")
 class DigitalSourceConnected(BaseConnectedGenerator[DigitalSource, DigitalSink, DigitalLink]):
     OUTPUT_TYPE = DigitalSource
     INPUTS_TYPE = DigitalSink

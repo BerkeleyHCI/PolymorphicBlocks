@@ -14,9 +14,9 @@ class KiCadBlackboxBlock(KiCadSchematicBlock):
 
     def __init__(self) -> None:
         super().__init__()
-        self.pwr = self.Port(Passive.empty())
-        self.gnd = self.Port(Passive.empty())
-        self.out = self.Port(Passive.empty())
+        self.pwr = self.Port(Passive())
+        self.gnd = self.Port(Passive())
+        self.out = self.Port(Passive())
         self.import_kicad(self.file_path("resources", "test_kicad_import_blackbox.kicad_sch"))
 
 
@@ -25,9 +25,9 @@ class KiCadBlackboxBlockAutoadapt(KiCadSchematicBlock):
 
     def __init__(self) -> None:
         super().__init__()
-        self.pwr = self.Port(VoltageSink.empty())
-        self.gnd = self.Port(Ground.empty())
-        self.out = self.Port(AnalogSource.empty())
+        self.pwr = self.Port(VoltageSink())
+        self.gnd = self.Port(Ground())
+        self.out = self.Port(AnalogSource())
         self.import_kicad(self.file_path("resources", "test_kicad_import_blackbox.kicad_sch"), auto_adapt=True)
 
 

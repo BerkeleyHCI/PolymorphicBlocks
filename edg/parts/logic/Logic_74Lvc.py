@@ -131,6 +131,7 @@ class Sn74lvc2g02_Device(InternalSubcircuit, FootprintBlock, JlcPart):
             datasheet="https://www.ti.com/lit/ds/symlink/sn74lvc2g02.pdf",
         )
         self.assign(self.lcsc_part, "C133589")
+        self.assign(self.actual_basic_part, False)
 
 
 class Sn74lvc2g02(Interface, Block):
