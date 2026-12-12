@@ -531,6 +531,7 @@ class Holyiot_18010_Device(
             self.model.pin_assigns,
             self._make_model_pinning(Holyiot_18010_Footprint._PIN_REMAPPING, self.get(self.pin_assigns)),
         )
+        self.assign(self.io_current_draw, self.model.io_current_draw)
 
         self.device = self.Block(Holyiot_18010_Footprint(pin_assigns=self.model.actual_pin_assigns), external=True)
         self.assign(self.actual_pin_assigns, self.device.actual_pin_assigns)
