@@ -59,7 +59,7 @@ class ArrayExpr(
     explicitly in the subclasses.
     """
 
-    _elt_type: Type[ArrayEltType]
+    _elt_type: Type[ArrayEltType]  # TODO ClassVar[] but unsupported for TypeVars
 
     @classmethod
     @override

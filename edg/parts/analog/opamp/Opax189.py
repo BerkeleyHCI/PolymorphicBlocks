@@ -6,7 +6,7 @@ from ....vendor_parts.jlc.JlcPart import JlcPart
 
 @non_library
 class Opax189_Base_Device(InternalSubcircuit):
-    DEVICES: int
+    DEVICES: ClassVar[int]
 
     def _analog_in_model(self) -> AnalogSink:
         return AnalogSink.from_supply(
