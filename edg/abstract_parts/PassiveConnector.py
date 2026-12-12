@@ -1,5 +1,4 @@
 import warnings
-from abc import abstractmethod
 from typing import Tuple, Iterable, TypeVar, Mapping, Union, Optional, Any
 
 from typing_extensions import override
@@ -63,7 +62,9 @@ class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock
             def allowed_pins_wrapper(cls: Any) -> Iterable[int]:
                 return allowed_pins_value  # type: ignore
 
-            warnings.warn(f"FootprintPassiveConnector.allowed_pins replaced with classmethod", DeprecationWarning)
+            warnings.warn(
+                f"FootprintPassiveConnector.allowed_pins replaced with classmethod", DeprecationWarning, stacklevel=3
+            )
             cls.allowed_pins = classmethod(allowed_pins_wrapper)  # type: ignore
 
     @override
@@ -74,12 +75,12 @@ class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock
     @classmethod
     def allowed_pins(cls) -> Iterable[int]:
         """Returns the allowed number of pins for this connector."""
-        raise NotImplementedError
+        raise NotImplementedError  # can't be @abstractmethod since abstract blocks must be instantiable
 
     def part_footprint_mfr_name(self, length: int) -> Tuple[str, str, str]:
         """Returns the part footprint, manufacturer, and name given the number of pins (length).
         Implementing classes must implement this method."""
-        raise NotImplementedError
+        raise NotImplementedError  # can't be @abstractmethod since abstract blocks must be instantiable
 
     def part_footprint_pnp_rot(self, length: int) -> Optional[float]:
         """Returns the pick and place rotation, passed into footprint."""
