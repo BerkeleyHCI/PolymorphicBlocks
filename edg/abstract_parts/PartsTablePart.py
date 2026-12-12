@@ -1,7 +1,7 @@
 import warnings
 from abc import abstractmethod
 from functools import cached_property
-from typing import Optional, Union, Any, List
+from typing import Optional, Union, Any, List, ClassVar
 
 from typing_extensions import override
 
@@ -18,10 +18,10 @@ class PartsTableBase:
     _TABLE: Optional[PartsTable] = None
 
     # These need to be implemented by the part table
-    PART_NUMBER_COL: Union[str, PartsTableColumn[str]]
-    MANUFACTURER_COL: Union[str, PartsTableColumn[str]]
-    DESCRIPTION_COL: Union[str, PartsTableColumn[str]]
-    DATASHEET_COL: Union[str, PartsTableColumn[str]]
+    PART_NUMBER_COL: ClassVar[Union[str, PartsTableColumn[str]]]
+    MANUFACTURER_COL: ClassVar[Union[str, PartsTableColumn[str]]]
+    DESCRIPTION_COL: ClassVar[Union[str, PartsTableColumn[str]]]
+    DATASHEET_COL: ClassVar[Union[str, PartsTableColumn[str]]]
 
     @classmethod
     @abstractmethod

@@ -1,7 +1,5 @@
-from typing import Type, Generic
-
-from deprecated import deprecated
-from typing_extensions import TypeVar, override
+from typing import Type, Generic, ClassVar
+from typing_extensions import TypeVar, deprecated, override
 
 from ..electronics_model import *
 from .VoltagePorts import VoltageSource, VoltageSink, VoltageLink
@@ -32,8 +30,8 @@ SelfType = TypeVar("SelfType", bound="BaseConnectedGenerator")
 class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[OutputType, InputsType, LinkType]):
     """The template actually lives here"""
 
-    INPUTS_TYPE: Type[Port]
-    OUTPUT_TYPE: Type[Port]
+    INPUTS_TYPE: ClassVar[Type[Port]]
+    OUTPUT_TYPE: ClassVar[Type[Port]]
 
     def __init__(self, in_is_connected: BoolLike = BoolExpr()) -> None:
         """in_is_connected needs to be connected from above, since from the perspective

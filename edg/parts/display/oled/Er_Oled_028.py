@@ -72,7 +72,7 @@ class Er_Oled028_1_Device(InternalSubcircuit, Block):
             self.Block(Fpc050Bottom(length=30))
             .connected(
                 {
-                    ("2", "1", "5", "20"): self.vss,  # VLSS, connect to VSS externally
+                    ("2", "1", "5", "28"): self.vss,  # VLSS, connect to VSS externally
                     "30": self.vss,  # NC/GND
                     ("3", "29"): self.vcc,
                     "4": self.vcomh,

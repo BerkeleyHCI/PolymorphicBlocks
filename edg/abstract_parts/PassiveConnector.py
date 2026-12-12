@@ -1,4 +1,4 @@
-from typing import Tuple, Iterable, TypeVar, Mapping, Union, cast, Optional
+from typing import Tuple, Iterable, TypeVar, Mapping, Union, cast, Optional, ClassVar
 
 from typing_extensions import override
 
@@ -52,7 +52,7 @@ class PassiveConnector(DiscreteComponent, Block):
 class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock):
     """PassiveConnector that is a footprint and provides some base functionality for generation."""
 
-    allowed_pins: Iterable[int]
+    allowed_pins: ClassVar[Iterable[int]]
 
     @override
     def contents(self) -> None:
@@ -62,7 +62,7 @@ class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock
     def part_footprint_mfr_name(self, length: int) -> Tuple[str, str, str]:
         """Returns the part footprint, manufacturer, and name given the number of pins (length).
         Implementing classes must implement this method."""
-        raise NotImplementedError
+        raise NotImplementedError  # can't be abstractmethod since abstract_block must be instantiable without error
 
     def part_footprint_pnp_rot(self, length: int) -> Optional[float]:
         """Returns the pick and place rotation, passed into footprint."""

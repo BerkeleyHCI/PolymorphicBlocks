@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any, Optional, Type, ClassVar
 from typing_extensions import deprecated, override
 
 from ..electronics_interfaces import *
@@ -77,7 +77,7 @@ class FuseStandardFootprint(StandardFootprint[Fuse]):
 class SeriesPowerFuse(Protection):
     """Series fuse for power applications"""
 
-    FUSE_TYPE = Fuse
+    _FUSE_TYPE: ClassVar[Type[Fuse]] = Fuse
 
     def __init__(self, trip_current: RangeLike) -> None:
         super().__init__()
@@ -92,7 +92,7 @@ class SeriesPowerFuse(Protection):
         )
 
         self.fuse = self.Block(
-            self.FUSE_TYPE(
+            self._FUSE_TYPE(
                 trip_current=trip_current,
                 hold_current=(self.pwr_out.link().current_draw.upper(), float("inf")),
                 voltage=self.pwr_in.link().voltage,
@@ -150,4 +150,4 @@ class TableFuse(PartsTableSelector, Fuse):
 
 @deprecated("use SeriesPowerFuse and a top-level refinement to specify a PPTC fuse", stacklevel=2)
 class SeriesPowerPptcFuse(SeriesPowerFuse):
-    FUSE_TYPE = PptcFuse
+    _FUSE_TYPE = PptcFuse

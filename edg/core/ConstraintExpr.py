@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from typing import Generic, Any, TYPE_CHECKING, Tuple, Type, Optional, Union, Iterable, overload, NoReturn
+from typing import Generic, Any, TYPE_CHECKING, Tuple, Type, Optional, Union, Iterable, overload, NoReturn, ClassVar
 
 from itertools import chain
 from typing_extensions import deprecated, TypeVar, override
@@ -41,7 +41,8 @@ class ConstraintExpr(Refable, Generic[WrappedType, CastableType]):
     regardless of where it is constructed.
     """
 
-    _CASTABLE_TYPES: Tuple[Type[CastableType], ...]  # for use in ininstance(), excluding self-cls
+    # for use in ininstance(), excluding self-cls
+    _CASTABLE_TYPES: Tuple[Type[CastableType], ...]  # TODO ClassVar[] but unsupported for TypeVars
 
     @override
     def __repr__(self) -> str:

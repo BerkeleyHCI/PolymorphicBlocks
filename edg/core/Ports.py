@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from functools import cached_property
-from typing import Generic, Optional, Dict, Hashable, List
+from typing import Generic, Optional, Dict, Hashable, List, ClassVar
 
 from typing_extensions import deprecated, TypeVar, override
 
@@ -131,8 +131,8 @@ class Port(BasePort, Generic[PortLinkType]):
 
     SelfType = TypeVar("SelfType", bound="Port")
 
-    link_type: Type[PortLinkType]
-    bridge_type: Optional[Type[PortBridge]] = None
+    link_type: Type[PortLinkType]  # TODO ClassVar[] but unsupported for TypeVars
+    bridge_type: ClassVar[Optional[Type[PortBridge]]] = None
 
     @classmethod
     def empty(cls: Type[SelfType]) -> SelfType:
