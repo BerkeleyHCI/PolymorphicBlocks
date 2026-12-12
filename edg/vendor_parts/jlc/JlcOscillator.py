@@ -96,7 +96,7 @@ class Sg8101(Oscillator):
     def contents(self) -> None:
         super().contents()
         self.device = self.Block(Sg8101_Device(self.frequency))
-        self.assign(self.actual_frequency, self.device.frequency)
+        self.assign(self.actual_frequency, self.device.actual_frequency)
         self.connect(self.pwr, self.device.vcc)
         self.connect(self.gnd, self.device.gnd)
         self.connect(self.out, self.device.out)
