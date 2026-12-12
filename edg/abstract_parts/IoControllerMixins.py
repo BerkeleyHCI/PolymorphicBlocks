@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, ClassVar
 from typing_extensions import override
 
 from .IoController import IoController
@@ -10,7 +10,7 @@ from ..electronics_model import *
 class WithCrystalGenerator(IoController, GeneratorBlock):
     """A Block generator mixin that checks if a crystal oscillator is needed, and if so generates it."""
 
-    DEFAULT_CRYSTAL_FREQUENCY: RangeLike
+    DEFAULT_CRYSTAL_FREQUENCY: ClassVar[RangeLike]
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

@@ -1,3 +1,4 @@
+from typing import ClassVar
 from typing_extensions import override
 
 from ....circuits import *
@@ -6,7 +7,7 @@ from ....vendor_parts.jlc.JlcPart import JlcPart
 
 @non_library
 class Opa171_Base_Device(InternalSubcircuit):
-    DEVICES: int
+    DEVICES: ClassVar[int]
 
     def _analog_in_model(self) -> AnalogSink:
         return AnalogSink.from_supply(

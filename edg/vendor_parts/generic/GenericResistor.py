@@ -1,4 +1,4 @@
-from typing import List, Tuple, Any
+from typing import List, Tuple, Any, ClassVar
 
 from typing_extensions import override
 
@@ -15,7 +15,7 @@ class ESeriesResistor(SelectorArea, Resistor, FootprintBlock, GeneratorBlock):
     A series of 0 means exact, but tolerance is still checked.
     """
 
-    PACKAGE_POWER: List[Tuple[float, str]]
+    PACKAGE_POWER: ClassVar[List[Tuple[float, str]]]
 
     def __init__(
         self,
