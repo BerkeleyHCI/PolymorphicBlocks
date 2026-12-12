@@ -1,4 +1,6 @@
-from typing import Tuple, Iterable, TypeVar, Mapping, Union, cast, Optional
+import warnings
+from abc import abstractmethod
+from typing import Tuple, Iterable, TypeVar, Mapping, Union, Optional, Any
 
 from typing_extensions import override
 
@@ -52,12 +54,27 @@ class PassiveConnector(DiscreteComponent, Block):
 class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock):
     """PassiveConnector that is a footprint and provides some base functionality for generation."""
 
-    allowed_pins: Iterable[int]
+    @override
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        super().__init_subclass__(**kwargs)
+        allowed_pins_value = getattr(cls, "allowed_pins", None)
+        if allowed_pins_value is not None and not callable(allowed_pins_value):
+
+            def allowed_pins_wrapper(cls: Any) -> Iterable[int]:
+                return allowed_pins_value  # type: ignore
+
+            warnings.warn(f"FootprintPassiveConnector.allowed_pins replaced with classmethod", DeprecationWarning)
+            cls.allowed_pins = classmethod(allowed_pins_wrapper)  # type: ignore
 
     @override
     def contents(self) -> None:
         super().contents()
         self.generator_param(self.length, self.pins.requested())
+
+    @classmethod
+    def allowed_pins(cls) -> Iterable[int]:
+        """Returns the allowed number of pins for this connector."""
+        raise NotImplementedError
 
     def part_footprint_mfr_name(self, length: int) -> Tuple[str, str, str]:
         """Returns the part footprint, manufacturer, and name given the number of pins (length).
@@ -89,7 +106,7 @@ class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock
             max_pin_index <= self.actual_length, f"maximum pin index {max_pin_index} over requested length {length}"
         )
         # TODO ideally this is require, but we don't support set ops in the IR
-        assert length in self.allowed_pins, f"requested length {length} outside allowed length {self.allowed_pins}"
+        assert length in self.allowed_pins(), f"requested length {length} outside allowed length {self.allowed_pins()}"
 
         footprint, mfr, part = self.part_footprint_mfr_name(length)
         self.footprint(
