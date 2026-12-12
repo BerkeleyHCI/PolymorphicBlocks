@@ -1,81 +1,15 @@
 import re
 from typing import Optional, Dict, Any, List
-
 from typing_extensions import override
 
 from ...abstract_parts import *
-from .JlcPart import JlcPart, JlcTableSelector, DescriptionParser
+from .JlcPart import JlcTableSelector, DescriptionParser
 
 
-class JlcOscillator_Device(InternalSubcircuit, Block):
-    """Base oscillator device definition, that takes in the part data from the containing part table.
-    Defines a standard interface, and specifies the footprint here."""
-
-    FOOTPRINT: str
-
-    def __init__(
-        self,
-        in_kicad_part: StringLike,
-        in_kicad_value: StringLike,
-        in_kicad_datasheet: StringLike,
-        in_lcsc_part: StringLike,
-        in_actual_basic_part: BoolLike,
-    ):
-        super().__init__()
-        self.gnd = self.Port(Ground.empty())
-        self.vcc = self.Port(VoltageSink.empty())
-        self.out = self.Port(DigitalSource.empty())
-
-        self.in_kicad_part = self.ArgParameter(in_kicad_part)
-        self.in_kicad_value = self.ArgParameter(in_kicad_value)
-        self.in_kicad_datasheet = self.ArgParameter(in_kicad_datasheet)
-
-        self.in_lcsc_part = self.ArgParameter(in_lcsc_part)
-        self.in_actual_basic_part = self.ArgParameter(in_actual_basic_part)
-
-
-@non_library
-class Sg8101_Base_Device(JlcOscillator_Device, JlcPart, FootprintBlock):
-    FOOTPRINT: str
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self.gnd.init_from(Ground())
-        self.vcc.init_from(
-            VoltageSink(voltage_limits=(1.62, 3.62) * Volt, current_draw=(0.0003, 3.5) * mAmp)
-        )  # 1.8 stdby typ to 3.3 max
-        self.out.init_from(DigitalSource.from_supply(self.gnd, self.vcc, 0 * mAmp(tol=0)))
-
-        self.footprint(
-            "X",
-            self.FOOTPRINT,
-            {
-                "1": self.vcc,  # ST/OE pin
-                "2": self.gnd,
-                "3": self.out,
-                "4": self.vcc,
-            },
-            part=self.in_kicad_part,
-            value=self.in_kicad_value,
-            datasheet=self.in_kicad_datasheet,
-        )
-
-        self.assign(self.lcsc_part, self.in_lcsc_part)
-        self.assign(self.actual_basic_part, self.in_actual_basic_part)
-
-
-class Sg8101cg_Device(Sg8101_Base_Device):
-    FOOTPRINT = "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm"  # doesn't perfectly match datasheet recommended geometry
-
-
-class Sg8101ce_Device(Sg8101_Base_Device):
-    FOOTPRINT = "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"  # doesn't perfectly match datasheet recommended geometry
-
-
-class JlcOscillator(JlcTableSelector, TableOscillator):
-    SERIES_DEVICE_MAP = {
-        "SG-8101CG": Sg8101cg_Device,
-        "SG-8101CE": Sg8101ce_Device,
+class Sg8101_Device(JlcTableSelector, InternalSubcircuit, FootprintBlock):
+    SERIES_FOOTPRINT_MAP = {
+        "SG-8101CG": "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm",  # doesn't perfectly match datasheet recommended geometry
+        "SG-8101CE": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",  # doesn't perfectly match datasheet recommended geometry
     }
     DESCRIPTION_PARSERS: List[DescriptionParser] = [
         (
@@ -88,6 +22,16 @@ class JlcOscillator(JlcTableSelector, TableOscillator):
         ),
     ]
 
+    def __init__(self, frequency: RangeLike) -> None:
+        super().__init__()
+        self.frequency = self.ArgParameter(frequency)
+        self.actual_frequency = self.Parameter(RangeExpr())
+        self.gnd = self.Port(Ground())
+        self.vcc = self.Port(
+            VoltageSink(voltage_limits=(1.62, 3.62) * Volt, current_draw=(0.0003, 3.5) * mAmp)
+        )  # 1.8 stdby typ to 3.3 max
+        self.out = self.Port(DigitalSource.from_supply(self.gnd, self.vcc, 0 * mAmp(tol=0)))
+
     @classmethod
     @override
     def _make_table(cls) -> PartsTable:
@@ -96,10 +40,10 @@ class JlcOscillator(JlcTableSelector, TableOscillator):
                 return None
 
             footprint = None
-            for series, device_cls in cls.SERIES_DEVICE_MAP.items():
+            for series, candidate_footprint in cls.SERIES_FOOTPRINT_MAP.items():
                 if row[cls.PART_NUMBER_COL].startswith(series):
                     assert footprint is None, f"multiple footprint rules match {row[cls.PART_NUMBER_COL]}"
-                    footprint = device_cls.FOOTPRINT
+                    footprint = candidate_footprint
             if footprint is None:
                 return None
 
@@ -121,21 +65,33 @@ class JlcOscillator(JlcTableSelector, TableOscillator):
 
     @override
     def _row_generate(self, row: PartsTableRow) -> None:
-        for series, device_cls in self.SERIES_DEVICE_MAP.items():
+        super()._row_generate(row)
+        for series, footprint in self.SERIES_FOOTPRINT_MAP.items():
             if row[self.PART_NUMBER_COL].startswith(series):
-                self.device = self.Block(
-                    device_cls(
-                        row[self.PART_NUMBER_COL],
-                        row[self.DESCRIPTION_COL],
-                        row[self.DATASHEET_COL],
-                        row[self.LCSC_PART_HEADER],
-                        row[self.BASIC_PART_HEADER] == self.BASIC_PART_VALUE,
-                    )
+                self.footprint(
+                    "X",
+                    footprint,
+                    {
+                        "1": self.vcc,  # ST/OE pin
+                        "2": self.gnd,
+                        "3": self.out,
+                        "4": self.vcc,
+                    },
+                    part=row[self.PART_NUMBER_COL],
+                    value=row[self.DESCRIPTION_COL],
+                    datasheet=row[self.DATASHEET_COL],
                 )
-                self.connect(self.pwr, self.device.vcc)
-                self.connect(self.gnd, self.device.gnd)
-                self.connect(self.out, self.device.out)
-                self.cap = self.Block(DecouplingCapacitor(0.1 * uFarad(tol=0.2))).connected(self.gnd, self.pwr)
+                self.assign(self.actual_frequency, row[TableOscillator.FREQUENCY])
 
 
-lambda: JlcOscillator()  # ensure class is instantiable (non-abstract)
+# TODO refactor to be distributor-independent version, with independent table of common parts
+class Sg8101(Oscillator):
+    @override
+    def contents(self) -> None:
+        super().contents()
+        self.device = self.Block(Sg8101_Device(self.frequency))
+        self.assign(self.actual_frequency, self.device.frequency)
+        self.connect(self.pwr, self.device.vcc)
+        self.connect(self.gnd, self.device.gnd)
+        self.connect(self.out, self.device.out)
+        self.cap = self.Block(DecouplingCapacitor(0.1 * uFarad(tol=0.2))).connected(self.gnd, self.pwr)
