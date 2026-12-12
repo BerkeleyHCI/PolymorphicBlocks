@@ -25,6 +25,7 @@ class Sg8101_Device(JlcTableSelector, InternalSubcircuit, FootprintBlock):
     def __init__(self, frequency: RangeLike) -> None:
         super().__init__()
         self.frequency = self.ArgParameter(frequency)
+        self.generator_param(self.frequency)
         self.actual_frequency = self.Parameter(RangeExpr())
         self.gnd = self.Port(Ground())
         self.vcc = self.Port(
@@ -63,6 +64,11 @@ class Sg8101_Device(JlcTableSelector, InternalSubcircuit, FootprintBlock):
             )
         )
 
+    # this doesn't inherit TableOscillator because this is-not-a Oscillator, but only the component
+    @override
+    def _row_filter(self, row: PartsTableRow) -> bool:
+        return row[TableOscillator.FREQUENCY] in self.get(self.frequency) and super()._row_filter(row)
+
     @override
     def _row_generate(self, row: PartsTableRow) -> None:
         super()._row_generate(row)
@@ -90,7 +96,7 @@ class Sg8101(Oscillator):
     def contents(self) -> None:
         super().contents()
         self.device = self.Block(Sg8101_Device(self.frequency))
-        self.assign(self.actual_frequency, self.device.frequency)
+        self.assign(self.actual_frequency, self.device.actual_frequency)
         self.connect(self.pwr, self.device.vcc)
         self.connect(self.gnd, self.device.gnd)
         self.connect(self.out, self.device.out)
