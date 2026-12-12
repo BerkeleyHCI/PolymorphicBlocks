@@ -14,7 +14,17 @@ from .JlcBjt import JlcBjt
 from .JlcFet import JlcFet, JlcSwitchFet
 
 from .JlcCrystal import JlcCrystal
-from .JlcOscillator import JlcOscillator
 from .JlcSwitches import JlcSwitch, Skrtlae010
 from .JlcPptcFuse import JlcPptcFuse
 from .JlcAntenna import JlcAntenna
+
+from .JlcOscillator import Sg8101
+
+# compatibility shims
+from typing_extensions import deprecated as __deprecated  # not to be exported
+from ...abstract_parts import DeprecatedBlock
+
+
+@__deprecated("renamed to Sg8101", stacklevel=2)
+class JlcOscillator(Sg8101, DeprecatedBlock):
+    pass

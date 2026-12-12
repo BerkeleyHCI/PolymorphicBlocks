@@ -33,7 +33,7 @@ class BaseBoardTop(DesignTop):
                 (Led, SmtLed),
                 (RgbLedCommonAnode, Smt0606RgbLed),
                 (Crystal, JlcCrystal),  # TODO: replace with non-distributor parts list
-                (Oscillator, JlcOscillator),  # TODO: replace with non-distributor parts list
+                (Oscillator, Sg8101),  # TODO: replace with non-distributor parts list
                 (Jumper, SolderJumperTriangular),
                 (IndicatorSinkLed, IndicatorSinkLedResistor),
                 (Fpc050Bottom, HiroseFh12sh),
@@ -92,7 +92,7 @@ class JlcTopRefinements(BaseBoardTop):
                 (PptcFuse, JlcPptcFuse),
                 (ResistorArray, JlcResistorArray),
                 (Crystal, JlcCrystal),
-                (Oscillator, JlcOscillator),
+                (Oscillator, Sg8101),
                 (Switch, JlcSwitch),
                 (Led, JlcLed),
                 (ZenerDiode, JlcZenerDiode),

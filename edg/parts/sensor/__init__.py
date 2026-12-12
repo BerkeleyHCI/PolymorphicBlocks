@@ -20,8 +20,6 @@ from .Rtc_Pcf2129 import Pcf2129
 
 # compatibility shims
 from typing_extensions import deprecated as __deprecated  # not to be exported
-
-
 from ...abstract_parts import DeprecatedBlock
 
 
