@@ -1,0 +1,6 @@
+Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manufacturer,Part,PNP Rotation Offset,PNP Offset X,PNP Offset Y
+1,U1,Seeed Studio XIAO Series Library:XIAO-RP2040-SMD,1,,,,,XIAO RP2040,,,
+2,D1,LED_SMD:LED_0603_1608Metric,1,Red 615~630nm 1.9~2.2V 0603 Light Emitting Diodes (LED) RoHS,,C2286,Hubei KENTO Elec,KT-0603R,,,
+3,R1,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C21190,UNI-ROYAL(Uniroyal Elec),0603WAF1001T5E,,,
+4,"SW1,SW2,SW3,SW4,SW5,SW6",Button_Switch_SMD:SW_SPST_SKQG_WithoutStem,6,,,C318884,,5.1mm switch,,,
+5,"D2,D3,D4,D5,D6,D7",Diode_SMD:D_SOD-323,6,40V 600mV@1A 1A SOD-323 Schottky Barrier Diodes (SBD) ROHS,,C191023,Guangdong Hottech,1N5819WS,,,
