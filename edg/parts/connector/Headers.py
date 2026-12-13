@@ -59,8 +59,8 @@ class PinSocket2mmPair(PassiveConnectorPair, GeneratorBlock):
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, *args: Any, reverse: BoolLike = False) -> None:
-        super().__init__(*args)
+    def __init__(self, *args: Any, reverse: BoolLike = False, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
 
@@ -131,8 +131,8 @@ class PinSocket254Pair(PassiveConnectorPair, GeneratorBlock):
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, *args: Any, reverse: BoolLike = False) -> None:
-        super().__init__(*args)
+    def __init__(self, *args: Any, reverse: BoolLike = False, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
 

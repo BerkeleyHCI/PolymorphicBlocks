@@ -373,7 +373,7 @@ class Rp2040(
 
 
 class Xiao_Rp2040_Device(
-    Rp2040_Interfaces, BaseIoControllerWrapped, InternalSubcircuit, ExportTappableBlock, GeneratorBlock, FootprintBlock
+    Rp2040_Interfaces, BaseIoControllerWrapped, InternalSubcircuit, GeneratorBlock, FootprintBlock
 ):
     """Footprint-only device model for the Xiao RP2040 microcontroller dev board"""
 

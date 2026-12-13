@@ -27,12 +27,8 @@ class Fpc050SocketTabPair(PassiveConnectorPair, GeneratorBlock):
         socket = "top" | "bot": the contact side for the socket.
     """
 
-    def __init__(
-        self,
-        *args: Any,
-        socket: StringLike = "bot",
-    ) -> None:
-        super().__init__(*args)
+    def __init__(self, *args: Any, socket: StringLike = "bot", **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.socket = self.ArgParameter(socket)
         self.generator_param(self.length, self.pins.requested(), self.socket)
 

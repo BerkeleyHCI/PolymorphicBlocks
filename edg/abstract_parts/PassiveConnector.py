@@ -51,7 +51,7 @@ class PassiveConnector(DiscreteComponent, ExportTappableBlock):
 @abstract_block
 class PassiveConnectorPair(SubboardConnectorPair, ExportTappableBlock):
     """A base SubboardConnectorPair that is an elastic n-ported connector with passive type,
-    to be used as a sub-board boundry connector.
+    to be used as a sub-board boundary connector.
     Interface only, no implementation.
 
     The exterior- and interior-facing connectors should mate, either directly (as with headers) or via a cable."""

@@ -313,13 +313,7 @@ class Esp32c3(
 
 
 class Esp32c3_Wroom02_Footprint(
-    Esp32c3_Interfaces,
-    BaseIoControllerWrapped,
-    InternalSubcircuit,
-    ExportTappableBlock,
-    GeneratorBlock,
-    FootprintBlock,
-    JlcPart,
+    Esp32c3_Interfaces, BaseIoControllerWrapped, InternalSubcircuit, GeneratorBlock, FootprintBlock, JlcPart
 ):
 
     _PIN_REMAPPING = {
@@ -345,7 +339,7 @@ class Esp32c3_Wroom02_Footprint(
         self.io2 = self.Port(DigitalBidir.empty())
         self.io8 = self.Port(DigitalBidir.empty())
         self.io9 = self.Port(DigitalBidir.empty())
-        self.uart0 = self.Port(UartPort(DigitalBidir.empty()), optional=True)
+        self.uart0 = self.Port(UartPort.empty(), optional=True)
 
         self.generator_param(self.pin_assigns)
         self._generator_param_all_ios()
@@ -484,9 +478,7 @@ class Esp32c3_Wroom02(
             self.connect(self.ic.io2, self.pwr.as_digital_source())
 
 
-class Xiao_Esp32c3_Device(
-    Esp32c3_Interfaces, BaseIoControllerWrapped, ExportTappableBlock, GeneratorBlock, FootprintBlock
-):
+class Xiao_Esp32c3_Device(Esp32c3_Interfaces, BaseIoControllerWrapped, GeneratorBlock, FootprintBlock):
 
     _PIN_REMAPPING = {
         # 'GPIO2': '1',  # boot pin, non-allocatable

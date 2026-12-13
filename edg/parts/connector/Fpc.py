@@ -39,8 +39,9 @@ class Fpc050Pair(PassiveConnectorPair, GeneratorBlock):
         cable: StringLike = "same",
         ext_contact: StringLike = "bot",
         int_contact: StringLike = "bot",
+        **kwargs: Any,
     ) -> None:
-        super().__init__(*args)
+        super().__init__(*args, **kwargs)
         self.cable = self.ArgParameter(cable)
         self.ext_contact = self.ArgParameter(ext_contact)
         self.int_contact = self.ArgParameter(int_contact)

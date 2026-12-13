@@ -432,7 +432,6 @@ class Holyiot_18010_Footprint(
     Nrf52840_Interfaces,
     BaseIoControllerWrapped,
     InternalSubcircuit,
-    ExportTappableBlock,
     GeneratorBlock,
     FootprintBlock,
 ):
@@ -599,9 +598,7 @@ class Holyiot_18010(
             self.connect(self.reset, self.ic.reset)
 
 
-class Feather_Nrf52840_Device(
-    Nrf52840_Interfaces, BaseIoControllerWrapped, ExportTappableBlock, GeneratorBlock, FootprintBlock
-):
+class Feather_Nrf52840_Device(Nrf52840_Interfaces, BaseIoControllerWrapped, GeneratorBlock, FootprintBlock):
 
     _PIN_REMAPPING = {  # boundary pins only, inner pins ignored
         "P0.31": "3",  # AREF
