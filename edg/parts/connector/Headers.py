@@ -1,4 +1,4 @@
-from typing import Tuple, Optional
+from typing import Tuple, Optional, Any
 
 from typing_extensions import override
 
@@ -53,19 +53,16 @@ class PinSocket2mm(FootprintPassiveConnector):
         )
 
 
-class PinSocket2mmPair(SubboardConnectorPair, GeneratorBlock):
+class PinSocket2mmPair(PassiveConnectorPair, GeneratorBlock):
     """2.00mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, length: IntLike = 0, *, reverse: BoolLike = False) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+    def __init__(self, *args: Any, reverse: BoolLike = False, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
-
-        self.pins = self.Port(Vector(Passive.empty()))
 
     @override
     def generate(self) -> None:
@@ -76,6 +73,7 @@ class PinSocket2mmPair(SubboardConnectorPair, GeneratorBlock):
         else:
             self.ext = self.Block(PinHeader2mm(self.length), external=True)
             self.int = self.Block(PinSocket2mm(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
         self.connect(self.pins, self.int.pins)
         self.export_tap(self.pins, self.ext.pins)
 
@@ -127,19 +125,16 @@ class PinSocket254(FootprintPassiveConnector):
         )
 
 
-class PinSocket254Pair(SubboardConnectorPair, GeneratorBlock):
+class PinSocket254Pair(PassiveConnectorPair, GeneratorBlock):
     """2.54mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, length: IntLike = 0, *, reverse: BoolLike = False) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+    def __init__(self, *args: Any, reverse: BoolLike = False, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
-
-        self.pins = self.Port(Vector(Passive.empty()))
 
     @override
     def generate(self) -> None:
@@ -150,6 +145,7 @@ class PinSocket254Pair(SubboardConnectorPair, GeneratorBlock):
         else:
             self.ext = self.Block(PinHeader254(self.length), external=True)
             self.int = self.Block(PinSocket254(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
         self.connect(self.pins, self.int.pins)
         self.export_tap(self.pins, self.ext.pins)
 

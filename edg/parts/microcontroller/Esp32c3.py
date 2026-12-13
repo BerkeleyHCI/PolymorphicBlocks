@@ -339,7 +339,7 @@ class Esp32c3_Wroom02_Footprint(
         self.io2 = self.Port(DigitalBidir.empty())
         self.io8 = self.Port(DigitalBidir.empty())
         self.io9 = self.Port(DigitalBidir.empty())
-        self.uart0 = self.Port(UartPort(DigitalBidir.empty()), optional=True)
+        self.uart0 = self.Port(UartPort.empty(), optional=True)
 
         self.generator_param(self.pin_assigns)
         self._generator_param_all_ios()

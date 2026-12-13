@@ -27,7 +27,7 @@ class TestFakeSinkArray(GeneratorBlock, FootprintBlock):
         self.footprint("R", "Resistor_SMD:R_0603_1608Metric", pins, value="1k")  # load resistor
 
 
-class SinkArrayWrapperExterior(GeneratorBlock, FootprintBlock):
+class SinkArrayWrapperExterior(ExportTappableBlock, GeneratorBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
         self.ports = self.Port(Vector(VoltageSink.empty()))  # must remain empty

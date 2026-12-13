@@ -23,9 +23,10 @@ class BaseIoControllerModelable(BaseIoController):
 
 
 @non_library
-class BaseIoControllerWrapped(BaseIoController):
-    """Base class for IoController wrapped blocks, particularly footprints that are used
-    with an outer WrapperSubboardBlock to implement e.g. a dev board or module around a modeling subcircuit.
+class BaseIoControllerWrapped(BaseIoController, ExportTappableBlock):
+    """Base class for IoController wrapped blocks, like footprints without modeling, used with an outer
+    WrapperSubboardBlock to implement e.g. a dev board or module with a separate modeling subcircuit.
+    This has all the requirements of implementing ExportTappableBlock.
 
     Provides some utility functions to remap pin assignments from the model to the footprint.
 

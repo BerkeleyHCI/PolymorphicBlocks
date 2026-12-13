@@ -8,7 +8,7 @@ from .VoltagePorts import VoltageSink
 from .test_netlist import TestFakeSource, TestFakeSink, net_block, Net, net_pin
 
 
-class SinkExteriorConnector(FootprintBlock):
+class SinkExteriorConnector(ExportTappableBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
 
@@ -44,7 +44,7 @@ class SinkInternalConnector(FootprintBlock):
         )
 
 
-class SinkConnectorPair(SubboardConnectorPair):
+class SinkConnectorPair(ExportTappableBlock, SubboardConnectorPair):
     def __init__(self) -> None:
         super().__init__()
 

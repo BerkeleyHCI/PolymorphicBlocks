@@ -295,12 +295,15 @@ class LedSubboard(SubboardBlock):
 ```
 
 - These are defined `Block`s that have their subcircuits inside and exported ports crossing the physical board boundary.
-- These use a `SubboardConnectorPair` block (like `Fpc050SocketTabPair`) to define the physical connector pair.
-  - `SubboardConnectorPair` are similar to `PassiveConnector`, with `Passive` typed ports. 
+- These use a `SubboardConnectorPair` block (like `Fpc050SocketTabPair`) to define the physical connector pair, an exterior (sitting in the parent board scope) and interior (sitting in the self board scope) connector.
+  - `PassiveConnectorPair` provides the `SubboardConnectorPair` version of `PassiveConnector`, with `Passive` typed ports. 
     - Typed ports (like `Ground` or `VoltageSink`) internally contain a `Passive` `net` which can be attached to the connector's `Passive` ports.
+  - These can be nested recursively.
   - `self.Export(...)` creates a Port on the Block that is connected to (and takes on the type) of the inner port.
-  - `self.export_tap` behaves similar to `self.connect`, but attaches the inner port to the outer port without propagating parameter values (non-physical attachment).
+  - `self.export_tap(...)` behaves similar to `self.connect`, but attaches the inner port to the outer port without propagating parameter values (non-physical attachment).
     Conceptually, the connector taps onto (or hangs off) the parameter-propagating Export connection.
+    - `export_tap(...)` interior ports' Block must extend `ExportTappableBlock`, which requires that ports do not have parameter assignments (i.e., are `.empty()`).
+      `Passive` ports structurally have no parameters and can be used in both `connect`s and `export_tap`s.
 
 
 ### Overriding Values / "Waiving" ERCs

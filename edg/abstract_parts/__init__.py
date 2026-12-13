@@ -122,7 +122,7 @@ from .TestPoint import (
 )
 from .TestPoint import AnalogCoaxTestPoint
 from .Jumper import Jumper, GroundJumper, VoltageJumper, DigitalJumper, PoeJumper
-from .PassiveConnector import PassiveConnector, FootprintPassiveConnector
+from .PassiveConnector import PassiveConnector, PassiveConnectorPair, FootprintPassiveConnector
 
 from .UsbConnectors import UsbConnector, UsbHostConnector, UsbDeviceConnector, UsbEsdDiode
 from .CanTransceiver import CanTransceiver, IsolatedCanTransceiver, CanEsdDiode
