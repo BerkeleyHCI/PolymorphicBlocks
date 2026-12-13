@@ -220,7 +220,7 @@ class A4988(MotorDriver, GeneratorBlock):
             self.connect(self.pwr_logic.as_digital_source(), self.ic.sleep)
 
 
-class PololuA4988_Device(InternalSubcircuit, FootprintBlock, GeneratorBlock):
+class PololuA4988_Device(InternalSubcircuit, ExportTappableBlock, FootprintBlock, GeneratorBlock):
     def __init__(self, step_resolution: IntLike) -> None:
         super().__init__()
         self.step_resolution = self.ArgParameter(step_resolution)
@@ -243,35 +243,30 @@ class PololuA4988_Device(InternalSubcircuit, FootprintBlock, GeneratorBlock):
         self.out2a = self.Port(DigitalSource.empty())
         self.out2b = self.Port(DigitalSource.empty())
 
-        # unlike the other ports, these are directly connected and not tapped and must have modeling
-        self.ms1 = self.Port(DigitalSink())
-        self.ms2 = self.Port(DigitalSink())
-        self.ms3 = self.Port(DigitalSink())
-
     @override
     def generate(self) -> None:
         # TODO: deduplicate w/ A4988 application circuit
         step_resolution = self.get(self.step_resolution)
         if step_resolution == 1:  # full step
-            ms1: HasPassivePort = self.gnd
-            ms2: HasPassivePort = self.gnd
-            ms3: HasPassivePort = self.gnd
+            ms1 = self.gnd.net
+            ms2 = self.gnd.net
+            ms3 = self.gnd.net
         elif step_resolution == 2:  # half step
-            ms1 = self.pwr_logic
-            ms2 = self.gnd
-            ms3 = self.gnd
+            ms1 = self.pwr_logic.net
+            ms2 = self.gnd.net
+            ms3 = self.gnd.net
         elif step_resolution == 4:  # quarter step
-            ms1 = self.gnd
-            ms2 = self.pwr_logic
-            ms3 = self.gnd
+            ms1 = self.gnd.net
+            ms2 = self.pwr_logic.net
+            ms3 = self.gnd.net
         elif step_resolution == 8:  # eighth step
-            ms1 = self.pwr_logic
-            ms2 = self.pwr_logic
-            ms3 = self.gnd
+            ms1 = self.pwr_logic.net
+            ms2 = self.pwr_logic.net
+            ms3 = self.gnd.net
         elif step_resolution == 16:  # sixteenth step
-            ms1 = self.pwr_logic
-            ms2 = self.pwr_logic
-            ms3 = self.pwr_logic
+            ms1 = self.pwr_logic.net
+            ms2 = self.pwr_logic.net
+            ms3 = self.pwr_logic.net
         else:
             raise ValueError(f"unknown step_resolution {step_resolution}")
 

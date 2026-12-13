@@ -1,5 +1,5 @@
 import unittest
-from typing import Tuple
+from typing import Tuple, Any
 
 from typing_extensions import override
 
@@ -20,22 +20,16 @@ class Fpc050Tab(FootprintPassiveConnector):
         return (f"edg:FpcTab_1x{length:02d}_P0.50mm", "", "")
 
 
-class Fpc050SocketTabPair(SubboardConnectorPair, GeneratorBlock):
+class Fpc050SocketTabPair(PassiveConnectorPair, GeneratorBlock):
     """A FPC socket on the external side and a matching tab pattern on the internal side.
 
     Parameters:
         socket = "top" | "bot": the contact side for the socket.
     """
 
-    def __init__(
-        self,
-        length: IntLike = 0,
-        socket: StringLike = "bot",
-    ) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+    def __init__(self, *args: Any, socket: StringLike = "bot", **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
         self.socket = self.ArgParameter(socket)
-        self.pins = self.Port(Vector(Passive.empty()))
         self.generator_param(self.length, self.pins.requested(), self.socket)
 
     @override
@@ -52,6 +46,7 @@ class Fpc050SocketTabPair(SubboardConnectorPair, GeneratorBlock):
             raise ValueError(f"invalid socket")
 
         self.int = self.Block(Fpc050Tab(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
 
         length = self.get(self.length)
         assert length > 0, "explicit length required"

@@ -1,4 +1,4 @@
-from typing import Tuple, Iterable, TypeVar, Mapping, Union, cast, Optional, ClassVar
+from typing import Tuple, Iterable, TypeVar, Mapping, Union, Optional, ClassVar
 
 from typing_extensions import override
 
@@ -8,7 +8,7 @@ PassiveConnectorSelfType = TypeVar("PassiveConnectorSelfType", bound="PassiveCon
 
 
 @abstract_block
-class PassiveConnector(DiscreteComponent, Block):
+class PassiveConnector(DiscreteComponent, ExportTappableBlock):
     """A base Block that is an elastic n-ported connector with passive type.
     Interface only, no implementation.
 
@@ -46,6 +46,22 @@ class PassiveConnector(DiscreteComponent, Block):
             for pin_tuple_elt in pin_tuples:
                 builder.block().connect(passive_port, self.pins.request(pin_tuple_elt))
         return self
+
+
+@abstract_block
+class PassiveConnectorPair(SubboardConnectorPair, ExportTappableBlock):
+    """A base SubboardConnectorPair that is an elastic n-ported connector with passive type,
+    to be used as a sub-board boundary connector.
+    Interface only, no implementation.
+
+    The exterior- and interior-facing connectors should mate, either directly (as with headers) or via a cable."""
+
+    def __init__(self, length: IntLike = 0):
+        super().__init__()
+        self.pins = self.Port(Vector(Passive.empty()))
+        self.actual_length = self.Parameter(IntExpr())
+
+        self.length = self.ArgParameter(length)
 
 
 @abstract_block

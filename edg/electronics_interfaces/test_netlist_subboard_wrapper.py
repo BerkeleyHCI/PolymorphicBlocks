@@ -10,7 +10,7 @@ from .VoltagePorts import VoltageSink
 from .test_netlist import NetlistTestCase, TestFakeSource, TestFakeSink, net_block, Net, net_pin
 
 
-class SinkWrapperExterior(FootprintBlock):
+class SinkWrapperExterior(ExportTappableBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
 
@@ -65,7 +65,7 @@ class TestWrapperCircuit(DesignTop):
         self.gnd = self.connect(self.source.neg, self.sink.neg)
 
 
-class SinkWrapperPassiveExterior(FootprintBlock):
+class SinkWrapperPassiveExterior(ExportTappableBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
 

@@ -1,4 +1,4 @@
-from typing import Tuple, Optional
+from typing import Any, Tuple, Optional
 
 from typing_extensions import override
 
@@ -23,7 +23,7 @@ class Fpc050Bottom(Fpc050):
     IMPORTANT: the pin numbering scheme differs for top- and bottom-contact connectors."""
 
 
-class Fpc050Pair(SubboardConnectorPair, GeneratorBlock):
+class Fpc050Pair(PassiveConnectorPair, GeneratorBlock):
     """Pair of FPC connectors for sub-board connectors, parameterized by length (pins), cable geometry / type,
     and connector contact side.
 
@@ -35,17 +35,16 @@ class Fpc050Pair(SubboardConnectorPair, GeneratorBlock):
 
     def __init__(
         self,
-        length: IntLike = 0,
+        *args: Any,
         cable: StringLike = "same",
         ext_contact: StringLike = "bot",
         int_contact: StringLike = "bot",
+        **kwargs: Any,
     ) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+        super().__init__(*args, **kwargs)
         self.cable = self.ArgParameter(cable)
         self.ext_contact = self.ArgParameter(ext_contact)
         self.int_contact = self.ArgParameter(int_contact)
-        self.pins = self.Port(Vector(Passive.empty()))
         self.generator_param(self.length, self.pins.requested(), self.cable, self.ext_contact, self.int_contact)
 
     @override
@@ -66,6 +65,7 @@ class Fpc050Pair(SubboardConnectorPair, GeneratorBlock):
             self.int = self.Block(Fpc050Bottom(self.length))
         else:
             raise ValueError(f"invalid int_contact")
+        self.assign(self.actual_length, self.int.actual_length)
 
         length = self.get(self.length)
         assert length > 0, "explicit length required"

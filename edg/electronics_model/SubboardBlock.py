@@ -1,3 +1,4 @@
+import warnings
 from typing import List, Tuple, Any
 from typing_extensions import TypeVar, override
 
@@ -44,6 +45,13 @@ class HasSubboardBlockApi(Block):
             raise UnconnectableError("Internal port must be a block within this block")
         if exterior_port._type_of() != internal_port._type_of():
             raise UnconnectableError("Exported ports must be the same type")
+        if not isinstance(internal_port_parent, ExportTappableBlock):
+            warnings.warn(
+                f"export_tap internal_port should be a port of an ExportTappableBlock, "
+                "refactor the containing Block to inherit and conform to ExportTappableBlock",
+                DeprecationWarning,
+                stacklevel=2,
+            )
         self._export_taps.append((exterior_port, internal_port))
 
     @override
