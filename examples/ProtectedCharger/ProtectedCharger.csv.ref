@@ -1,0 +1,15 @@
+Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manufacturer,Part,PNP Rotation Offset,PNP Offset X,PNP Offset Y
+1,"H1,H2,H3",edg:JlcToolingHole_1.152mm,3,,,,,,,,
+2,J1,Connector_USB:USB_C_Receptacle_XKB_U262-16XN-4BVC11,1,,,C165948,,USB-C Receptacle,0.0,0.0,-1.25
+3,"R1,R2",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 5.1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23186,UNI-ROYAL(Uniroyal Elec),0603WAF5101T5E,,,
+4,J2,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,1,,,C173752,JST,S2B-PH-K,180.0,1.0,0.0
+5,TP1,edg:TestPoint_TE_RCT_0805,1,gnd,,C2906768,Keystone,5015,,,
+6,TP2,edg:TestPoint_TE_RCT_0805,1,_batt_pwr_link,,C2906768,Keystone,5015,,,
+7,"R3,R4",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 100kΩ 0603 Chip Resistor - Surface Mount ROHS,,C25803,UNI-ROYAL(Uniroyal Elec),0603WAF1003T5E,,,
+8,"Q1,Q2,Q3",Package_TO_SOT_SMD:SOT-23,3,"30V 4A 44mΩ@10V,4.3A 1.4W 1.3V@250μA P Channel SOT-23-3L MOSFETs ROHS",,C15127,Alpha & Omega Semicon,AO3401A,,,
+9,U1,Package_TO_SOT_SMD:SOT-23-5,1,,,C424093,Microchip Technology,MCP73831T-2ACI/OT,-90.0,,
+10,"C1,C2",Capacitor_SMD:C_0805_2012Metric,2,25V 4.7uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C1779,Samsung Electro-Mechanics,CL21A475KAQNNNE,,,
+11,R5,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 4.7kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23162,UNI-ROYAL(Uniroyal Elec),0603WAF4701T5E,,,
+12,D1,LED_SMD:LED_0603_1608Metric,1,20mA 180mcd 2.3V 591nm Colorless transparence -40℃~+85℃ 585.5nm~591.5nm yellow 120° 60mW 0603 Light Emitting Diodes (LED) ROHS,,C72038,Everlight Elec,19-213/Y2C-CQ2R2L/3T(CY),,,
+13,R6,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C21190,UNI-ROYAL(Uniroyal Elec),0603WAF1001T5E,,,
+14,J3,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,1,,,C157929,JST,S3B-PH-K,180.0,2.0,0.0
