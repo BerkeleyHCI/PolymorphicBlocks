@@ -1,5 +1,5 @@
 import unittest
-from typing import Tuple
+from typing import Tuple, Any
 
 from typing_extensions import override
 
@@ -20,7 +20,7 @@ class Fpc050Tab(FootprintPassiveConnector):
         return (f"edg:FpcTab_1x{length:02d}_P0.50mm", "", "")
 
 
-class Fpc050SocketTabPair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
+class Fpc050SocketTabPair(PassiveConnectorPair, GeneratorBlock):
     """A FPC socket on the external side and a matching tab pattern on the internal side.
 
     Parameters:
@@ -29,13 +29,11 @@ class Fpc050SocketTabPair(SubboardConnectorPair, ExportTappableBlock, GeneratorB
 
     def __init__(
         self,
-        length: IntLike = 0,
+        *args: Any,
         socket: StringLike = "bot",
     ) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+        super().__init__(*args)
         self.socket = self.ArgParameter(socket)
-        self.pins = self.Port(Vector(Passive.empty()))
         self.generator_param(self.length, self.pins.requested(), self.socket)
 
     @override

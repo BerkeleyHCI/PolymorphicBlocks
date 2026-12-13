@@ -1,4 +1,4 @@
-from typing import Tuple, Optional
+from typing import Any, Tuple, Optional
 
 from typing_extensions import override
 
@@ -23,7 +23,7 @@ class Fpc050Bottom(Fpc050):
     IMPORTANT: the pin numbering scheme differs for top- and bottom-contact connectors."""
 
 
-class Fpc050Pair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
+class Fpc050Pair(PassiveConnectorPair, GeneratorBlock):
     """Pair of FPC connectors for sub-board connectors, parameterized by length (pins), cable geometry / type,
     and connector contact side.
 
@@ -35,17 +35,15 @@ class Fpc050Pair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
 
     def __init__(
         self,
-        length: IntLike = 0,
+        *args: Any,
         cable: StringLike = "same",
         ext_contact: StringLike = "bot",
         int_contact: StringLike = "bot",
     ) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+        super().__init__(*args)
         self.cable = self.ArgParameter(cable)
         self.ext_contact = self.ArgParameter(ext_contact)
         self.int_contact = self.ArgParameter(int_contact)
-        self.pins = self.Port(Vector(Passive.empty()))
         self.generator_param(self.length, self.pins.requested(), self.cable, self.ext_contact, self.int_contact)
 
     @override
