@@ -23,12 +23,12 @@ def run_test_board(design: Type[Block]) -> None:
 
     for generated_filename in generated_filenames:
         with open(os.path.join(dirname, generated_filename), encoding="utf-8") as f:
-            generated_netlist = f.read()
+            generated_data = f.read()
 
         with open(os.path.join(dirname, generated_filename + ".ref"), encoding="utf-8") as f:
-            reference_netlist = f.read()
+            reference_data = f.read()
 
-        assert generated_netlist == reference_netlist, (
+        assert generated_data == reference_data, (
             f"{generated_filename} differs from reference for {design.__name__}, "
             "if this is expected update the reference (examples/update_test_references.py)"
         )
