@@ -1,7 +1,7 @@
 Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manufacturer,Part,PNP Rotation Offset,PNP Offset X,PNP Offset Y
 1,J1,calisco:Molex_DuraClik_vert_3pin,1,,,,Molex,5600200320,,,
 2,J2,Connector_USB:USB_C_Receptacle_XKB_U262-16XN-4BVC11,1,,,C165948,,USB-C Receptacle,0.0,0.0,-1.25
-3,U1,Package_TO_SOT_SMD:SOT-23,1,,,,Texas Instruments,TPD2E009,,,
+3,U1,Package_TO_SOT_SMD:SOT-23,1,,,C2871371,Texas Instruments,TPD2E009,,,
 4,"R1,R2",Resistor_SMD:R_0603_1608Metric,2,"5.1k, 1%, 0.1 W",,,,,,,
 5,U2,Battery:BatteryHolder_Keystone_106_1x20mm,1,,,,Keystone,106,,,
 6,U3,Package_TO_SOT_SMD:SOT-23-6,1,,,C220433,Texas Instruments,TPS561201,180.0,,
