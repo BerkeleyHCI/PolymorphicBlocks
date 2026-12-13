@@ -63,17 +63,6 @@ class ElementNamingError(BlockDefinitionError):
     """Error for when an element has an invalid (missing, duplicated) name"""
 
 
-class MissingParameterError(EdslUserError):
-    """Error if a block is missing an (output) parameter assignment / value"""
-
-    def __init__(self, block: "BaseBlock", param_paths: List[List[str]]) -> None:
-        params_str = ", ".join([".".join(path) for path in param_paths])
-        super().__init__(
-            f"{type(block).__name__} parameters {params_str} missing assignment",
-            "assign a value to the parameter",
-        )
-
-
 class OverassignParameterError(EdslUserError):
     """Error if a block is assigned a parameter value more than once"""
 

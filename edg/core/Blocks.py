@@ -485,7 +485,10 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
     def _check_params_assigned(self) -> None:
         unassigned = self._collect_unassigned_params()
         if unassigned:
-            raise MissingParameterError(self, unassigned)
+            warnings.warn(
+                f"{self.__class__.__name__} has unssigned params: {', '.join(['.'.join(path) for path in unassigned])}",
+                DeprecationWarning,
+            )
 
     def _populate_def_proto_block_contents(self, pb: edgir.BlockLikeTypes, ref_map: Refable.RefMapType) -> None:
         """Populates the contents of a block proto: constraints"""
@@ -727,7 +730,7 @@ class BaseBlockDisallowedPortParamAssigns(BaseBlock):
 
         if assigned:
             warnings.warn(
-                f"{self.__class__.__name__} (Links and ExportTappableBlock) may not have assigned port params, got {', '.join(['.'.join(path) for path in assigned])}",
+                f"{self.__class__.__name__} has assigned port params (disallowed on Links and ExportTappable): {', '.join(['.'.join(path) for path in assigned])}",
                 DeprecationWarning,
             )
 
