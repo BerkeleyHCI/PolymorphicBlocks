@@ -453,11 +453,11 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
                 unassigned.append([self._name_of(param)])
 
         for port in self._ports:
-            unassigned.extend(self._collect_invalid_port_params(port, [self._name_of(port)]))
+            unassigned.extend(self._collect_unassigned_port_params(port, [self._name_of(port)]))
 
         return unassigned
 
-    def _collect_invalid_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
+    def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
         # collect unassigned port params, which are invalid for most blocks
         if container_port in self._connects_by_port:
             # TODO check for absence of assignments
@@ -467,7 +467,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         if isinstance(container_port, Port):
             for port in container_port._ports:
-                unassigned.extend(self._collect_invalid_port_params(port, path + [container_port._name_of(port)]))
+                unassigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
                 if param not in self._assigns and param.initializer is None:
@@ -475,7 +475,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
                 for name, elt in container_port._elts.items():
-                    unassigned.extend(self._collect_invalid_port_params(elt, path + [name]))
+                    unassigned.extend(self._collect_unassigned_port_params(elt, path + [name]))
         else:
             raise ValueError(f"unsupported port type {container_port}")
 

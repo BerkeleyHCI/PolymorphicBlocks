@@ -98,13 +98,13 @@ class Link(BaseBlock, metaclass=LinkMeta):
         return cast(edgir.Link, super()._elaborated_def_to_proto())
 
     @override
-    def _collect_invalid_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
+    def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
         # unlike the base Block one, this checks that all port params are unassigned to be export-tappable
         assigned: List[List[str]] = []
 
         if isinstance(container_port, Port):
             for port in container_port._ports:
-                assigned.extend(self._collect_invalid_port_params(port, path + [container_port._name_of(port)]))
+                assigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
                 if param in self._assigns or param.initializer is not None:
@@ -112,7 +112,7 @@ class Link(BaseBlock, metaclass=LinkMeta):
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
                 for name, elt in container_port._elts.items():
-                    assigned.extend(self._collect_invalid_port_params(elt, path + [name]))
+                    assigned.extend(self._collect_unassigned_port_params(elt, path + [name]))
         else:
             raise ValueError(f"unsupported port type {container_port}")
 
