@@ -49,6 +49,22 @@ class PassiveConnector(DiscreteComponent, ExportTappableBlock):
 
 
 @abstract_block
+class PassiveConnectorPair(SubboardConnectorPair, ExportTappableBlock):
+    """A base SubboardConnectorPair that is an elastic n-ported connector with passive type,
+    to be used as a sub-board boundry connector.
+    Interface only, no implementation.
+
+    The exterior- and interior-facing connectors should mate, either directly (as with headers) or via a cable."""
+
+    def __init__(self, length: IntLike = 0):
+        super().__init__()
+        self.pins = self.Port(Vector(Passive.empty()))
+        self.actual_length = self.Parameter(IntExpr())
+
+        self.length = self.ArgParameter(length)
+
+
+@abstract_block
 class FootprintPassiveConnector(PassiveConnector, GeneratorBlock, FootprintBlock):
     """PassiveConnector that is a footprint and provides some base functionality for generation."""
 

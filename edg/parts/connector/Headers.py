@@ -1,4 +1,4 @@
-from typing import Tuple, Optional
+from typing import Tuple, Optional, Any
 
 from typing_extensions import override
 
@@ -53,19 +53,16 @@ class PinSocket2mm(FootprintPassiveConnector):
         )
 
 
-class PinSocket2mmPair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
+class PinSocket2mmPair(PassiveConnectorPair, GeneratorBlock):
     """2.00mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, length: IntLike = 0, *, reverse: BoolLike = False) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+    def __init__(self, *args: Any, reverse: BoolLike = False) -> None:
+        super().__init__(*args)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
-
-        self.pins = self.Port(Vector(Passive.empty()))
 
     @override
     def generate(self) -> None:
@@ -127,19 +124,16 @@ class PinSocket254(FootprintPassiveConnector):
         )
 
 
-class PinSocket254Pair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
+class PinSocket254Pair(PassiveConnectorPair, GeneratorBlock):
     """2.54mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
     Optionally can be reversed, with the header being on the external side and the socket being on the internal side."""
 
-    def __init__(self, length: IntLike = 0, *, reverse: BoolLike = False) -> None:
-        super().__init__()
-        self.length = self.ArgParameter(length)
+    def __init__(self, *args: Any, reverse: BoolLike = False) -> None:
+        super().__init__(*args)
         self.reverse = self.ArgParameter(reverse)
         self.generator_param(self.reverse)
-
-        self.pins = self.Port(Vector(Passive.empty()))
 
     @override
     def generate(self) -> None:
