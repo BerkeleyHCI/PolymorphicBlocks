@@ -141,7 +141,7 @@ class FootprintBlock(Block):
         else:
             self.assign(self.fp_datasheet, "")
 
-        # PNP offset and rotation is set to NaN which is ignored by the netlister
+        # PNP offset and rotation is set to NaN which is ignored by the BoM generator
         if pnp_rot is not None:
             self.assign(self.fp_pnp_rot, pnp_rot)
         else:
