@@ -23,7 +23,7 @@ class Fpc050Bottom(Fpc050):
     IMPORTANT: the pin numbering scheme differs for top- and bottom-contact connectors."""
 
 
-class Fpc050Pair(SubboardConnectorPair, GeneratorBlock):
+class Fpc050Pair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
     """Pair of FPC connectors for sub-board connectors, parameterized by length (pins), cable geometry / type,
     and connector contact side.
 

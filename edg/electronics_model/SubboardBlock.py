@@ -1,3 +1,4 @@
+import warnings
 from typing import List, Tuple, Any
 from typing_extensions import TypeVar, override
 
@@ -44,6 +45,13 @@ class HasSubboardBlockApi(Block):
             raise UnconnectableError("Internal port must be a block within this block")
         if exterior_port._type_of() != internal_port._type_of():
             raise UnconnectableError("Exported ports must be the same type")
+        if not isinstance(internal_port_parent, ExportTappableBlock):
+            warnings.warn(
+                f"export_tap internal_port should be a port of an ExportTappableBlock, "
+                "refactor the containing Block to inherit and conform to ExportTappableBlock",
+                DeprecationWarning,
+                stacklevel=2,
+            )
         self._export_taps.append((exterior_port, internal_port))
 
     @override
@@ -67,6 +75,14 @@ class HasSubboardBlockApi(Block):
                 constraint_pb.exported.exterior_port.ref.CopyFrom(ref_map[exterior_port])
                 constraint_pb.exported.internal_block_port.ref.CopyFrom(ref_map[internal_port])
                 constraint_pb.exported.tap = True
+
+
+@non_library
+class ExportTappableBlock(Block):
+    """A Block that allows its ports to be used in export_tap(...) internal connections in containing Blocks.
+    Its ports may also be used in connect(...) connections, if they are (structurally) parameter-less.
+    This currently requires its ports to not have any assigned parameters.
+    All export_tap(...) internal connections must be to ports on Blocks with this class."""
 
 
 @non_library
