@@ -15,7 +15,7 @@ class SinkSubboardExterior(ExportTappableBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
 
-        self.pos = self.Port(VoltageSink.empty())  # must remain empty
+        self.pos = self.Port(VoltageSink.empty())
         self.neg = self.Port(VoltageSink.empty())
 
     @override
@@ -28,6 +28,13 @@ class SinkSubboardExterior(ExportTappableBlock, FootprintBlock):
             {"1": self.pos, "2": self.neg},
             value="200",
         )
+
+
+class BadSubboardExterior(ExportTappableBlock, FootprintBlock):
+    def __init__(self) -> None:
+        super().__init__()
+
+        self.pos = self.Port(VoltageSink())
 
 
 class SinkSubboardBlock(SubboardBlock):
@@ -175,3 +182,7 @@ class NetlistSubboardTestCase(unittest.TestCase):
             inner_net.nets,
         )
         self.assertEqual(len(inner_net.nets), 2)  # ensure empty nets pruned
+
+    def test_bad_subboard_def(self) -> None:
+        with self.assertWarns(DeprecationWarning):
+            BadSubboardExterior()._elaborated_def_to_proto()
