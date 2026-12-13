@@ -22,10 +22,10 @@ def run_test_board(design: Type[Block]) -> None:
     ), f"reference files {ref_filenames} do not match generated files {generated_filenames}"
 
     for generated_filename in generated_filenames:
-        with open(os.path.join(dirname, generated_filename), "rb") as f:
+        with open(os.path.join(dirname, generated_filename), encoding="utf-8") as f:
             generated_netlist = f.read()
 
-        with open(os.path.join(dirname, generated_filename + ".ref"), "rb") as f:
+        with open(os.path.join(dirname, generated_filename + ".ref"), encoding="utf-8") as f:
             reference_netlist = f.read()
 
         assert generated_netlist == reference_netlist, (
