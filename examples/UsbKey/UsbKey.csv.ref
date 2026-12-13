@@ -1,0 +1,12 @@
+Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manufacturer,Part,PNP Rotation Offset,PNP Offset X,PNP Offset Y
+1,"H1,H2,H3",edg:JlcToolingHole_1.152mm,3,,,,,,,,
+2,J1,edg:USB_A_Pads,1,,,,,USB A pads,,,
+3,U1,Package_DFN_QFN:UDFN-4-1EP_1x1mm_P0.65mm_EP0.48x0.48mm,1,,,C133572,Texas Instruments,LP5907SNX-3.3/NOPB,180.0,,
+4,"C1,C3",Capacitor_SMD:C_0402_1005Metric,2,25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C52923,Samsung Electro-Mechanics,CL05A105KA5NQNC,,,
+5,U2,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,1,,,C1337280,STMicroelectronics,STM32L432Kxxx,,,
+6,J2,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,1,,,,,,,,
+7,D1,LED_SMD:LED_Lumex_SML-LX0404SIUPGUSB,1,,,C158099,Foshan NationStar Optoelectronics,FC-B1010RGBT-HG,90.0,,
+8,"R1,R2,R3",Resistor_SMD:R_0402_1005Metric,3,±1% 1/16W Thick Film Resistors 50V ±100ppm/℃ -55℃~+155℃ 2.2kΩ 0402 Chip Resistor - Surface Mount ROHS,,C25879,UNI-ROYAL(Uniroyal Elec),0402WGF2201TCE,,,
+9,"R4,R5",Resistor_SMD:R_0402_1005Metric,2,±1% 1/16W Thick Film Resistors 50V ±100ppm/℃ -55℃~+155℃ 10kΩ 0402 Chip Resistor - Surface Mount ROHS,,C25744,UNI-ROYAL(Uniroyal Elec),0402WGF1002TCE,,,
+10,C2,Capacitor_SMD:C_0402_1005Metric,1,50V 10nF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C15195,Samsung Electro-Mechanics,CL05B103KB5NNNC,,,
+11,C4,Capacitor_SMD:C_0603_1608Metric,1,10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C19702,Samsung Electro-Mechanics,CL10A106KP8NNNC,,,

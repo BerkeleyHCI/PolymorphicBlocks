@@ -28,3 +28,18 @@ def run_test_board(design: Type[Block]) -> None:
         assert (
             generated_netlist == reference_netlist
         ), f"netlist differs from reference for {design.__name__}, if this is expected you may need to update the reference"
+
+    csv_filepath = os.path.join(dirname, design.__name__ + ".csv")
+    ref_csv_filepath = csv_filepath + ".ref"
+    assert os.path.exists(csv_filepath), "no BoM file found"
+    assert os.path.exists(ref_csv_filepath), "no reference BoM file found"
+
+    with open(csv_filepath, newline=None) as f:
+        generated_csv = f.read()
+
+    with open(ref_csv_filepath, newline=None) as f:
+        reference_csv = f.read()
+
+    assert (
+        generated_csv == reference_csv
+    ), f"BoM differs from reference for {design.__name__}, if this is expected you may need to update the reference"

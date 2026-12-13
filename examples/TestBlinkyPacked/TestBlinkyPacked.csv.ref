@@ -1,0 +1,16 @@
+Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manufacturer,Part,PNP Rotation Offset,PNP Offset X,PNP Offset Y
+1,J1,Connector_USB:USB_C_Receptacle_XKB_U262-16XN-4BVC11,1,,,C165948,,USB-C Receptacle,0.0,0.0,-1.25
+2,"R1,R2",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 5.1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23186,UNI-ROYAL(Uniroyal Elec),0603WAF5101T5E,,,
+3,U1,Package_TO_SOT_SMD:SOT-23-6,1,,,C220433,Texas Instruments,TPS561201,180.0,,
+4,R3,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 33kΩ 0603 Chip Resistor - Surface Mount ROHS,,C4216,UNI-ROYAL(Uniroyal Elec),0603WAF3302T5E,,,
+5,"R4,R5",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 10kΩ 0603 Chip Resistor - Surface Mount ROHS,,C25804,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,,,
+6,"C1,C2,C6",Capacitor_SMD:C_0603_1608Metric,3,50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C14663,YAGEO,CC0603KRX7R9BB104,,,
+7,L1,Inductor_SMD:L_0805_2012Metric,1,"1A 10uH ±20% 375mΩ SMD,2.0x1.25x1.45mm Inductors (SMD) ROHS",,C192450,Sunlord,MPH201214S100MT,,,
+8,"C3,C4",Capacitor_SMD:C_0805_2012Metric,2,25V 4.7uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C1779,Samsung Electro-Mechanics,CL21A475KAQNNNE,,,
+9,U2,RF_Module:ESP32-WROOM-32,1,,,C701342,Espressif Systems,ESP32-WROOM-32,-90.0,0.0,0.800000011920929
+10,C5,Capacitor_SMD:C_1206_3216Metric,1,10V 22uF X5R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C5672,Samsung Electro-Mechanics,CL31A226KPHNNNE,,,
+11,J2,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,1,,,,Generic,PinHeader2.54 1x4,,,
+12,"SW1,SW2",Button_Switch_SMD:SW_SPST_SKQG_WithoutStem,2,,,C318884,,5.1mm switch,,,
+13,C7,Capacitor_SMD:C_0603_1608Metric,1,50V 1uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C15849,Samsung Electro-Mechanics,CL10A105KB8NNNC,,,
+14,"D1,D2,D3,D4",LED_SMD:LED_0603_1608Metric,4,Red 615~630nm 1.9~2.2V 0603 Light Emitting Diodes (LED) RoHS,,C2286,Hubei KENTO Elec,KT-0603R,,,
+15,RN1,Resistor_SMD:R_Array_Concave_4x0603,1,4 ±5% 8 1kΩ 1/16W ±200ppm/℃ 1206 Resistor Networks & Arrays ROHS,,C20197,UNI-ROYAL(Uniroyal Elec),4D03WGJ0102T5E,,,
