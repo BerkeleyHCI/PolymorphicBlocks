@@ -11,7 +11,7 @@ from .VoltagePorts import VoltageSink
 from .test_netlist import TestFakeSource, TestFakeSink, net_block, Net, net_pin
 
 
-class SinkSubboardExterior(FootprintBlock):
+class SinkSubboardExterior(ExportTappableBlock, FootprintBlock):
     def __init__(self) -> None:
         super().__init__()
 

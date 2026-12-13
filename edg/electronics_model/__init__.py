@@ -10,7 +10,7 @@ from .CircuitBlock import (
     CircuitPort,
     KicadImportablePortAdapter,
 )
-from .SubboardBlock import SubboardBlock, WrapperSubboardBlock, SubboardConnectorPair
+from .SubboardBlock import SubboardBlock, WrapperSubboardBlock, SubboardConnectorPair, ExportTappableBlock
 
 from .Units import Farad, uFarad, nFarad, pFarad, MOhm, kOhm, Ohm, mOhm, Henry, uHenry, nHenry
 from .Units import Volt, mVolt, Watt, Amp, mAmp, uAmp, nAmp, pAmp

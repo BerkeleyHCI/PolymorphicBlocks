@@ -429,7 +429,12 @@ class Mdbt50q_1mv2(
 
 
 class Holyiot_18010_Footprint(
-    Nrf52840_Interfaces, BaseIoControllerWrapped, InternalSubcircuit, GeneratorBlock, FootprintBlock
+    Nrf52840_Interfaces,
+    BaseIoControllerWrapped,
+    InternalSubcircuit,
+    ExportTappableBlock,
+    GeneratorBlock,
+    FootprintBlock,
 ):
     _PIN_REMAPPING = {  # boundary pins only, inner pins ignored
         "P1.11": "2",
@@ -595,7 +600,9 @@ class Holyiot_18010(
             self.connect(self.reset, self.ic.reset)
 
 
-class Feather_Nrf52840_Device(Nrf52840_Interfaces, BaseIoControllerWrapped, GeneratorBlock, FootprintBlock):
+class Feather_Nrf52840_Device(
+    Nrf52840_Interfaces, BaseIoControllerWrapped, ExportTappableBlock, GeneratorBlock, FootprintBlock
+):
 
     _PIN_REMAPPING = {  # boundary pins only, inner pins ignored
         "P0.31": "3",  # AREF

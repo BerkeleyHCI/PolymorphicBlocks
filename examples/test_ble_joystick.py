@@ -20,7 +20,7 @@ class Fpc050Tab(FootprintPassiveConnector):
         return (f"edg:FpcTab_1x{length:02d}_P0.50mm", "", "")
 
 
-class Fpc050SocketTabPair(SubboardConnectorPair, GeneratorBlock):
+class Fpc050SocketTabPair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
     """A FPC socket on the external side and a matching tab pattern on the internal side.
 
     Parameters:

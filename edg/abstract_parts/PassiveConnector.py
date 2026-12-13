@@ -1,4 +1,4 @@
-from typing import Tuple, Iterable, TypeVar, Mapping, Union, cast, Optional, ClassVar
+from typing import Tuple, Iterable, TypeVar, Mapping, Union, Optional, ClassVar
 
 from typing_extensions import override
 
@@ -8,7 +8,7 @@ PassiveConnectorSelfType = TypeVar("PassiveConnectorSelfType", bound="PassiveCon
 
 
 @abstract_block
-class PassiveConnector(DiscreteComponent, Block):
+class PassiveConnector(DiscreteComponent, ExportTappableBlock):
     """A base Block that is an elastic n-ported connector with passive type.
     Interface only, no implementation.
 

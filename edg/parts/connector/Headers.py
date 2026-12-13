@@ -53,7 +53,7 @@ class PinSocket2mm(FootprintPassiveConnector):
         )
 
 
-class PinSocket2mmPair(SubboardConnectorPair, GeneratorBlock):
+class PinSocket2mmPair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
     """2.00mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
@@ -127,7 +127,7 @@ class PinSocket254(FootprintPassiveConnector):
         )
 
 
-class PinSocket254Pair(SubboardConnectorPair, GeneratorBlock):
+class PinSocket254Pair(SubboardConnectorPair, ExportTappableBlock, GeneratorBlock):
     """2.54mm pin socket (external) - header (internal) pair for sub-board connectors,
     matching same pin-number to pin-number.
 
