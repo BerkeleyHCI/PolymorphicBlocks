@@ -3,6 +3,7 @@ from typing import List, Tuple, Any
 from typing_extensions import TypeVar, override
 
 from ..core import *
+from ..core.Blocks import BaseBlockDisallowedPortParamAssigns
 from ..core.Core import Refable
 from ..core.HdlUserExceptions import UnconnectableError
 from .. import edgir
@@ -78,7 +79,7 @@ class HasSubboardBlockApi(Block):
 
 
 @non_library
-class ExportTappableBlock(Block):
+class ExportTappableBlock(BaseBlockDisallowedPortParamAssigns, Block):
     """A Block that allows its ports to be used in export_tap(...) internal connections in containing Blocks.
     Its ports may also be used in connect(...) connections, if they are (structurally) parameter-less.
     This currently requires its ports to not have any assigned parameters.

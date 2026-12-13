@@ -9,8 +9,8 @@ from .DigitalPorts import DigitalSink, DigitalSource, DigitalBidir
 class I2sLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.controller = self.Port(I2sController(DigitalBidir.empty()))
-        self.target_receiver = self.Port(I2sTargetReceiver(DigitalSink.empty()))
+        self.controller = self.Port(I2sController.empty())
+        self.target_receiver = self.Port(I2sTargetReceiver.empty())
         # TODO: multiple receivers, target transmitters, eg microphones
 
         self.sample_rate_limit = self.Parameter(RangeExpr())

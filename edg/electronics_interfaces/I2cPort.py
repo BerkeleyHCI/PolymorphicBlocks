@@ -14,8 +14,8 @@ class I2cLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.controller = self.Port(I2cController(DigitalBidir.empty()))
-        self.targets = self.Port(Vector(I2cTarget(DigitalBidir.empty())))
+        self.controller = self.Port(I2cController.empty())
+        self.targets = self.Port(Vector(I2cTarget.empty()))
 
         # in concept we should only have one pullup, but optional handling on non-vector ports is a mess
         # and this breaks where we have to create a bridge, since the internal link has a disconnected pull port

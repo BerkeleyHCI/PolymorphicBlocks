@@ -1,4 +1,5 @@
 import io
+import math
 from typing import List, Tuple, Dict, NamedTuple, Optional
 
 from typing_extensions import override
@@ -71,7 +72,7 @@ class BomTransform(TransformUtil.Transform):
     def visit_block(self, context: TransformUtil.TransformContext, block: edgir.BlockTypes) -> None:
         footprint = self.design.get_value(context.path.to_tuple() + ("fp_footprint",))
         refdes = self.design.get_value(context.path.to_tuple() + ("fp_refdes",))
-        if footprint is not None and refdes is not None:
+        if footprint and refdes:  # empty also means not-a-footprint, refdesing is skipped for modeling 'subboards'
             value = self.design.get_value(context.path.to_tuple() + ("fp_value",)) or ""
             jlc_number = self.design.get_value(context.path.to_tuple() + ("lcsc_part",)) or ""
             manufacturer = self.design.get_value(context.path.to_tuple() + ("fp_mfr",)) or ""
@@ -79,6 +80,7 @@ class BomTransform(TransformUtil.Transform):
             pnp_rot = self.design.get_value(context.path.to_tuple() + ("fp_pnp_rot",))
             pnp_offset_x = self.design.get_value(context.path.to_tuple() + ("fp_pnp_offset_x",))
             pnp_offset_y = self.design.get_value(context.path.to_tuple() + ("fp_pnp_offset_y",))
+
             assert (
                 isinstance(footprint, str)
                 and isinstance(refdes, str)
@@ -86,10 +88,18 @@ class BomTransform(TransformUtil.Transform):
                 and isinstance(value, str)
                 and isinstance(manufacturer, str)
                 and isinstance(part, str)
-                and isinstance(pnp_rot, (float, type(None)))
-                and isinstance(pnp_offset_x, (float, type(None)))
-                and isinstance(pnp_offset_y, (float, type(None)))
+                and isinstance(pnp_rot, float)
+                and isinstance(pnp_offset_x, float)
+                and isinstance(pnp_offset_y, float)
             )
+
+            if math.isnan(pnp_rot):
+                pnp_rot = None
+            if math.isnan(pnp_offset_x):
+                pnp_offset_x = None
+            if math.isnan(pnp_offset_y):
+                pnp_offset_y = None
+
             bom_item = BomItem(
                 footprint=footprint,
                 value=value,

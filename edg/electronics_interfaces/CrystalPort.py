@@ -7,8 +7,8 @@ from ..util import deprecated_param_remap
 class CrystalLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.driver = self.Port(CrystalDriver())
-        self.crystal = self.Port(CrystalPort())
+        self.driver = self.Port(CrystalDriver.empty())
+        self.crystal = self.Port(CrystalPort.empty())
 
         self.drive_voltage = self.Parameter(RangeExpr(self.driver.voltage))
         self.frequency = self.Parameter(RangeExpr(self.crystal.frequency))

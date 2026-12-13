@@ -14,9 +14,9 @@ class UsbLink(Link):
 
     def __init__(self) -> None:
         super().__init__()
-        self.host = self.Port(UsbHostPort())
-        self.device = self.Port(UsbDevicePort())
-        self.passive = self.Port(Vector(UsbPassivePort()), optional=True)
+        self.host = self.Port(UsbHostPort.empty())
+        self.device = self.Port(UsbDevicePort.empty())
+        self.passive = self.Port(Vector(UsbPassivePort.empty()), optional=True)
 
         self.speed = self.Parameter(RangeExpr())  # link speed between host and device
         self.passive_speed = self.Parameter(RangeExpr())

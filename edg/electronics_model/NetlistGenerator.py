@@ -149,38 +149,41 @@ class NetlistTransform(BoardScopedTransform):
 
         if "fp_is_footprint" in block.meta.members.node and scope_obj is not None:
             footprint_name = self._design.get_value(path.to_tuple() + ("fp_footprint",))
-            footprint_pinning = self._design.get_value(path.to_tuple() + ("fp_pinning",))
-            mfr = self._design.get_value(path.to_tuple() + ("fp_mfr",))
-            part = self._design.get_value(path.to_tuple() + ("fp_part",))
-            value = self._design.get_value(path.to_tuple() + ("fp_value",))
-            refdes = self._design.get_value(path.to_tuple() + ("fp_refdes",))
-            lcsc_part = self._design.get_value(path.to_tuple() + ("lcsc_part",))
-
             assert isinstance(footprint_name, str)
-            assert isinstance(footprint_pinning, list)
-            assert isinstance(mfr, str) or mfr is None
-            assert isinstance(part, str) or part is None
-            assert isinstance(value, str) or value is None
-            assert isinstance(lcsc_part, str) or lcsc_part is None
-            assert isinstance(refdes, str)
+            if footprint_name:  # empty footprint means no footprint, eg virtual component
+                footprint_pinning = self._design.get_value(path.to_tuple() + ("fp_pinning",))
+                mfr = self._design.get_value(path.to_tuple() + ("fp_mfr",))
+                part = self._design.get_value(path.to_tuple() + ("fp_part",))
+                value = self._design.get_value(path.to_tuple() + ("fp_value",))
+                refdes = self._design.get_value(path.to_tuple() + ("fp_refdes",))
+                lcsc_part = self._design.get_value(path.to_tuple() + ("lcsc_part",))
 
-            part_comps = [part, f"({mfr})" if mfr else ""]
-            part_str = " ".join(filter(None, part_comps))
-            value_str = value if value else (part if part else "")
-            scope_obj.footprints[path] = NetBlock(
-                footprint_name, refdes, part_str, value_str, path, self.class_paths[path]
-            )
+                assert isinstance(footprint_pinning, list)
+                assert isinstance(mfr, str) or mfr is None
+                assert isinstance(part, str) or part is None
+                assert isinstance(value, str) or value is None
+                assert isinstance(lcsc_part, str) or lcsc_part is None
+                assert isinstance(refdes, str)
 
-            for pin_spec in footprint_pinning:
-                assert isinstance(pin_spec, str)
-                pin_spec_split = pin_spec.split("=")
-                assert len(pin_spec_split) == 2
-                pin_name = pin_spec_split[0]
-                pin_port_path = edgir.LocalPathList(pin_spec_split[1].split("."))
+                part_comps = [part, f"({mfr})" if mfr else ""]
+                part_str = " ".join(filter(None, part_comps))
+                value_str = value if value else (part if part else "")
+                scope_obj.footprints[path] = NetBlock(
+                    footprint_name, refdes, part_str, value_str, path, self.class_paths[path]
+                )
 
-                src_path = path.follow(pin_port_path, block)[0]
-                scope_obj.edges.setdefault(src_path, [])  # make sure there is a port entry so single-pin nets are named
-                scope_obj.pins.setdefault(src_path, []).append(NetPin(path, pin_name))
+                for pin_spec in footprint_pinning:
+                    assert isinstance(pin_spec, str)
+                    pin_spec_split = pin_spec.split("=")
+                    assert len(pin_spec_split) == 2
+                    pin_name = pin_spec_split[0]
+                    pin_port_path = edgir.LocalPathList(pin_spec_split[1].split("."))
+
+                    src_path = path.follow(pin_port_path, block)[0]
+                    scope_obj.edges.setdefault(
+                        src_path, []
+                    )  # make sure there is a port entry so single-pin nets are named
+                    scope_obj.pins.setdefault(src_path, []).append(NetPin(path, pin_name))
 
         # for blocks with mixed scope, connections happen in both scopes, since blocks may be in either
         # this may cause inner connections to leach out into the parent scope, or

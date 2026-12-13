@@ -33,6 +33,12 @@ class BaseIoControllerWrapped(BaseIoController, ExportTappableBlock):
     In this class, pin_assigns is treated as the model's pin assigns and internally remapped.
     """
 
+    @override
+    def contents(self) -> None:
+        super().contents()
+
+        self.assign(self.io_current_draw, RangeExpr.ALL)  # this should never be used, assign a dummy error value
+
     @staticmethod
     def _remap_model_pin_assigns(
         remapping: Dict[str, str], pin_assigns: List[str]

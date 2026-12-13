@@ -11,8 +11,8 @@ class TestBundleLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.source = self.Port(TestBundleSource())
-        self.sinks = self.Port(Vector(TestBundleSink()))
+        self.source = self.Port(TestBundleSource.empty())
+        self.sinks = self.Port(Vector(TestBundleSink.empty()))
 
         self.a_net = self.connect(self.source.a, self.sinks.map_extract(lambda x: x.a), flatten=True)
         self.b_net = self.connect(self.source.b, self.sinks.map_extract(lambda x: x.b), flatten=True)

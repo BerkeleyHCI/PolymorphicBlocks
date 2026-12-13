@@ -152,6 +152,13 @@ class Er_Oled022_1(Oled, Resettable, GeneratorBlock):
             self.connect(self.device.dc, gnd_digital)  # addr, TODO support I2C addr
             self.connect(self.device.cs, gnd_digital)
             self.require(~self.spi.is_connected() & ~self.cs.is_connected() & ~self.dc.is_connected())
+            self.spi.sck.init_from(
+                DigitalSink()
+            )  # dummy to provide params, TODO possibly an explicit not-connected API
+            self.spi.mosi.init_from(DigitalSink())
+            self.spi.miso.init_from(DigitalBidir())
+            self.cs.init_from(DigitalSink())
+            self.dc.init_from(DigitalSink())
         elif self.get(self.spi.is_connected()):
             self.connect(self.device.bs1, gnd_digital)
             self.connect(self.device.bs2, gnd_digital)
@@ -164,5 +171,9 @@ class Er_Oled022_1(Oled, Resettable, GeneratorBlock):
             self.connect(self.dc, self.device.dc)
             self.require(self.dc.is_connected())
             self.require(~self.i2c.is_connected())
+            self.i2c.scl.init_from(
+                DigitalSink()
+            )  # dummy to provide params, TODO possibly an explicit not-connected API
+            self.i2c.sda.init_from(DigitalBidir())
 
         self.require(self.spi.is_connected() | self.i2c.is_connected())

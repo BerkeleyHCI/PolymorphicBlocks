@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload
-from typing_extensions import deprecated, TypeVar
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any
+from typing_extensions import deprecated, override, TypeVar
 
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
-from .Binding import InitParamBinding, ParamBinding
+from .Binding import ParamBinding, ExternallyAssignedParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
@@ -14,6 +14,7 @@ from .Core import non_library, SourceLocator
 from .ConstraintExpr import ConstraintExpr, BoolExpr, IntExpr, FloatExpr, RangeExpr, StringExpr
 from .Ports import BasePort, Port
 from .HierarchyBlock import Block, BlockPrototype
+from ..core.IdentitySet import IdentitySet
 
 
 class PackedBlockAllocate(NamedTuple):
@@ -155,18 +156,32 @@ class MultipackBlock(Block):
             PackedBlockTypes, IdentityDict[ConstraintExpr, UnpackedParamTypes]
         ]()
 
+    @override
+    def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
+        for packed_block, connects in self._packed_connects_by_packed_block.items():
+            if container_port in connects:
+                return []  # packed ports delegate their implementations
+        return super()._collect_unassigned_port_params(container_port, path)
+
     PackedPartType = TypeVar("PackedPartType", bound=Union[Block, PackedBlockArray])
 
     def PackedPart(self, tpe: PackedPartType) -> PackedPartType:
         """Adds a block type (as a concrete block instance) that can be packed into this block.
         The block is a "virtual block" that will not appear in the design tree."""
-        if isinstance(tpe, BlockPrototype):
-            tpe_cls = tpe._tpe
+        if isinstance(tpe, PackedBlockArray):
+            unpacked_tpe: Any = tpe._tpe
+        elif isinstance(tpe, (Block, BlockPrototype)):
+            unpacked_tpe = tpe
         else:
-            tpe_cls = tpe.__class__
-
-        if not issubclass(tpe_cls, (Block, PackedBlockArray)):
             raise EdgTypeError(f"PackedPart(...) param", tpe, Block)
+
+        if isinstance(unpacked_tpe, Block):
+            tpe_cls = type(unpacked_tpe)
+        elif isinstance(unpacked_tpe, BlockPrototype):
+            tpe_cls = unpacked_tpe._tpe
+        else:
+            raise ValueError("unexpected unpacked_tpe")
+
         if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
             warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
         if self._elaboration_state != BlockElaborationState.init:
@@ -202,6 +217,7 @@ class MultipackBlock(Block):
 
     @overload
     def PackedExport(self, packed_port: PackedPortType, *, optional: bool = False) -> PackedPortType: ...
+
     @overload
     def PackedExport(
         self, packed_port: PackedBlockPortArray[PackedPortType], *, optional: bool = False
@@ -265,9 +281,9 @@ class MultipackBlock(Block):
         Combines self.Parameter(...) with self.packed_assign(...), and additionally compatible with generators
         where self.Parameter(...) would error out."""
         if isinstance(packed_param, ConstraintExpr):
-            new_param = type(packed_param)()._bind(InitParamBinding(self))
+            new_param = type(packed_param)()._bind(ExternallyAssignedParamBinding(self))
         elif isinstance(packed_param, PackedBlockParamArray):
-            new_param = ArrayExpr.array_of_elt(packed_param.param)._bind(InitParamBinding(self))
+            new_param = ArrayExpr.array_of_elt(packed_param.param)._bind(ExternallyAssignedParamBinding(self))
         else:
             raise TypeError()
         self.packed_assign(new_param, packed_param)

@@ -78,27 +78,30 @@ class JlcPartsMlcc(PartsTableSelectorFootprint, JlcPartsBase, TableDeratingCapac
         if row[self.PARALLEL_COUNT] == 1:
             super()._row_generate(row)  # creates the footprint
         else:
-            TableCapacitor._row_generate(self, row)  # skips creating the footprint in PartsTableSelectorFootprint
+            TableDeratingCapacitor._row_generate(
+                self, row
+            )  # skips creating the footprint in PartsTableSelectorFootprint
+            self.assign(self.lcsc_part, "")
             self.assign(self.actual_basic_part, True)  # dummy value
             self._make_parallel_footprints(row)
 
     @override
     def _make_parallel_footprints(self, row: PartsTableRow) -> None:
         cap_model = JlcDummyCapacitor(
-            set_lcsc_part=row[self.LCSC_COL],
-            set_basic_part=row[self.BASIC_PART_COL],
-            footprint=row[self.KICAD_FOOTPRINT],
-            manufacturer=row[self.MANUFACTURER_COL],
-            part_number=row[self.PART_NUMBER_COL],
-            value=row[self.DESCRIPTION_COL],
-            capacitance=row[self.NOMINAL_CAPACITANCE],
-            voltage=self.voltage,
+            in_footprint=row[self.KICAD_FOOTPRINT],
+            in_manufacturer=row[self.MANUFACTURER_COL],
+            in_part_number=row[self.PART_NUMBER_COL],
+            in_value=row[self.DESCRIPTION_COL],
+            in_lcsc_part=row[self.LCSC_COL],
+            in_basic_part=row[self.BASIC_PART_COL],
         )
         self.c = ElementDict[JlcDummyCapacitor]()
         for i in range(row[self.PARALLEL_COUNT]):
             self.c[i] = self.Block(cap_model)
             self.connect(self.c[i].pos, self.pos)
             self.connect(self.c[i].neg, self.neg)
+
+        self.footprint("", "", {})  # no footprint, but needed to satisfy required params
 
 
 lambda: JlcPartsMlcc()  # ensure class is instantiable (non-abstract)

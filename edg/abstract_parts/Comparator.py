@@ -5,6 +5,7 @@ from typing_extensions import override
 from ..electronics_interfaces import *
 
 
+@abstract_block
 class Comparator(KiCadInstantiableBlock, Analog):
     """Abstract comparator interface, output goes high when inp > inn."""
 

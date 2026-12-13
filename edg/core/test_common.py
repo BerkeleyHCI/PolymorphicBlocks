@@ -11,8 +11,8 @@ Does not include parameters and constraints, which should be tested separately
 class TestLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.source = self.Port(TestPortSource(), optional=True)
-        self.sinks = self.Port(Vector(TestPortSink()), optional=True)
+        self.source = self.Port(TestPortSource.empty(), optional=True)
+        self.sinks = self.Port(Vector(TestPortSink.empty()), optional=True)
 
 
 class TestPortBase(Port[TestLink]):

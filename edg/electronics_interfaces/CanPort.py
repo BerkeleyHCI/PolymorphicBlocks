@@ -12,9 +12,9 @@ class CanLogicLink(Link):
 
     def __init__(self) -> None:
         super().__init__()
-        self.controller = self.Port(CanControllerPort(DigitalBidir.empty()))
-        self.transceiver = self.Port(CanTransceiverPort(DigitalBidir.empty()))
-        self.passive = self.Port(Vector(CanPassivePort(DigitalBidir.empty())), optional=True)
+        self.controller = self.Port(CanControllerPort.empty())
+        self.transceiver = self.Port(CanTransceiverPort.empty())
+        self.passive = self.Port(Vector(CanPassivePort.empty()), optional=True)
 
         # 0-1 Mbit/s are standard CANbus, 1-8 Mbit/s imply CAN-FD
         self.bitrate_limit = self.Parameter(RangeExpr())

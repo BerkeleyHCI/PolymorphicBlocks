@@ -7,6 +7,13 @@ from . import *
 from .test_elaboration_common import TestLink
 
 
+class TestBadLink(TestLink):
+    @override
+    def contents(self) -> None:
+        super().contents()
+        self.assign(self.source.range_param, RangeExpr.ALL)
+
+
 class LinkTestCase(unittest.TestCase):
     @override
     def setUp(self) -> None:
@@ -81,3 +88,7 @@ class LinkTestCase(unittest.TestCase):
         expected_constr.binary.lhs.ref.steps.add().name = "range_param"
         expected_constr.binary.rhs.ref.steps.add().name = "range_param_sink_common"
         self.assertIn(expected_constr, constraints)
+
+    def test_port_param_assignments_disallowed(self) -> None:
+        with self.assertWarns(DeprecationWarning):
+            TestBadLink()._elaborated_def_to_proto()

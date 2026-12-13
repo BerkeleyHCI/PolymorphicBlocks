@@ -25,8 +25,8 @@ class GroundLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.ref = self.Port(GroundReference(), optional=True)
-        self.gnds = self.Port(Vector(Ground()))
+        self.ref = self.Port(GroundReference.empty(), optional=True)
+        self.gnds = self.Port(Vector(Ground.empty()))
 
         self.voltage = self.Parameter(RangeExpr())
         self.voltage_limits = self.Parameter(RangeExpr())

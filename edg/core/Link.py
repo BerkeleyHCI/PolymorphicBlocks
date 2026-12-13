@@ -6,13 +6,12 @@ from typing import *
 from typing_extensions import override
 
 from .. import edgir
-from .Array import BaseVector, DerivedVector
-from .Blocks import BaseBlock, Connection, BaseBlockMeta
+from .Array import BaseVector, DerivedVector, Vector
+from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
 from .Builder import builder
-from .Core import Refable, non_library
+from .Core import non_library
 from .HdlUserExceptions import UnconnectableError
-from .IdentityDict import IdentityDict
-from .Ports import Port
+from .Ports import Port, BasePort
 
 
 class LinkMeta(BaseBlockMeta):
@@ -35,7 +34,7 @@ class LinkMeta(BaseBlockMeta):
 
 
 @non_library
-class Link(BaseBlock, metaclass=LinkMeta):
+class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
     def __init__(self) -> None:
         super().__init__()
         self.parent: Optional[Port] = None
