@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from typing import Optional, Tuple
 
 from typing_extensions import deprecated, override
@@ -226,7 +227,8 @@ class DigitalSink(HasPassivePort, DigitalBase):
             voltage_limit: RangeLike = voltage_limit_abs
         elif voltage_limit_tolerance is not None:
             voltage_limit = supply_range + RangeExpr._to_expr_type(voltage_limit_tolerance)
-        else:  # generic default
+        else:
+            warnings.warn(f"from_supply should have an explicit voltage tolerance", DeprecationWarning, stacklevel=2)
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))
 
         input_threshold: RangeLike
@@ -545,7 +547,8 @@ class DigitalBidir(HasPassivePort, DigitalBase):
             voltage_limit: RangeLike = voltage_limit_abs
         elif voltage_limit_tolerance is not None:
             voltage_limit = supply_range + RangeExpr._to_expr_type(voltage_limit_tolerance)
-        else:  # generic default
+        else:
+            warnings.warn(f"from_supply should have an explicit voltage tolerance", DeprecationWarning, stacklevel=2)
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))
 
         neg_base = GroundLink._voltage_range(neg).upper()

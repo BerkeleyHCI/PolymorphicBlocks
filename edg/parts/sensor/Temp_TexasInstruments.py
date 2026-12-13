@@ -12,7 +12,9 @@ class Hdc1080_Device(InternalSubcircuit, FootprintBlock, JlcPart):
             VoltageSink(voltage_limits=(2.7, 5.5) * Volt, current_draw=(0.1, 300) * uAmp)  # sleep to startup average
         )
 
-        dio_model = DigitalBidir.from_supply(self.gnd, self.vdd, input_threshold_factor=(0.3, 0.7))
+        dio_model = DigitalBidir.from_supply(
+            self.gnd, self.vdd, voltage_limit_abs=(-0.3, 6) * Volt, input_threshold_factor=(0.3, 0.7)
+        )
         self.i2c = self.Port(I2cTarget(dio_model, addresses=[0x40], frequency_limit=(10, 400) * kHertz))
 
     @override
@@ -62,7 +64,9 @@ class Tmp1075n_Device(InternalSubcircuit, FootprintBlock, JlcPart, GeneratorBloc
             VoltageSink(voltage_limits=(1.62, 3.6) * Volt, current_draw=(0.5, 85) * uAmp)  # shutdown to serial active
         )
 
-        dio_model = DigitalBidir.from_supply(self.gnd, self.vdd, input_threshold_factor=(0.3, 0.7))
+        dio_model = DigitalBidir.from_supply(  # more restrictive voltage limit range for TMP1075N
+            self.gnd, self.vdd, voltage_limit_abs=(-0.3, 4.0) * Volt, input_threshold_factor=(0.3, 0.7)
+        )
         self.i2c = self.Port(I2cTarget(dio_model, addresses=ArrayIntExpr(), frequency_limit=(1, 2560) * kHertz))
         self.alert = self.Port(DigitalSource.low_from_supply(self.gnd), optional=True)
 

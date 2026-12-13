@@ -128,6 +128,7 @@ class Esp32s3_Wroom_1_Device(
         adc_model = AnalogSink.from_supply(
             self.gnd,
             self.pwr,
+            voltage_limit_tolerance=(-0.3, 0.3) * Volt,  # assumed consistent with digital IO specs
             signal_limit_abs=(0, 2.9) * Volt,  # table 4-5, effective ADC range at max attenuation
             # TODO: impedance / leakage - not specified by datasheet
         )

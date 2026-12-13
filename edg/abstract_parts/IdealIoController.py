@@ -66,7 +66,9 @@ class IdealIoController(
                 aout.link().current_draw.upper().max(0),
             )
 
-        dio_model = DigitalBidir.from_supply(self.gnd, self.pwr, pullup_capable=True, pulldown_capable=True)
+        dio_model = DigitalBidir.from_supply(
+            self.gnd, self.pwr, voltage_limit_abs=RangeExpr.ALL, pullup_capable=True, pulldown_capable=True
+        )
 
         self.gpio.defined()
         for elt in self.get(self.gpio.requested()):

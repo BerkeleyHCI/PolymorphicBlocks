@@ -29,7 +29,11 @@ class Ina826_Device(InternalSubcircuit, JlcPart, FootprintBlock):
         self.inn = self.Port(analog_in_model)
         self.ref = self.Port(
             AnalogSink.from_supply(
-                self.vsn, self.vsp, signal_limit_tolerance=(0, 0) * Volt, impedance=100 * kOhm(tol=0)  # V- to V+  # typ
+                self.vsn,
+                self.vsp,
+                voltage_limit_abs=(-20, 20) * Volt,
+                signal_limit_tolerance=(0, 0) * Volt,
+                impedance=100 * kOhm(tol=0),  # V- to V+  # typ
             )
         )
         self.out = self.Port(
