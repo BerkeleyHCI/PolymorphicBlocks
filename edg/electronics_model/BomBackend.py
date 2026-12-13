@@ -71,8 +71,8 @@ class BomTransform(TransformUtil.Transform):
     @override
     def visit_block(self, context: TransformUtil.TransformContext, block: edgir.BlockTypes) -> None:
         footprint = self.design.get_value(context.path.to_tuple() + ("fp_footprint",))
-        if footprint:  # empty also means not-a-footprint
-            refdes = self.design.get_value(context.path.to_tuple() + ("fp_refdes",))
+        refdes = self.design.get_value(context.path.to_tuple() + ("fp_refdes",))
+        if footprint and refdes:  # empty also means not-a-footprint, refdesing is skipped for modeling 'subboards'
             value = self.design.get_value(context.path.to_tuple() + ("fp_value",)) or ""
             jlc_number = self.design.get_value(context.path.to_tuple() + ("lcsc_part",)) or ""
             manufacturer = self.design.get_value(context.path.to_tuple() + ("fp_mfr",)) or ""
