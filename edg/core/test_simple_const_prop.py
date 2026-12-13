@@ -53,8 +53,8 @@ class TestPortConstPropLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.a = self.Port(TestPortConstPropPort())
-        self.b = self.Port(TestPortConstPropPort())
+        self.a = self.Port(TestPortConstPropPort.empty())
+        self.b = self.Port(TestPortConstPropPort.empty())
 
         self.a_float_param = self.Parameter(FloatExpr())
         self.b_float_param = self.Parameter(FloatExpr())

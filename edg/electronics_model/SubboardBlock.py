@@ -3,6 +3,7 @@ from typing import List, Tuple, Any
 from typing_extensions import TypeVar, override
 
 from ..core import *
+from ..core.Blocks import BaseBlockDisallowedPortParamAssigns
 from ..core.Core import Refable
 from ..core.HdlUserExceptions import UnconnectableError
 from .. import edgir
@@ -78,32 +79,11 @@ class HasSubboardBlockApi(Block):
 
 
 @non_library
-class ExportTappableBlock(Block):
+class ExportTappableBlock(BaseBlockDisallowedPortParamAssigns, Block):
     """A Block that allows its ports to be used in export_tap(...) internal connections in containing Blocks.
     Its ports may also be used in connect(...) connections, if they are (structurally) parameter-less.
     This currently requires its ports to not have any assigned parameters.
     All export_tap(...) internal connections must be to ports on Blocks with this class."""
-
-    @override
-    def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
-        # unlike the base Block one, this checks that all port params are unassigned to be export-tappable
-        assigned: List[List[str]] = []
-
-        if isinstance(container_port, Port):
-            for port in container_port._ports:
-                assigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
-
-            for param in container_port._parameters:
-                if param in self._assigns or param.initializer is not None:
-                    assigned.append(path + [container_port._name_of(param)])
-        elif isinstance(container_port, Vector):
-            if container_port._elts is not None:
-                for name, elt in container_port._elts.items():
-                    assigned.extend(self._collect_unassigned_port_params(elt, path + [name]))
-        else:
-            raise ValueError(f"unsupported port type {container_port}")
-
-        return assigned
 
 
 @non_library

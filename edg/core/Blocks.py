@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 import itertools
+import warnings
 from abc import abstractmethod
 from enum import Enum
 from typing import *
@@ -705,3 +706,47 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
     def ref_to_proto(self) -> str:
         return self.__class__.__module__ + "." + self.__class__.__name__
+
+
+@non_library
+class BaseBlockDisallowedPortParamAssigns(BaseBlock):
+    """Functional mixin that disallows port param assigns as a elaboration-time check."""
+
+    @override
+    def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
+        return []
+
+    @override
+    def _populate_def_proto_block_contents(self, pb: edgir.BlockLikeTypes, ref_map: Refable.RefMapType) -> None:
+        """Populates the contents of a block proto: constraints"""
+        super()._populate_def_proto_block_contents(pb, ref_map)
+
+        assigned: List[List[str]] = []
+        for port in self._ports:
+            assigned.extend(self._collect_assigned_port_params(port, [self._name_of(port)]))
+
+        if assigned:
+            warnings.warn(
+                f"{self.__class__.__name__} (Links and ExportTappableBlock) may not have assigned port params, got {', '.join(['.'.join(path) for path in assigned])}",
+                DeprecationWarning,
+            )
+
+    def _collect_assigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
+        # unlike the base Block one, this checks that all port params are unassigned to be export-tappable
+        assigned: List[List[str]] = []
+
+        if isinstance(container_port, Port):
+            for port in container_port._ports:
+                assigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
+
+            for param in container_port._parameters:
+                if param in self._assigns or param.initializer is not None:
+                    assigned.append(path + [container_port._name_of(param)])
+        elif isinstance(container_port, Vector):
+            if container_port._elts is not None:
+                for name, elt in container_port._elts.items():
+                    assigned.extend(self._collect_unassigned_port_params(elt, path + [name]))
+        else:
+            raise ValueError(f"unsupported port type {container_port}")
+
+        return assigned

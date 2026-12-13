@@ -14,8 +14,8 @@ class TestLinkBase(Link):
 class TestLink(TestLinkBase):
     def __init__(self) -> None:
         super().__init__()
-        self.source = self.Port(TestPortSource(), optional=True)
-        self.sinks = self.Port(Vector(TestPortSink()), optional=True)
+        self.source = self.Port(TestPortSource.empty(), optional=True)
+        self.sinks = self.Port(Vector(TestPortSink.empty()), optional=True)
 
         self.float_param_sink_sum = self.Parameter(FloatExpr(self.sinks.sum(lambda p: p.float_param)))
         self.float_param_sink_range = self.Parameter(RangeExpr())
