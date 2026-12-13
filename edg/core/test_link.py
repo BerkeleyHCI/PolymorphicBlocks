@@ -8,6 +8,7 @@ from .test_elaboration_common import TestLink
 
 
 class TestBadLink(TestLink):
+    @override
     def contents(self) -> None:
         super().contents()
         self.assign(self.source.range_param, RangeExpr.ALL)
