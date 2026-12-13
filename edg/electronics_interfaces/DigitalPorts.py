@@ -31,9 +31,9 @@ class DigitalLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.sources = self.Port(Vector(DigitalSource()), optional=True)
-        self.sinks = self.Port(Vector(DigitalSink()), optional=True)
-        self.bidirs = self.Port(Vector(DigitalBidir()), optional=True)
+        self.sources = self.Port(Vector(DigitalSource.empty()), optional=True)
+        self.sinks = self.Port(Vector(DigitalSink.empty()), optional=True)
+        self.bidirs = self.Port(Vector(DigitalBidir.empty()), optional=True)
 
         self.voltage = self.Parameter(RangeExpr())
         self.voltage_limits = self.Parameter(RangeExpr())

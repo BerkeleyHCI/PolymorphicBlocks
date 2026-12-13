@@ -85,8 +85,8 @@ class TestGenerator(unittest.TestCase):
 class TestLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.source = self.Port(TestPortSource(), optional=True)
-        self.sinks = self.Port(Vector(TestPortSink()), optional=True)
+        self.source = self.Port(TestPortSource.empty(), optional=True)
+        self.sinks = self.Port(Vector(TestPortSink.empty()), optional=True)
         self.source_float = self.Parameter(FloatExpr(self.source.float_param))
         self.sinks_range = self.Parameter(RangeExpr(self.sinks.intersection(lambda x: x.range_param)))
 

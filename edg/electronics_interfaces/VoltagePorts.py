@@ -31,8 +31,8 @@ class VoltageLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.source = self.Port(VoltageSource())
-        self.sinks = self.Port(Vector(VoltageSink()))
+        self.source = self.Port(VoltageSource.empty())
+        self.sinks = self.Port(Vector(VoltageSink.empty()))
 
         self.voltage = self.Parameter(RangeExpr())
         self.voltage_limits = self.Parameter(RangeExpr())

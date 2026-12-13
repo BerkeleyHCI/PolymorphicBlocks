@@ -8,8 +8,8 @@ from .DigitalPorts import DigitalSink, DigitalSource, DigitalBidir
 class UartLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.a = self.Port(UartPort(DigitalBidir.empty()))
-        self.b = self.Port(UartPort(DigitalBidir.empty()))
+        self.a = self.Port(UartPort.empty())
+        self.b = self.Port(UartPort.empty())
 
         self.baud_limit = self.Parameter(RangeExpr())
 

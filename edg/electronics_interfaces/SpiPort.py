@@ -18,8 +18,8 @@ class SpiLink(Link):
 
     def __init__(self) -> None:
         super().__init__()
-        self.controller = self.Port(SpiController(DigitalBidir.empty()))
-        self.peripherals = self.Port(Vector(SpiPeripheral(DigitalBidir.empty())))
+        self.controller = self.Port(SpiController.empty())
+        self.peripherals = self.Port(Vector(SpiPeripheral.empty()))
 
         self.frequency_limit = self.Parameter(RangeExpr())
 

@@ -15,8 +15,8 @@ class AnalogLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.source = self.Port(AnalogSource())
-        self.sinks = self.Port(Vector(AnalogSink()))
+        self.source = self.Port(AnalogSource.empty())
+        self.sinks = self.Port(Vector(AnalogSink.empty()))
 
         self.source_impedance = self.Parameter(RangeExpr(self.source.impedance))
         self.sink_impedance = self.Parameter(RangeExpr())
