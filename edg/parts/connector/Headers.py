@@ -73,6 +73,7 @@ class PinSocket2mmPair(PassiveConnectorPair, GeneratorBlock):
         else:
             self.ext = self.Block(PinHeader2mm(self.length), external=True)
             self.int = self.Block(PinSocket2mm(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
         self.connect(self.pins, self.int.pins)
         self.export_tap(self.pins, self.ext.pins)
 
@@ -144,6 +145,7 @@ class PinSocket254Pair(PassiveConnectorPair, GeneratorBlock):
         else:
             self.ext = self.Block(PinHeader254(self.length), external=True)
             self.int = self.Block(PinSocket254(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
         self.connect(self.pins, self.int.pins)
         self.export_tap(self.pins, self.ext.pins)
 

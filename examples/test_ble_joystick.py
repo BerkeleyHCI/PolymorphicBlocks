@@ -50,6 +50,7 @@ class Fpc050SocketTabPair(PassiveConnectorPair, GeneratorBlock):
             raise ValueError(f"invalid socket")
 
         self.int = self.Block(Fpc050Tab(self.length))
+        self.assign(self.actual_length, self.int.actual_length)
 
         length = self.get(self.length)
         assert length > 0, "explicit length required"
