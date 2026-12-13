@@ -64,6 +64,7 @@ class Fpc050Pair(PassiveConnectorPair, GeneratorBlock):
             self.int = self.Block(Fpc050Bottom(self.length))
         else:
             raise ValueError(f"invalid int_contact")
+        self.assign(self.actual_length, self.int.actual_length)
 
         length = self.get(self.length)
         assert length > 0, "explicit length required"
