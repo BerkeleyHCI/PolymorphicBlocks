@@ -429,11 +429,7 @@ class Mdbt50q_1mv2(
 
 
 class Holyiot_18010_Footprint(
-    Nrf52840_Interfaces,
-    BaseIoControllerWrapped,
-    InternalSubcircuit,
-    GeneratorBlock,
-    FootprintBlock,
+    Nrf52840_Interfaces, BaseIoControllerWrapped, InternalSubcircuit, GeneratorBlock, FootprintBlock
 ):
     _PIN_REMAPPING = {  # boundary pins only, inner pins ignored
         "P1.11": "2",
