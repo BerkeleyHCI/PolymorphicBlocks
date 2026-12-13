@@ -1,3 +1,4 @@
+import warnings
 from typing import Type, Generic, ClassVar
 from typing_extensions import TypeVar, deprecated, override
 
@@ -19,59 +20,60 @@ class DefaultConnectionBlock(InternalBlock):
     pass
 
 
-OutputType = TypeVar("OutputType", covariant=True, bound=Port, default=Port)
-InputsType = TypeVar("InputsType", covariant=True, bound=Port, default=Port)
-LinkType = TypeVar("LinkType", covariant=True, bound=Link, default=Link)
-SelfType = TypeVar("SelfType", bound="BaseConnectedGenerator")
+with warnings.catch_warnings():
+    # suppress subclass deprecation warnings purely within the library
+    warnings.simplefilter("ignore", DeprecationWarning)
 
+    OutputType = TypeVar("OutputType", covariant=True, bound=Port, default=Port)
+    InputsType = TypeVar("InputsType", covariant=True, bound=Port, default=Port)
+    LinkType = TypeVar("LinkType", covariant=True, bound=Link, default=Link)
+    SelfType = TypeVar("SelfType", bound="BaseConnectedGenerator")
 
-@non_library  # this can't be instantiated
-@deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
-class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[OutputType, InputsType, LinkType]):
-    """The template actually lives here"""
+    @non_library  # this can't be instantiated
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[OutputType, InputsType, LinkType]):
+        """The template actually lives here"""
 
-    INPUTS_TYPE: ClassVar[Type[Port]]
-    OUTPUT_TYPE: ClassVar[Type[Port]]
+        INPUTS_TYPE: ClassVar[Type[Port]]
+        OUTPUT_TYPE: ClassVar[Type[Port]]
 
-    def __init__(self, in_is_connected: BoolLike = BoolExpr()) -> None:
-        """in_is_connected needs to be connected from above, since from the perspective
-        of this block, the input is always (locally) connected"""
-        super().__init__()
-        self.out = self.Port(self.OUTPUT_TYPE.empty())
-        self.in_connected = self.Port(self.INPUTS_TYPE.empty(), optional=True)
-        self.in_default = self.Port(self.INPUTS_TYPE.empty())
-        self.in_is_connected = self.ArgParameter(in_is_connected)
-        self.generator_param(self.in_is_connected)
+        def __init__(self, in_is_connected: BoolLike = BoolExpr()) -> None:
+            """in_is_connected needs to be connected from above, since from the perspective
+            of this block, the input is always (locally) connected"""
+            super().__init__()
+            self.out = self.Port(self.OUTPUT_TYPE.empty())
+            self.in_connected = self.Port(self.INPUTS_TYPE.empty(), optional=True)
+            self.in_default = self.Port(self.INPUTS_TYPE.empty())
+            self.in_is_connected = self.ArgParameter(in_is_connected)
+            self.generator_param(self.in_is_connected)
 
-    @override
-    def generate(self) -> None:
-        super().generate()
-        if self.get(self.in_is_connected):
-            self.connect(self.out, self.in_connected)
-            self.in_default.init_from(self.INPUTS_TYPE())  # create ideal port
-        else:
-            self.connect(self.out, self.in_default)
-            # no ideal port needed, this should be invalid anyways
+        @override
+        def generate(self) -> None:
+            super().generate()
+            if self.get(self.in_is_connected):
+                self.connect(self.out, self.in_connected)
+                self.in_default.init_from(self.INPUTS_TYPE())  # create ideal port
+            else:
+                self.connect(self.out, self.in_default)
+                # no ideal port needed, this should be invalid anyways
 
-    def out_with_default(
-        self: SelfType, out: Port[LinkType], in_connected: Port[LinkType], in_default: Port[LinkType]
-    ) -> SelfType:
-        # note this runs in parent scope, so in_is_connected is valid
-        parent = builder.block()
-        parent.connect(self.out, out)
-        parent.connect(self.in_connected, in_connected)
-        parent.connect(self.in_default, in_default)
-        parent.assign(self.in_is_connected, in_connected.is_connected())
-        return self
+        def out_with_default(
+            self: SelfType, out: Port[LinkType], in_connected: Port[LinkType], in_default: Port[LinkType]
+        ) -> SelfType:
+            # note this runs in parent scope, so in_is_connected is valid
+            parent = builder.block()
+            parent.connect(self.out, out)
+            parent.connect(self.in_connected, in_connected)
+            parent.connect(self.in_default, in_default)
+            parent.assign(self.in_is_connected, in_connected.is_connected())
+            return self
 
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    class VoltageSourceConnected(BaseConnectedGenerator[VoltageSource, VoltageSink, VoltageLink]):
+        OUTPUT_TYPE = VoltageSource
+        INPUTS_TYPE = VoltageSink
 
-@deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
-class VoltageSourceConnected(BaseConnectedGenerator[VoltageSource, VoltageSink, VoltageLink]):
-    OUTPUT_TYPE = VoltageSource
-    INPUTS_TYPE = VoltageSink
-
-
-@deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
-class DigitalSourceConnected(BaseConnectedGenerator[DigitalSource, DigitalSink, DigitalLink]):
-    OUTPUT_TYPE = DigitalSource
-    INPUTS_TYPE = DigitalSink
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    class DigitalSourceConnected(BaseConnectedGenerator[DigitalSource, DigitalSink, DigitalLink]):
+        OUTPUT_TYPE = DigitalSource
+        INPUTS_TYPE = DigitalSink

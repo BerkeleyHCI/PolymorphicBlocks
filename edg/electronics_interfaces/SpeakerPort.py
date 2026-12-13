@@ -8,8 +8,8 @@ from .AnalogPort import AnalogSource, AnalogSink
 class SpeakerLink(Link):
     def __init__(self) -> None:
         super().__init__()
-        self.source = self.Port(SpeakerDriverPort())
-        self.sink = self.Port(SpeakerPort())
+        self.source = self.Port(SpeakerDriverPort.empty())
+        self.sink = self.Port(SpeakerPort.empty())
 
     @override
     def contents(self) -> None:

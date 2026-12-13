@@ -486,7 +486,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         unassigned = self._collect_unassigned_params()
         if unassigned:
             warnings.warn(
-                f"{self.__class__.__name__} has unssigned params: {', '.join(['.'.join(path) for path in unassigned])}",
+                f"{self.__class__.__name__} has unassigned params: {', '.join(['.'.join(path) for path in unassigned])}",
                 DeprecationWarning,
             )
 
@@ -740,7 +740,7 @@ class BaseBlockDisallowedPortParamAssigns(BaseBlock):
 
         if isinstance(container_port, Port):
             for port in container_port._ports:
-                assigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
+                assigned.extend(self._collect_assigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
                 if param in self._assigns or param.initializer is not None:
@@ -748,7 +748,7 @@ class BaseBlockDisallowedPortParamAssigns(BaseBlock):
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
                 for name, elt in container_port._elts.items():
-                    assigned.extend(self._collect_unassigned_port_params(elt, path + [name]))
+                    assigned.extend(self._collect_assigned_port_params(elt, path + [name]))
         else:
             raise ValueError(f"unsupported port type {container_port}")
 

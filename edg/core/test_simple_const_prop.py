@@ -128,8 +128,8 @@ class TestPortConstPropBundleLink(Link):
     def __init__(self) -> None:
         super().__init__()
 
-        self.a = self.Port(TestPortConstPropBundle())
-        self.b = self.Port(TestPortConstPropBundle())
+        self.a = self.Port(TestPortConstPropBundle.empty())
+        self.b = self.Port(TestPortConstPropBundle.empty())
 
         self.elt1_link = self.connect(self.a.elt1, self.b.elt1)
         self.elt2_link = self.connect(self.a.elt2, self.b.elt2)

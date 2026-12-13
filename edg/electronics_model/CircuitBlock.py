@@ -141,18 +141,18 @@ class FootprintBlock(Block):
         else:
             self.assign(self.fp_datasheet, "")
 
-        # PNP rotation is left explicitly unassigned if not defined
+        # PNP offset and rotation is set to NaN which is ignored by the netlister
         if pnp_rot is not None:
             self.assign(self.fp_pnp_rot, pnp_rot)
         else:
-            self.assign(self.fp_pnp_rot, 0.0)
+            self.assign(self.fp_pnp_rot, float("NaN"))
 
         if pnp_offset is not None:
             self.assign(self.fp_pnp_offset_x, pnp_offset[0])
             self.assign(self.fp_pnp_offset_y, pnp_offset[1])
         else:
-            self.assign(self.fp_pnp_offset_x, 0.0)
-            self.assign(self.fp_pnp_offset_y, 0.0)
+            self.assign(self.fp_pnp_offset_x, float("NaN"))
+            self.assign(self.fp_pnp_offset_y, float("NaN"))
 
 
 @non_library
