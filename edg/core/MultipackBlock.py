@@ -147,8 +147,6 @@ class MultipackBlock(Block):
         self._packed_connects_by_packed_block = IdentityDict[
             PackedBlockTypes, IdentityDict[BasePort, PackedPortTypes]
         ]()
-        # TODO can this be deduplicated with above?
-        self._packed_connected_ports = IdentitySet[BasePort]()  # exterior ports involved in packed connections
         # packed block -> (self param -> packed param) (reverse of assign direction)
         self._packed_assigns_by_packed_block = IdentityDict[
             PackedBlockTypes, IdentityDict[ConstraintExpr, PackedParamTypes]
@@ -160,9 +158,9 @@ class MultipackBlock(Block):
 
     @override
     def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
-        if container_port in self._packed_connected_ports:
-            # packed ports delegate their implementations
-            return []
+        for packed_block, connects in self._packed_connects_by_packed_block.items():
+            if container_port in connects:
+                return []  # packed ports delegate their implementations
         return super()._collect_unassigned_port_params(container_port, path)
 
     PackedPartType = TypeVar("PackedPartType", bound=Union[Block, PackedBlockArray])
@@ -206,14 +204,12 @@ class MultipackBlock(Block):
             block_parent = packed_port._block_parent()
             assert isinstance(block_parent, Block)
             self._packed_connects_by_packed_block[block_parent][exterior_port] = packed_port
-            self._packed_connected_ports.add(exterior_port)
         elif isinstance(packed_port, PackedBlockPortArray):
             assert isinstance(exterior_port, Vector), "can only connect vector from packed port array"
             assert type(exterior_port._elt_sample) == type(
                 packed_port.port
             ), "packed_connect ports must be of the same type"
             self._packed_connects_by_packed_block[packed_port.parent][exterior_port] = packed_port
-            self._packed_connected_ports.add(exterior_port)
         else:
             raise TypeError()
 
