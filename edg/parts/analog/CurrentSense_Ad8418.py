@@ -23,7 +23,9 @@ class Ad8418a_Device(JlcPart, FootprintBlock, InternalSubcircuit):
         self.inn = self.Port(input_model)
         self.inp = self.Port(input_model)
 
-        ref_model = AnalogSink.from_supply(self.gnd, self.vs)  # not specified, surprisingly
+        ref_model = AnalogSink.from_supply(
+            self.gnd, self.vs, voltage_limit_tolerance=(0, 0) * Volt
+        )  # assumed, no specs given, surprisingly
         self.vref1 = self.Port(ref_model)
         self.vref2 = self.Port(ref_model)
 
