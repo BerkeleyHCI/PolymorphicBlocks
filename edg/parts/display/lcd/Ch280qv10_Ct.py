@@ -53,7 +53,9 @@ class Ch280qv10_Ct_Device(InternalSubcircuit, Nonstrict3v3Compatible, Block):
         self.leda3 = self.Port(Passive())
         self.leda4 = self.Port(Passive())
 
-        dio_model = DigitalBidir.from_supply(self.gnd, self.iovcc, input_threshold_factor=(0.3, 0.7))
+        dio_model = DigitalBidir.from_supply(
+            self.gnd, self.iovcc, voltage_limit_tolerance=(-0.3, 0.3) * Volt, input_threshold_factor=(0.3, 0.7)
+        )
         din_model = DigitalSink.from_bidir(dio_model)
         dout_model = DigitalSource.from_bidir(dio_model)
 
@@ -72,7 +74,9 @@ class Ch280qv10_Ct_Device(InternalSubcircuit, Nonstrict3v3Compatible, Block):
         # pin 39 TE out unused
 
         # CST026-A, https://cdn-shop.adafruit.com/product-files/1947/CST0x6_DS.pdf
-        ctp_dio_model = DigitalBidir.from_supply(self.gnd, self.iovcc, input_threshold_abs=(1.0, 1.9) * Volt)
+        ctp_dio_model = DigitalBidir.from_supply(
+            self.gnd, self.iovcc, voltage_limit_tolerance=(-0.5, 0.5) * Volt, input_threshold_abs=(1.0, 1.9) * Volt
+        )
         self.ctp_i2c = self.Port(
             I2cTarget(ctp_dio_model, addresses=[0x38], frequency_limit=(0, 400) * kHertz), optional=True
         )

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from typing import Optional, Tuple
 from typing_extensions import deprecated, override
 
@@ -168,6 +169,11 @@ class AnalogSink(HasPassivePort, AnalogBase):
         elif voltage_limit_abs is not None:
             voltage_limit = voltage_limit_abs
         else:
+            warnings.warn(
+                "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
+                DeprecationWarning,
+                stacklevel=2,
+            )
             voltage_limit = supply_range + (-0.3, 0.3)
 
         signal_limit: RangeLike

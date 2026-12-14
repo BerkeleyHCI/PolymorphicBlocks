@@ -30,7 +30,9 @@ class Waveshare_Epd_Device(InternalSubcircuit, Block):
             )
         )
 
-        dio_model = DigitalBidir.from_supply(self.vss, self.vddio, input_threshold_factor=(0.2, 0.8))
+        dio_model = DigitalBidir.from_supply(  # voltage limits assumed from typ IO specs
+            self.vss, self.vddio, voltage_limit_tolerance=(-0.3, 0.3) * Volt, input_threshold_factor=(0.2, 0.8)
+        )
         din_model = DigitalSink.from_bidir(dio_model)
 
         self.gdr = self.Port(DigitalSource.from_supply(self.vss, self.vdd))  # assumed

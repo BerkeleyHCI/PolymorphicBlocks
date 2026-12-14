@@ -76,7 +76,9 @@ class Er_Epd027_2_Device(InternalSubcircuit, Block):
         self.vgh = self.Port(VoltageSink(voltage_limits=(13, 20) * Volt))
         self.vgl = self.Port(VoltageSink(voltage_limits=(-20, -13) * Volt))
 
-        dio_model = DigitalBidir.from_supply(self.vss, self.vddio, input_threshold_factor=(0.2, 0.8))
+        dio_model = DigitalBidir.from_supply(  # voltage_limit tolerance assumed; no specs given
+            self.vss, self.vddio, voltage_limit_tolerance=(-0.3, 0.3) * Volt, input_threshold_factor=(0.2, 0.8)
+        )
         din_model = DigitalSink.from_bidir(dio_model)
         self.bs = self.Port(din_model)
         self.busy = self.Port(din_model, optional=True)

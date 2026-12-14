@@ -192,7 +192,8 @@ However, instead of using `auto_adapt`, we can instead define `conversions` on a
 +                           current_draw=(0.3 + 0.2, 1400 + 100)*uAmp),
 +                         'gnd': Ground(),
 +                         'dout': DigitalSource.from_supply(self.gnd, self.pwr),
-+                         'sck': DigitalSink.from_supply(self.gnd, self.pwr),
++                         # voltage_limit_tolerance assumed; specs not given
++                         'sck': DigitalSink.from_supply(self.gnd, self.pwr, voltage_limit_tolerance=(-0.3, 0.3) * Volt),
 +                       })
 ```
 

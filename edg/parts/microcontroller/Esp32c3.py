@@ -146,6 +146,7 @@ class Esp32c3_Device(
         adc_model = AnalogSink.from_supply(
             self.gnd,
             self.vdda,  # assumed
+            voltage_limit_tolerance=(-0.3, 0.3) * Volt,  # assumed consistent with digital IO specs
             signal_limit_abs=(0, 2.5) * Volt,  # table 15, effective ADC range
             # TODO: impedance / leakage - not specified by datasheet
         )

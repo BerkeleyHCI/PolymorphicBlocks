@@ -14,11 +14,17 @@ class Bh1750_Device(InternalSubcircuit, FootprintBlock, JlcPart):
                 current_draw=(0.01 * uAmp, 190 * uAmp),  # typ powerdown to max supply current
             )
         )
+
+        # voltage limits from "cautions on use", "input terminals"
         self.dvi = self.Port(
-            DigitalSink.from_supply(self.gnd, self.vcc, input_threshold_abs=(0.4, 0.4) * Volt)
+            DigitalSink.from_supply(
+                self.gnd, self.vcc, voltage_limit_tolerance=(0, 0) * Volt, input_threshold_abs=(0.4, 0.4) * Volt
+            )
         )  # reset pin
 
-        dio_model = DigitalBidir.from_supply(self.gnd, self.vcc, input_threshold_factor=(0.3, 0.7))
+        dio_model = DigitalBidir.from_supply(
+            self.gnd, self.vcc, voltage_limit_tolerance=(0, 0) * Volt, input_threshold_factor=(0.3, 0.7)
+        )
         self.i2c = self.Port(I2cTarget(dio_model, addresses=[0x23], frequency_limit=(0, 400) * kHertz))
 
     @override

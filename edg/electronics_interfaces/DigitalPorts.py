@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import warnings
 from typing import Optional, Tuple
 
 from typing_extensions import deprecated, override
@@ -226,7 +227,12 @@ class DigitalSink(HasPassivePort, DigitalBase):
             voltage_limit: RangeLike = voltage_limit_abs
         elif voltage_limit_tolerance is not None:
             voltage_limit = supply_range + RangeExpr._to_expr_type(voltage_limit_tolerance)
-        else:  # generic default
+        else:
+            warnings.warn(
+                "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
+                DeprecationWarning,
+                stacklevel=2,
+            )
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))
 
         input_threshold: RangeLike
@@ -527,11 +533,11 @@ class DigitalBidir(HasPassivePort, DigitalBase):
     def from_supply(
         neg: Port[GroundLink],
         pos: Port[VoltageLink],
+        *,
         voltage_limit_abs: Optional[RangeLike] = None,
         voltage_limit_tolerance: Optional[RangeLike] = None,
         current_draw: RangeLike = RangeExpr.ZERO,
         current_limits: RangeLike = RangeExpr.ALL,
-        *,
         input_threshold_factor: Optional[RangeLike] = None,
         input_threshold_abs: Optional[RangeLike] = None,
         output_threshold_factor: Optional[RangeLike] = None,
@@ -545,7 +551,12 @@ class DigitalBidir(HasPassivePort, DigitalBase):
             voltage_limit: RangeLike = voltage_limit_abs
         elif voltage_limit_tolerance is not None:
             voltage_limit = supply_range + RangeExpr._to_expr_type(voltage_limit_tolerance)
-        else:  # generic default
+        else:
+            warnings.warn(
+                "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
+                DeprecationWarning,
+                stacklevel=2,
+            )
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))
 
         neg_base = GroundLink._voltage_range(neg).upper()

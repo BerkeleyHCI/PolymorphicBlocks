@@ -16,7 +16,13 @@ class L293dd_Device(InternalSubcircuit, FootprintBlock):
         )
         self.gnd = self.Port(Ground())
 
-        din_model = DigitalSink.from_supply(self.gnd, self.vss, input_threshold_abs=(1.5, 2.3))
+        # input up to 7v or Vss, whichever is lower
+        din_voltage_limit = (
+            VoltageLink._supply_voltage_range(self.gnd, self.vss).hull((-0.3, 0) * Volt).intersect((-0.3, 7) * Volt)
+        )
+        din_model = DigitalSink.from_supply(
+            self.gnd, self.vss, voltage_limit_abs=din_voltage_limit, input_threshold_abs=(1.5, 2.3)
+        )
 
         self.en1 = self.Port(din_model, optional=True)
         self.en2 = self.Port(din_model, optional=True)
