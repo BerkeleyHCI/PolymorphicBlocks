@@ -20,8 +20,8 @@ class Ina826_Device(InternalSubcircuit, JlcPart, FootprintBlock):
         analog_in_model = AnalogSink.from_supply(
             self.vsn,
             self.vsp,
-            voltage_limit_tolerance=(-2, 40)
-            * Volt,  # Vs- - 40 to Vs+ + 40, but down to Vs- - 2 without clamping input res
+            voltage_limit_tolerance=(-40, 40) * Volt,
+            # note, potential output polarity flip possible below V- - 2v, but inputs tolerant up to V- - 40/ V+ + 40
             signal_limit_bound=(0 * Volt, -1 * Volt),
             impedance=2000 * MOhm(tol=0),  # 20 GOhm typ differential
         )
