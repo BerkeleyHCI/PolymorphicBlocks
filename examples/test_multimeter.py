@@ -5,7 +5,6 @@ from typing import Dict
 from typing_extensions import override
 
 from edg import *
-from edg.core.HdlUserExceptions import ObsoletePartWarning
 from .util import run_test_board
 
 

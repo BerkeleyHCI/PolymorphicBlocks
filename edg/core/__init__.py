@@ -33,3 +33,5 @@ from .BufferSerializer import BufferDeserializer, BufferSerializer
 from .ScalaCompilerInterface import ScalaCompiler, CompiledDesign, CompilerCheckError
 from .Refinements import Refinements, ParamValue
 from .CompiledDesignExport import CompiledDesignExportTransform
+
+from .HdlUserExceptions import ObsoletePartWarning

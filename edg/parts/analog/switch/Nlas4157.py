@@ -1,7 +1,6 @@
 from typing_extensions import deprecated, override
 
 from ....circuits import *
-from ....core.HdlUserExceptions import ObsoletePartWarning
 from ....vendor_parts.jlc.JlcPart import JlcPart
 
 
