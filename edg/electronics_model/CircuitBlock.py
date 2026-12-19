@@ -198,7 +198,7 @@ class NetBaseBlock(BaseBlock):
 
 with warnings.catch_warnings():
     # suppress subclass deprecation warnings purely within the library
-    warnings.simplefilter("ignore", DeprecationWarning)
+    warnings.simplefilter("ignore", FutureWarning)
 
     @abstract_block
     @deprecated("use compositional Passive and connect nets instead of inheriting", stacklevel=2)

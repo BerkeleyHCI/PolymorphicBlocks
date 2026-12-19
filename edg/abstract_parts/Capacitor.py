@@ -224,8 +224,8 @@ class TableCapacitor(PartsTableSelector, Capacitor):
     def _row_filter_derated_voltage(self) -> Range:
         if not math.isnan(self.get(self.voltage_rating_derating)):
             warnings.warn(
-                f"voltage_rating_derating is deprecated and should be replaced with voltage_margin which has inverted semantics",
-                DeprecationWarning,
+                f"voltage_rating_derating replaced with voltage_margin which has inverted semantics",
+                FutureWarning,
             )
             # 2.0 must be sync'd up with the default value
             assert self.get(self.voltage_margin) == 2.0, "cannot use both voltage_rating_derating and voltage_margin"

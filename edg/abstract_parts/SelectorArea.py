@@ -53,7 +53,7 @@ class PartsTableAreaSelector(PartsTableFootprintFilter, SelectorArea):
     def generate(self) -> None:
         super().generate()
         if self.get(self.footprint_area) != Range.all():
-            warnings.warn(f"footprint_area replaced with filter_area", DeprecationWarning)
+            warnings.warn(f"footprint_area replaced with filter_area", FutureWarning)
 
     @cached_property  # avoid recomputing for every row
     def _row_filter_area(self) -> Range:

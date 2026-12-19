@@ -90,5 +90,5 @@ class LinkTestCase(unittest.TestCase):
         self.assertIn(expected_constr, constraints)
 
     def test_port_param_assignments_disallowed(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             TestBadLink()._elaborated_def_to_proto()

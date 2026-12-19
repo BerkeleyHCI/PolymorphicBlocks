@@ -230,7 +230,7 @@ class DigitalSink(HasPassivePort, DigitalBase):
         else:
             warnings.warn(
                 "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))
@@ -554,7 +554,7 @@ class DigitalBidir(HasPassivePort, DigitalBase):
         else:
             warnings.warn(
                 "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             voltage_limit = supply_range + RangeExpr._to_expr_type((-0.3, 0.3))

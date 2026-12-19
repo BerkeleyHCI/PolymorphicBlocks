@@ -22,7 +22,7 @@ def deprecated_param_remap(*params: Tuple[Union[int, str], str]) -> Callable[[Ca
                 if isinstance(old_param, int) and old_param < len(args):
                     warnings.warn(
                         f"Positional argument {old_param} (0-based, including self) is deprecated and replaced with {new_param}",
-                        DeprecationWarning,
+                        FutureWarning,
                         stacklevel=2,
                     )
                     if new_param in kwargs:
@@ -34,7 +34,7 @@ def deprecated_param_remap(*params: Tuple[Union[int, str], str]) -> Callable[[Ca
                 elif isinstance(old_param, str) and old_param in kwargs:
                     warnings.warn(
                         f"{old_param} is deprecated and replaced with {new_param}",
-                        DeprecationWarning,
+                        FutureWarning,
                         stacklevel=2,
                     )
                     if new_param in kwargs:

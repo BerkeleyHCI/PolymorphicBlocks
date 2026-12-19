@@ -171,7 +171,7 @@ class AnalogSink(HasPassivePort, AnalogBase):
         else:
             warnings.warn(
                 "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             voltage_limit = supply_range + (-0.3, 0.3)

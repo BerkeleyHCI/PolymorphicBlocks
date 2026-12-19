@@ -31,7 +31,7 @@ def compile_board(
         elif isinstance(target_dir, tuple):
             warnings.warn(
                 "(target_dir, target_name) tuple is deprecated, use direct target path",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             target_dir = target_dir[0]

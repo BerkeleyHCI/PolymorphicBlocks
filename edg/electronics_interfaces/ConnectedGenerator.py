@@ -22,7 +22,7 @@ class DefaultConnectionBlock(InternalBlock):
 
 with warnings.catch_warnings():
     # suppress subclass deprecation warnings purely within the library
-    warnings.simplefilter("ignore", DeprecationWarning)
+    warnings.simplefilter("ignore", FutureWarning)
 
     OutputType = TypeVar("OutputType", covariant=True, bound=Port, default=Port)
     InputsType = TypeVar("InputsType", covariant=True, bound=Port, default=Port)

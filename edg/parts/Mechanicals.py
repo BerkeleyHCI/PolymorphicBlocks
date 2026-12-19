@@ -37,7 +37,7 @@ class MountingHole(Mechanical, FootprintBlock):
 
 with warnings.catch_warnings():
     # suppress subclass deprecation warnings purely within the library
-    warnings.simplefilter("ignore", DeprecationWarning)
+    warnings.simplefilter("ignore", FutureWarning)
 
     @deprecated("non-circuit footprints should be added in layout as non-schematic items", stacklevel=2)
     class MountingHole_NoPad_M2_5(MountingHole):
