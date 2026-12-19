@@ -87,7 +87,7 @@ class ProtectionZenerDiode(Protection):
 
 
 @deprecated(
-    "use AnalogClampResistor, which should be cheaper and cause less signal distortion; this is an uncommon topology",
+    "use AnalogClampResistor, which should be cheaper and cause less signal distortion, this does not compose well and will be removed",
     stacklevel=2,
     category=FutureWarning,
 )

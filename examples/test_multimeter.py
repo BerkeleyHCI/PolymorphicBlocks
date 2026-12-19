@@ -5,6 +5,7 @@ from typing import Dict
 from typing_extensions import override
 
 from edg import *
+from edg.core.HdlUserExceptions import ObsoletePartWarning
 from .util import run_test_board
 
 
@@ -428,5 +429,5 @@ class Multimeter(JlcBoardTop):
 class MultimeterTestCase(unittest.TestCase):
     def test_design(self) -> None:
         with warnings.catch_warnings():
-            warnings.simplefilter("ignore", DeprecationWarning)  # obsolete part warning
+            warnings.simplefilter("ignore", ObsoletePartWarning)
             run_test_board(Multimeter)
