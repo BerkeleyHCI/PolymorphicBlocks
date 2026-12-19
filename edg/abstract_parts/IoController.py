@@ -49,7 +49,9 @@ class BaseIoController(PinMappable, Block):
         ]
 
     @cached_property
-    @deprecated("can is now a mixin, use .with_mixin(IoControllerCan()).can instead", stacklevel=2)
+    @deprecated(
+        "can is now a mixin, use .with_mixin(IoControllerCan()).can instead", stacklevel=2, category=FutureWarning
+    )
     def can(self) -> Vector[CanControllerPort]:
         # automatically materialize some mixins on abstract classes, only if this is IoController
         if self.__class__ is IoController:
@@ -67,7 +69,7 @@ class BaseIoController(PinMappable, Block):
         else:
             raise NotImplementedError(f"unknown port type {io_port}")
 
-    @deprecated("use _export_ios_inner")
+    @deprecated("use _export_ios_inner", category=FutureWarning)
     def _export_ios_from(self, inner: "BaseIoController", excludes: List[BasePort] = []) -> None:
         """Exports all the IO ports from an inner BaseIoController to this block's IO ports.
         Optional exclude list, for example if a more complex connection is needed."""

@@ -9,7 +9,7 @@ class Range:
     """
 
     @staticmethod
-    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)")
+    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)", category=FutureWarning)
     def cancel_multiply(input_side: "Range", output_side: "Range") -> "Range":
         """IMPORTANT - this has REVERSED arguments of shrink_multiply!"""
         return output_side.shrink_multiply(input_side)

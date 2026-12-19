@@ -163,7 +163,7 @@ class DigitalLink(Link):
         )
 
     @property
-    @deprecated(f"renamed to current_draw")
+    @deprecated(f"renamed to current_draw", category=FutureWarning)
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -458,7 +458,7 @@ class DigitalSource(HasPassivePort, DigitalBase):
         return self._convert(DigitalSourceAdapterVoltageSource())
 
     @property
-    @deprecated(f"renamed to voltage")
+    @deprecated(f"renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
@@ -633,14 +633,14 @@ class DigitalBidir(HasPassivePort, DigitalBase):
         return self._convert(DigitalSourceAdapterVoltageSource())
 
     @property
-    @deprecated(f"renamed to voltage")
+    @deprecated(f"renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
 
 class DigitalSingleSourceFake:
     @staticmethod
-    @deprecated("renamed to DigitalSource.sink_from_supply")
+    @deprecated("renamed to DigitalSource.sink_from_supply", category=FutureWarning)
     def low_from_supply(neg: Port[GroundLink], is_pulldown: bool = False) -> DigitalSource:
         if not is_pulldown:
             return DigitalSource.low_from_supply(neg)
@@ -648,7 +648,7 @@ class DigitalSingleSourceFake:
             return DigitalSource.pulldown_from_supply(neg)
 
     @staticmethod
-    @deprecated("renamed to DigitalSource.source_from_supply")
+    @deprecated("renamed to DigitalSource.source_from_supply", category=FutureWarning)
     def high_from_supply(pos: Port[VoltageLink], is_pullup: bool = False) -> DigitalSource:
         if not is_pullup:
             return DigitalSource.high_from_supply(pos)

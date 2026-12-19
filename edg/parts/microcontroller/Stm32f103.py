@@ -328,6 +328,6 @@ class Stm32f103(
         )
 
 
-@deprecated("use Stm32f103", stacklevel=2)
+@deprecated("use Stm32f103", stacklevel=2, category=FutureWarning)
 class Stm32f103_48(Stm32f103):
     pass

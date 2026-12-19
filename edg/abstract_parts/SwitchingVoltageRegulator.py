@@ -9,7 +9,7 @@ from .Resettable import Resettable
 @abstract_block
 class SwitchingVoltageRegulator(VoltageRegulator):
     @staticmethod
-    @deprecated("ripple calculation moved into the power-path block itself")
+    @deprecated("ripple calculation moved into the power-path block itself", category=FutureWarning)
     def _calculate_ripple(
         output_current: RangeLike, ripple_ratio: RangeLike, *, rated_current: Optional[FloatLike] = None
     ) -> RangeExpr:

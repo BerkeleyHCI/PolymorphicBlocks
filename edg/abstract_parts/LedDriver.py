@@ -4,7 +4,7 @@ from typing_extensions import deprecated
 from ..abstract_parts import *
 
 
-@deprecated("LedDriver is not a stabilized API, use the concrete block directly", stacklevel=2)
+@deprecated("LedDriver is not a stabilized API, use the concrete block directly", stacklevel=2, category=FutureWarning)
 @abstract_block
 class LedDriver(PowerConditioner, Interface):
     """Abstract current-regulated high-power LED driver.
@@ -22,7 +22,7 @@ class LedDriver(PowerConditioner, Interface):
         self.max_current = self.ArgParameter(max_current)
 
 
-@deprecated("ripple should be an internal parameter", stacklevel=2)
+@deprecated("ripple should be an internal parameter", stacklevel=2, category=FutureWarning)
 class LedDriverSwitchingConverter(BlockInterfaceMixin[LedDriver]):
     """LED driver mixin indicating that the LED driver is a switching converter and with a peak-peak ripple limit."""
 
@@ -31,7 +31,7 @@ class LedDriverSwitchingConverter(BlockInterfaceMixin[LedDriver]):
         self.ripple_limit = self.ArgParameter(ripple_limit)
 
 
-@deprecated("LedDriver is not a stabilized API, use the concrete block directly", stacklevel=2)
+@deprecated("LedDriver is not a stabilized API, use the concrete block directly", stacklevel=2, category=FutureWarning)
 class LedDriverPwm(BlockInterfaceMixin[LedDriver]):
     """LED driver mixin with PWM input for dimming control."""
 

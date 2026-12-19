@@ -98,7 +98,7 @@ class LipoConnector(Connector, Battery):
         self.assign(self.actual_capacity, (500, 600) * mAmp)  # arbitrary
 
     @property
-    @deprecated(f"chg is deprecated, use sink-capable (bidirectional) pwr")
+    @deprecated(f"chg is deprecated, use sink-capable (bidirectional) pwr", category=FutureWarning)
     def chg(self) -> VoltageSource:
         return self.pwr
 

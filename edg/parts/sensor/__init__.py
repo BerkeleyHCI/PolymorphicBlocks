@@ -23,16 +23,16 @@ from typing_extensions import deprecated as __deprecated  # not to be exported
 from ...abstract_parts import DeprecatedBlock
 
 
-@__deprecated("renamed to Vl53l0x", stacklevel=2)
+@__deprecated("renamed to Vl53l0x", stacklevel=2, category=FutureWarning)
 class Vl53l0xApplication(Vl53l0x, DeprecatedBlock):
     pass
 
 
-@__deprecated("renamed to Lsm6ds3trc", stacklevel=2)
+@__deprecated("renamed to Lsm6ds3trc", stacklevel=2, category=FutureWarning)
 class Imu_Lsm6ds3trc(Lsm6ds3trc, DeprecatedBlock):
     pass
 
 
-@__deprecated("renamed to Qmc5883l", stacklevel=2)
+@__deprecated("renamed to Qmc5883l", stacklevel=2, category=FutureWarning)
 class Mag_Qmc5883l(Qmc5883l, DeprecatedBlock):
     pass

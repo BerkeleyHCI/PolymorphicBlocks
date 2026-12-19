@@ -77,12 +77,12 @@ class DiodePowerMerge(PowerConditioner, GeneratorBlock):
             self.connect(self.pwr_out.net, diode.cathode)
 
     @property
-    @deprecated(f"replaced with pwr_ins.request(...)")
+    @deprecated(f"replaced with pwr_ins.request(...)", category=FutureWarning)
     def pwr_in1(self) -> VoltageSink:
         return self.pwr_ins.request("1")
 
     @property
-    @deprecated(f"replaced with pwr_ins.request(...)")
+    @deprecated(f"replaced with pwr_ins.request(...)", category=FutureWarning)
     def pwr_in2(self) -> VoltageSink:
         return self.pwr_ins.request("2")
 
@@ -292,12 +292,12 @@ class PmosChargerReverseProtection(PowerConditioner, KiCadSchematicBlock, Block)
         )
 
     @property
-    @deprecated(f"chg_in is deprecated, use sink-capable (bidirectional) pwr_out")
+    @deprecated(f"chg_in is deprecated, use sink-capable (bidirectional) pwr_out", category=FutureWarning)
     def chg_in(self) -> VoltageSource:
         return self.pwr_out
 
     @property
-    @deprecated(f"chg_out is deprecated, use source-capable (bidirectional) pwr_in")
+    @deprecated(f"chg_out is deprecated, use source-capable (bidirectional) pwr_in", category=FutureWarning)
     def chg_out(self) -> VoltageSink:
         return self.pwr_in
 

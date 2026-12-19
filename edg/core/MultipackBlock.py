@@ -73,7 +73,7 @@ class PackedBlockArray(Generic[PackedBlockElement]):
         clone._elt_sample = self._tpe._bind(parent)
         return clone
 
-    @deprecated("renamed to request(...)")
+    @deprecated("renamed to request(...)", category=FutureWarning)
     def allocate(self, suggested_name: Optional[str] = None) -> PackedBlockAllocate:
         return self.request(suggested_name)
 

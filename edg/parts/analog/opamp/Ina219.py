@@ -112,11 +112,11 @@ class Ina219(CurrentSensor, GeneratorBlock):
             self.connect(self.Rs.sense_out, self.ic.in_pos)
 
     @property
-    @deprecated(f"replaced with sense_pwr_in")
+    @deprecated(f"replaced with sense_pwr_in", category=FutureWarning)
     def sense_pos(self) -> VoltageSink:
         return self.sense_pwr_in
 
     @property
-    @deprecated(f"replaced with sense_pwr_out")
+    @deprecated(f"replaced with sense_pwr_out", category=FutureWarning)
     def sense_neg(self) -> VoltageSource:
         return self.sense_pwr_out

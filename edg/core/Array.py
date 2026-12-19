@@ -241,7 +241,7 @@ class Vector(BaseVector, Generic[VectorType]):
         self._elts[suggested_name] = tpe._bind(self)
         return self._elts[suggested_name]
 
-    @deprecated("renamed to request")
+    @deprecated("renamed to request", category=FutureWarning)
     def allocate(self, suggested_name: Optional[str] = None) -> VectorType:
         return self.request(suggested_name)
 
@@ -264,7 +264,7 @@ class Vector(BaseVector, Generic[VectorType]):
         self._requests.append((suggested_name, allocated))
         return allocated
 
-    @deprecated("renamed to request_vector")
+    @deprecated("renamed to request_vector", category=FutureWarning)
     def allocate_vector(self, suggested_name: Optional[str] = None) -> Vector[VectorType]:
         return self.request_vector(suggested_name)
 
@@ -294,7 +294,7 @@ class Vector(BaseVector, Generic[VectorType]):
     def length(self) -> IntExpr:
         return self._length
 
-    @deprecated("renamed to requested")
+    @deprecated("renamed to requested", category=FutureWarning)
     def allocated(self) -> ArrayStringExpr:
         return self.requested()
 

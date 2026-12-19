@@ -46,11 +46,11 @@ class Builder:
             raise EdgContextError("no block context")
         return current_block
 
-    @deprecated("use asserting block() instead")
+    @deprecated("use asserting block() instead", category=FutureWarning)
     def get_enclosing_block(self) -> Optional[BaseBlock]:
         return self._current_block()
 
-    @deprecated("use block() instead, context frames can only be blocks now")
+    @deprecated("use block() instead, context frames can only be blocks now", category=FutureWarning)
     def get_curr_context(self) -> Optional[BaseBlock]:
         return self._current_block()
 

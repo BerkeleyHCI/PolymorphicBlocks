@@ -46,6 +46,6 @@ class CrystalDriver(Port[CrystalLink]):
         self.frequency_limits = self.Parameter(RangeExpr(frequency_limits))
 
     @property
-    @deprecated("renamed to voltage")
+    @deprecated("renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
