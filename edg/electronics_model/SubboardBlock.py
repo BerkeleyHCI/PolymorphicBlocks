@@ -50,7 +50,7 @@ class HasSubboardBlockApi(Block):
             warnings.warn(
                 f"export_tap internal_port should be a port of an ExportTappableBlock, "
                 "refactor the containing Block to inherit and conform to ExportTappableBlock",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
         self._export_taps.append((exterior_port, internal_port))

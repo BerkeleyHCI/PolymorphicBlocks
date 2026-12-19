@@ -7,7 +7,7 @@ from .VoltagePorts import VoltageSource, VoltageSink, VoltageLink
 from .DigitalPorts import DigitalSource, DigitalSink, DigitalLink
 
 
-@deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+@deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2, category=FutureWarning)
 @abstract_block  # really this is just a category
 class DefaultConnectionBlock(InternalBlock):
     """A utility block that takes in an input port that may be connected
@@ -22,7 +22,7 @@ class DefaultConnectionBlock(InternalBlock):
 
 with warnings.catch_warnings():
     # suppress subclass deprecation warnings purely within the library
-    warnings.simplefilter("ignore", DeprecationWarning)
+    warnings.simplefilter("ignore", FutureWarning)
 
     OutputType = TypeVar("OutputType", covariant=True, bound=Port, default=Port)
     InputsType = TypeVar("InputsType", covariant=True, bound=Port, default=Port)
@@ -30,7 +30,7 @@ with warnings.catch_warnings():
     SelfType = TypeVar("SelfType", bound="BaseConnectedGenerator")
 
     @non_library  # this can't be instantiated
-    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2, category=FutureWarning)
     class BaseConnectedGenerator(DefaultConnectionBlock, GeneratorBlock, Generic[OutputType, InputsType, LinkType]):
         """The template actually lives here"""
 
@@ -68,12 +68,12 @@ with warnings.catch_warnings():
             parent.assign(self.in_is_connected, in_connected.is_connected())
             return self
 
-    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2, category=FutureWarning)
     class VoltageSourceConnected(BaseConnectedGenerator[VoltageSource, VoltageSink, VoltageLink]):
         OUTPUT_TYPE = VoltageSource
         INPUTS_TYPE = VoltageSink
 
-    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2)
+    @deprecated("use generators and self.get(_.is_connected()) instead", stacklevel=2, category=FutureWarning)
     class DigitalSourceConnected(BaseConnectedGenerator[DigitalSource, DigitalSink, DigitalLink]):
         OUTPUT_TYPE = DigitalSource
         INPUTS_TYPE = DigitalSink

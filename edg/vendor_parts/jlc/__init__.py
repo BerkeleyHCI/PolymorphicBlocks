@@ -25,6 +25,6 @@ from typing_extensions import deprecated as __deprecated  # not to be exported
 from ...abstract_parts import DeprecatedBlock
 
 
-@__deprecated("renamed to Sg8101", stacklevel=2)
+@__deprecated("renamed to Sg8101", stacklevel=2, category=FutureWarning)
 class JlcOscillator(Sg8101, DeprecatedBlock):
     pass

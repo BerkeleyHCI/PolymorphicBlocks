@@ -102,12 +102,12 @@ class VoltageLink(Link):
         )
 
     @property
-    @deprecated(f"renamed to current_draw")
+    @deprecated(f"renamed to current_draw", category=FutureWarning)
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
     @property
-    @deprecated(f"renamed to reverse_current_draw")
+    @deprecated(f"renamed to reverse_current_draw", category=FutureWarning)
     def reverse_current_drawn(self) -> RangeExpr:
         return self.reverse_current_draw
 
@@ -242,7 +242,7 @@ class VoltageSink(HasPassivePort, VoltageBase):
         self.reverse_current_limits: RangeExpr = self.Parameter(RangeExpr(reverse_current_limits))
 
     @property
-    @deprecated(f"renamed to reverse_voltage")
+    @deprecated(f"renamed to reverse_voltage", category=FutureWarning)
     def reverse_voltage_out(self) -> RangeExpr:
         return self.reverse_voltage
 
@@ -313,7 +313,7 @@ class VoltageSource(HasPassivePort, VoltageBase):
         self.reverse_current_draw: RangeExpr = self.Parameter(RangeExpr(reverse_current_draw))
 
     @property
-    @deprecated(f"renamed to voltage")
+    @deprecated(f"renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 

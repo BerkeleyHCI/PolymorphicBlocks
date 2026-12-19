@@ -138,12 +138,12 @@ class GroundReference(HasPassivePort, Port[GroundLink]):
         self.voltage = self.Parameter(RangeExpr(voltage))
 
     @property
-    @deprecated("renamed to voltage")
+    @deprecated("renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
 
-@deprecated("use Ground() or GroundReference(...), Ground is no longer directioned")
+@deprecated("use Ground() or GroundReference(...), Ground is no longer directioned", category=FutureWarning)
 def GroundSource(*args: Any, **kwargs: Any) -> Ground:
     return Ground()
 

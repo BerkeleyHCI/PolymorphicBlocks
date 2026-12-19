@@ -31,7 +31,7 @@ def compile_board(
         elif isinstance(target_dir, tuple):
             warnings.warn(
                 "(target_dir, target_name) tuple is deprecated, use direct target path",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             target_dir = target_dir[0]
@@ -109,7 +109,7 @@ def compile_board(
     return compiled
 
 
-@deprecated("use compile_board with no target_dir, defaults to design file directory")
+@deprecated("use compile_board with no target_dir, defaults to design file directory", category=FutureWarning)
 def compile_board_inplace(design: Type[Block], generate: bool = True) -> CompiledDesign:
     """Compiles a board and writes the results in a sub-directory
     where the module containing the top-level is located"""

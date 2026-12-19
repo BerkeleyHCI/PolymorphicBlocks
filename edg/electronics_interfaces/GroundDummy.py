@@ -11,6 +11,6 @@ class DummyGround(BaseDummyBlock[GroundLink]):
         self.io: Ground = self.Port(Ground(), [Common, InOut])
 
     @property
-    @deprecated(f"renamed to io, as consistent with other dummy blocks")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks", category=FutureWarning)
     def gnd(self) -> Ground:
         return self.io

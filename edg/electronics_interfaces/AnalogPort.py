@@ -66,7 +66,7 @@ class AnalogLink(Link):
         self.require(self.current_limits.contains(self.current_draw), "overcurrent")
 
     @property
-    @deprecated(f"renamed to current_draw")
+    @deprecated(f"renamed to current_draw", category=FutureWarning)
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -171,7 +171,7 @@ class AnalogSink(HasPassivePort, AnalogBase):
         else:
             warnings.warn(
                 "from_supply should specify explicit voltage_limit_abs or voltage_limit_tolerance",
-                DeprecationWarning,
+                FutureWarning,
                 stacklevel=2,
             )
             voltage_limit = supply_range + (-0.3, 0.3)
@@ -278,11 +278,11 @@ class AnalogSource(HasPassivePort, AnalogBase):
         self.impedance = self.Parameter(RangeExpr(impedance))
 
     @property
-    @deprecated(f"renamed to voltage")
+    @deprecated(f"renamed to voltage", category=FutureWarning)
     def voltage_out(self) -> RangeExpr:
         return self.voltage
 
     @property
-    @deprecated(f"renamed to signal")
+    @deprecated(f"renamed to signal", category=FutureWarning)
     def signal_out(self) -> RangeExpr:
         return self.signal

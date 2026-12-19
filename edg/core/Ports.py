@@ -336,6 +336,6 @@ class Port(BasePort, Generic[PortLinkType]):
 
 
 @non_library
-@deprecated("Bundle functionality merged into Port, use Port instead", stacklevel=2)
+@deprecated("Bundle functionality merged into Port, use Port instead", stacklevel=2, category=FutureWarning)
 class Bundle(Port[PortLinkType], Generic[PortLinkType]):
     SelfType = TypeVar("SelfType", bound="Bundle")

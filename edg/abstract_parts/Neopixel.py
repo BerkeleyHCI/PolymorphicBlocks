@@ -16,6 +16,6 @@ class Neopixel(Light, Block):
         self.dout = self.Port(DigitalSource.empty(), optional=True)
 
     @property
-    @deprecated(f"renamed to pwr")
+    @deprecated(f"renamed to pwr", category=FutureWarning)
     def vdd(self) -> VoltageSink:
         return self.pwr

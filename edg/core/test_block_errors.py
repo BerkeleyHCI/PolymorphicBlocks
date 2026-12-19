@@ -143,7 +143,7 @@ class MissingParamTestCase(unittest.TestCase):
             self.param = self.Parameter(IntExpr())  # value never defined
 
     def test_missing_param(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamBlock()._elaborated_def_to_proto()
 
     class OverassignParamBlock(Block):
@@ -178,7 +178,7 @@ class MissingParamTestCase(unittest.TestCase):
             self.param = self.Parameter(IntExpr())
 
     def test_missing_param_inner(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamInnerBlock(0)._elaborated_def_to_proto()
 
     class MissingParamContainerBlock(Block):
@@ -189,7 +189,7 @@ class MissingParamTestCase(unittest.TestCase):
             self.inner = self.Block(HasParamInnerBlock(IntExpr()))
 
     def test_missing_param_container(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamContainerBlock()._elaborated_def_to_proto()
 
     class MissingParamPortBlock(Block):
@@ -198,7 +198,7 @@ class MissingParamTestCase(unittest.TestCase):
             self.port = self.Port(HasParamPort(IntExpr()))
 
     def test_missing_param_port(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamPortBlock()._elaborated_def_to_proto()
 
     class MissingParamVectorBlock(Block):
@@ -210,7 +210,7 @@ class MissingParamTestCase(unittest.TestCase):
             self.port.defined()
 
     def test_missing_param_vector(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamVectorBlock()._elaborated_def_to_proto()
 
     class MissingParamLink(Link):
@@ -220,5 +220,5 @@ class MissingParamTestCase(unittest.TestCase):
             self.param = self.Parameter(IntExpr())
 
     def test_missing_param_link(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             self.MissingParamLink()._elaborated_def_to_proto()

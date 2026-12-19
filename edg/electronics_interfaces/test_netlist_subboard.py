@@ -184,5 +184,5 @@ class NetlistSubboardTestCase(unittest.TestCase):
         self.assertEqual(len(inner_net.nets), 2)  # ensure empty nets pruned
 
     def test_bad_subboard_def(self) -> None:
-        with self.assertWarns(DeprecationWarning):
+        with self.assertWarns(FutureWarning):
             BadSubboardExterior()._elaborated_def_to_proto()

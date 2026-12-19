@@ -30,12 +30,12 @@ class DummyVoltageSource(BaseDummyBlock[VoltageLink]):
         self.reverse_voltage = self.Parameter(RangeExpr(self.io.link().reverse_voltage))
 
     @property
-    @deprecated(f"renamed to io, as consistent with other dummy blocks")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks", category=FutureWarning)
     def pwr(self) -> VoltageSource:
         return self.io
 
     @property
-    @deprecated(f"renamed to current_draw")
+    @deprecated(f"renamed to current_draw", category=FutureWarning)
     def current_drawn(self) -> RangeExpr:
         return self.current_draw
 
@@ -65,6 +65,6 @@ class DummyVoltageSink(BaseDummyBlock[VoltageLink]):
         self.current_limits = self.Parameter(RangeExpr(self.io.link().current_limits))
 
     @property
-    @deprecated(f"renamed to io, as consistent with other dummy blocks")
+    @deprecated(f"renamed to io, as consistent with other dummy blocks", category=FutureWarning)
     def pwr(self) -> VoltageSink:
         return self.io

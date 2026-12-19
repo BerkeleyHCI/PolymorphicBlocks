@@ -40,8 +40,8 @@ if TYPE_CHECKING:
 
 def init_in_parent(fn: Any) -> Any:
     warnings.warn(
-        f"in {fn}, @init_in_parent is no longer needed, the annotation can be removed without replacement",
-        DeprecationWarning,
+        f"in {fn}, @init_in_parent is no longer needed, the annotation should be removed (without replacement)",
+        FutureWarning,
         stacklevel=2,
     )
 
@@ -49,8 +49,8 @@ def init_in_parent(fn: Any) -> Any:
     def wrapped(self: Block, *args: Any, **kwargs: Any) -> Any:
         # in concept, the outer deprecation should fire, but it doesn't consistently, so this is added for redundancy
         warnings.warn(
-            f"in {fn}, @init_in_parent is no longer needed, the annotation can be removed without replacement",
-            DeprecationWarning,
+            f"in {fn}, @init_in_parent is no longer needed, the annotation should be removed (without replacement)",
+            FutureWarning,
         )
         return fn(self, *args, **kwargs)
 

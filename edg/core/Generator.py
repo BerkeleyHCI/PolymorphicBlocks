@@ -67,7 +67,8 @@ class GeneratorBlock(Block):
         fn_args: Tuple[ConstraintExpr, ...]  # params to unpack for the generator function
 
     @deprecated(
-        "generator(...) is deprecated, implement self.generate() instead using self.get(...), self.generator_param(...)"
+        "generator(...) is deprecated, implement self.generate() instead using self.get(...), self.generator_param(...)",
+        category=FutureWarning,
     )
     def generator(self, fn: Callable[..., None], *reqs: Any) -> None:
         """

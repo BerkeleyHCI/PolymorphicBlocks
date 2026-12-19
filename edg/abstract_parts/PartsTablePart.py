@@ -128,7 +128,7 @@ class PartsTableFootprintFilter(PartsTableSelector, SelectorFootprint):
     def generate(self) -> None:
         super().generate()
         if self.get(self.footprint_spec):
-            warnings.warn(f"footprint_spec replaced with filter_footprints taking an array", DeprecationWarning)
+            warnings.warn(f"footprint_spec replaced with filter_footprints taking an array", FutureWarning)
 
     @cached_property  # avoid recomputing for every row
     def _row_filter_filter_footprints(self) -> List[str]:

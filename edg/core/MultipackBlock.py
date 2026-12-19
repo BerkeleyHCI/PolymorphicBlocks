@@ -65,7 +65,7 @@ class PackedBlockArray(Generic[PackedBlockElement]):
         else:
             tpe_cls = tpe.__class__
         if not tpe_cls.is_abstract():
-            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
+            warnings.warn(f"PackedPart should use the abstract part directly", FutureWarning, stacklevel=2)
 
     def _bind(self, parent: Block) -> PackedBlockArray[PackedBlockElement]:
         clone = PackedBlockArray(self._tpe)
@@ -73,7 +73,7 @@ class PackedBlockArray(Generic[PackedBlockElement]):
         clone._elt_sample = self._tpe._bind(parent)
         return clone
 
-    @deprecated("renamed to request(...)")
+    @deprecated("renamed to request(...)", category=FutureWarning)
     def allocate(self, suggested_name: Optional[str] = None) -> PackedBlockAllocate:
         return self.request(suggested_name)
 
@@ -183,7 +183,7 @@ class MultipackBlock(Block):
             raise ValueError("unexpected unpacked_tpe")
 
         if issubclass(tpe_cls, Block) and not tpe_cls.is_abstract():
-            warnings.warn(f"PackedPart should use the abstract part directly", DeprecationWarning, stacklevel=2)
+            warnings.warn(f"PackedPart should use the abstract part directly", FutureWarning, stacklevel=2)
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(type(self), "can only define multipack in init")
 

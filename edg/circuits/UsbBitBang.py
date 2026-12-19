@@ -10,7 +10,7 @@ class UsbBitBang(BitBangAdapter, Block):
     TODO: a more formal analysis of tolerances"""
 
     @staticmethod
-    @deprecated("insert a DigitalBidirSeriesResistor")
+    @deprecated("replace with a DigitalBidirSeriesResistor instantiation", category=FutureWarning)
     def digital_external_from_link(link_port: DigitalBidir) -> DigitalBidir:
         """Creates a DigitalBidir model that is the external-facing port that exports from
         an internal-facing (link-side) port. The internal-facing port should be ideal.

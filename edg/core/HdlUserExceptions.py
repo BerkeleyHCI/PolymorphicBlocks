@@ -71,3 +71,7 @@ class OverassignParameterError(EdslUserError):
             f"{type(block).__name__} parameter {block._name_of(param, debug=True)} has conflicting assignment (assigned multiple times)",
             "remove an assignment",
         )
+
+
+class ObsoletePartWarning(UserWarning):
+    pass

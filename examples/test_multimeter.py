@@ -1,4 +1,5 @@
 import unittest
+import warnings
 from typing import Dict
 
 from typing_extensions import override
@@ -426,4 +427,6 @@ class Multimeter(JlcBoardTop):
 
 class MultimeterTestCase(unittest.TestCase):
     def test_design(self) -> None:
-        run_test_board(Multimeter)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ObsoletePartWarning)
+            run_test_board(Multimeter)

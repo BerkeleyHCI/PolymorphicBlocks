@@ -439,7 +439,7 @@ class RangeExpr(NumLikeExpr[Range, Union[RangeLike, FloatLike, IntExpr]]):
         return Range(pb.range.minimum.floating.val, pb.range.maximum.floating.val)
 
     @classmethod
-    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)")
+    @deprecated("cancel_multiply is deprecated, use shrink_multiply (with reversed arguments)", category=FutureWarning)
     def cancel_multiply(cls, input_side: RangeLike, output_side: RangeLike) -> RangeExpr:
         return RangeExpr._to_expr_type(output_side).shrink_multiply(input_side)
 
