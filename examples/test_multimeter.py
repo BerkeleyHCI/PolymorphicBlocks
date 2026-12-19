@@ -426,4 +426,6 @@ class Multimeter(JlcBoardTop):
 
 class MultimeterTestCase(unittest.TestCase):
     def test_design(self) -> None:
-        run_test_board(Multimeter)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)  # obsolete part warning
+            run_test_board(Multimeter)

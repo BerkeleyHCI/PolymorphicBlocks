@@ -250,4 +250,6 @@ class RobotDriver(JlcBoardTop):
 
 class RobotDriverTestCase(unittest.TestCase):
     def test_design(self) -> None:
-        run_test_board(RobotDriver)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)  # obsolete part warning
+            run_test_board(RobotDriver)
