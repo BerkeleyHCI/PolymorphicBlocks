@@ -135,6 +135,12 @@ class HasParamPort(Port[HasParamLink]):
         self.param = self.Parameter(IntExpr(param))
 
 
+class HasParamPortBlock(Block):
+    def __init__(self) -> None:
+        super().__init__()
+        self.source = self.Port(HasParamPort(0))
+
+
 class MissingParamTestCase(unittest.TestCase):
 
     class MissingParamBlock(Block):
@@ -192,6 +198,18 @@ class MissingParamTestCase(unittest.TestCase):
         with self.assertWarns(FutureWarning):
             self.MissingParamContainerBlock()._elaborated_def_to_proto()
 
+    class OverassignParamContainerBlock(Block):
+        """This block contains a child that defines an arg-param but does not define an output parameter value."""
+
+        def __init__(self) -> None:
+            super().__init__()
+            self.inner = self.Block(HasParamInnerBlock(0))
+            self.assign(self.inner.in_param, 2)
+
+    def test_overassign_param_container(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignParamContainerBlock()._elaborated_def_to_proto()
+
     class MissingParamPortBlock(Block):
         def __init__(self) -> None:
             super().__init__()
@@ -200,6 +218,28 @@ class MissingParamTestCase(unittest.TestCase):
     def test_missing_param_port(self) -> None:
         with self.assertWarns(FutureWarning):
             self.MissingParamPortBlock()._elaborated_def_to_proto()
+
+    class OverassignParamPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort(0))
+            self.assign(self.port.param, 2)  # direct overassign
+
+    def test_overassign_param_port(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignParamPortBlock()._elaborated_def_to_proto()
+
+    class OverassignConnectedParamPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort.empty())
+            self.inner = self.Block(HasParamPortBlock())
+            self.connect(self.port, self.inner.source)
+            self.assign(self.port.param, 2)
+
+    def test_overassign_connected_param_port(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignConnectedParamPortBlock()._elaborated_def_to_proto()
 
     class MissingParamVectorBlock(Block):
         def __init__(self) -> None:
