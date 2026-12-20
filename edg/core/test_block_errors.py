@@ -6,6 +6,7 @@ from typing_extensions import override
 from . import *
 from .HdlUserExceptions import *
 from .test_common import TestPortSource, TestBlockSource, TestBlockSink
+from .. import ExportTappableBlock
 
 
 class BadLinkTestCase(unittest.TestCase):
@@ -141,6 +142,12 @@ class HasParamPortBlock(Block):
         self.source = self.Port(HasParamPort(0))
 
 
+class ExportTappableHasParamPortBlock(ExportTappableBlock):
+    def __init__(self) -> None:
+        super().__init__()
+        self.source = self.Port(HasParamPort.empty())
+
+
 class ParamAssignmentsTestCase(unittest.TestCase):
 
     class MissingParamBlock(Block):
@@ -262,3 +269,14 @@ class ParamAssignmentsTestCase(unittest.TestCase):
     def test_missing_param_link(self) -> None:
         with self.assertWarns(FutureWarning):
             self.MissingParamLink()._elaborated_def_to_proto()
+
+    class MissingParamExportTapPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort.empty())
+            self.inner = self.Block(ExportTappableHasParamPortBlock())
+            self.connect(self.port, self.inner.source)
+
+    def test_missing_param_port_export_tap(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.MissingParamExportTapPortBlock()._elaborated_def_to_proto()
