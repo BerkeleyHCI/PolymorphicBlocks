@@ -118,7 +118,7 @@ class NamespaceManager:
         name = self._base_names.get(item, None)
         if isinstance(name, str):
             return name
-        elif isinstance(name, FunctionType):
+        elif callable(name):
             name = name()
             assert isinstance(name, str)
             self._base_names.update(item, name)

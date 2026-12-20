@@ -91,7 +91,7 @@ class BadNamingTestCase(unittest.TestCase):
     def test_unnamed_param(self) -> None:
         with self.assertRaises(ElementNamingError) as exc:
             self.UnnamedParamBlock()._elaborated_def_to_proto()
-        self.assertIn("87", str(exc.exception))
+        self.assertIn("88", str(exc.exception))  # line number
 
     class DuplicateNameBlock(Block):
         def __init__(self) -> None:

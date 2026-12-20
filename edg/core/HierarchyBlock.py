@@ -485,21 +485,6 @@ class Block(BaseBlock, metaclass=BlockMeta):
             else:
                 raise ValueError("unknown connect type")
 
-        # generate block initializers
-        for block in self._blocks:
-            all_block_params = {block._name_of(param): param for param in block._parameters}
-            for mixin in block._mixins:
-                all_block_params.update({mixin._name_of(param): param for param in mixin._parameters})
-            for block_param_name, block_param in all_block_params.items():
-                if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
-                    param_typed_value = block_param._to_expr_type(block_param.binding.value)
-                    AssignBinding.populate_assign_proto(
-                        edgir.add_pair(pb.constraints, f"(init){self._name_of(block)}.{block_param_name}"),
-                        block_param,
-                        param_typed_value,
-                        ref_map,
-                    )
-
     @override
     def _collect_unassigned_params(self) -> List[List[str]]:
         unassigned = super()._collect_unassigned_params()
@@ -782,6 +767,22 @@ class Block(BaseBlock, metaclass=BlockMeta):
         elt = tpe._bind(self)
         self._blocks.append(elt)
         self._namer.add_expected(elt, SourceLocator.from_caller())
+
+        # generate initializers as assigns
+        all_block_params = {elt._name_of(param): param for param in elt._parameters}
+        for mixin in elt._mixins:
+            all_block_params.update({mixin._name_of(param): param for param in mixin._parameters})
+        for block_param_name, block_param in all_block_params.items():
+            if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
+                param_typed_value = block_param._to_expr_type(block_param.binding.value)
+                assign = self.assign(block_param, param_typed_value)
+                # partial captures current value of block_param_name
+                self._namer.add_name(
+                    assign,
+                    functools.partial(
+                        lambda this_param_name: f"(init){self._name_of(elt)}.{this_param_name}", block_param_name
+                    ),
+                )
 
         return elt
 
