@@ -141,7 +141,7 @@ class HasParamPortBlock(Block):
         self.source = self.Port(HasParamPort(0))
 
 
-class MissingParamTestCase(unittest.TestCase):
+class ParamAssignmentsTestCase(unittest.TestCase):
 
     class MissingParamBlock(Block):
         def __init__(self) -> None:
