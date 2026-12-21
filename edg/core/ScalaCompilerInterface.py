@@ -9,10 +9,7 @@ import jdk
 from .. import edgir
 from .. import edgrpc
 from .BufferSerializer import BufferSerializer, BufferDeserializer
-from .Core import builder
 from .HierarchyBlock import Block
-from .DesignTop import DesignTop
-from .Refinements import Refinements
 
 
 class CompilerCheckError(BaseException):

@@ -121,6 +121,13 @@ class BasePort(HasMetadata, NamingContainer, metaclass=InitializerContextMeta):
         Parameters without initializers are skipped."""
         raise NotImplementedError
 
+    @abstractmethod
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        """Returns all contained parameters recursively.
+        Parameters are always returned in the same order, _recursive_parameter on two objects of the
+        same type returns the same order of parameters."""
+        raise NotImplementedError
+
 
 PortLinkType = TypeVar("PortLinkType", bound="Link", covariant=True, default="Link")  # TODO: this breaks w/ selftypes
 
@@ -184,24 +191,17 @@ class Port(BasePort, Generic[PortLinkType]):
         assert block_parent is not None
         self._cloned_from(other)
 
-        param_mapping = IdentityDict[
-            ConstraintExpr, ConstraintExpr
-        ]()  # map initializer (non-bound) params to my params
+        self_params = self._recursive_parameters()
+        other_params = other._recursive_parameters()
+        assert len(self_params) == len(other_params)
+        param_mapping = IdentityDict(
+            [(other_param, self_param) for self_param, other_param in zip(self_params, other_params)]
+        )
 
-        def walk_params(self_port: Port, other_port: Port) -> None:
-            assert len(other_port._ports) == len(self_port._ports)
-            for self_param, other_param in zip(self_port._parameters, other_port._parameters):
-                assert type(other_param) is type(self_param)
-                param_mapping[other_param] = self_param
-            assert len(other_port._ports) == len(self_port._ports)
-            for self_subport, other_subport in zip(self_port._ports, other_port._ports):
-                assert type(other_subport) is type(self_subport)
-                walk_params(self_subport, other_subport)
-
-        walk_params(self, other)
-
-        for param, path, initializer in other._get_initializers([]):
-            block_parent._assign_initializer(param_mapping[param], initializer, self, path)
+        for other_param in other_params:
+            if other_param.initializer is not None:
+                self_param = param_mapping[other_param]
+                block_parent._assign_initializer(self_param, other_param.initializer, self_param, [])
 
     def _bridge(self) -> Optional[PortBridge]:
         """Creates a (unbound) bridge and returns it."""
@@ -293,6 +293,14 @@ class Port(BasePort, Generic[PortLinkType]):
         ]
         for port in self._ports:
             initializers.extend(port._get_initializers(path_prefix + [self._name_of(port)]))
+        return initializers
+
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        initializers: List[ConstraintExpr] = []
+        for port in self._ports:
+            initializers.extend(port._recursive_parameters())
+        initializers.extend(self._parameters)
         return initializers
 
     def _with_elt_initializers(self: SelfType, replace_elts: dict[str, "Port"]) -> SelfType:

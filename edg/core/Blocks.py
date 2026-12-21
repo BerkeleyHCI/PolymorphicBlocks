@@ -11,12 +11,12 @@ from typing_extensions import override
 
 from .. import edgir
 from .Array import BaseVector, Vector
-from .Binding import AssignBinding, NameBinding, InitParamBinding, ExternallyAssignedParamBinding
+from .Binding import AssignBinding, NameBinding, ExternallyAssignedParamBinding
 from .ConstraintExpr import ConstraintExpr, BoolExpr, ParamBinding, AssignExpr, StringExpr, BoolLike
+from .Builder import builder
 from .Core import (
     Refable,
     HasMetadata,
-    builder,
     non_library,
     EltPropertiesBase,
     SourceLocator,

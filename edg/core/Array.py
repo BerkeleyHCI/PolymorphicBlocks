@@ -112,6 +112,10 @@ class DerivedVector(BaseVector, Generic[VectorType]):
     def _get_initializers(self, path_prefix: List[str]) -> List[Tuple[ConstraintExpr, List[str], ConstraintExpr]]:
         raise RuntimeError()  # should never happen
 
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        raise RuntimeError()  # should never happen
+
 
 # An 'elastic' array of ports type, with unspecified length at declaration time, and length
 # determined by connections in the parent block.
@@ -204,6 +208,13 @@ class Vector(BaseVector, Generic[VectorType]):
             return list(
                 itertools.chain(*[elt._get_initializers(path_prefix + [name]) for (name, elt) in self._elts.items()])
             )
+        else:
+            return []
+
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        if self._elts is not None:
+            return list(itertools.chain(*[elt._recursive_parameters() for (_, elt) in self._elts.items()]))
         else:
             return []
 
