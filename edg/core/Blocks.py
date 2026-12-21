@@ -648,8 +648,9 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         if doc is not None:
             self._port_docs[elt] = doc
 
-        for param, path, initializer in elt._get_initializers([]):
-            self._assign_initializer(param, initializer, elt, path)
+        for param in elt._recursive_params():
+            if param.initializer is not None:
+                self._assign_initializer(param, param.initializer, param, [])
 
         return elt
 
