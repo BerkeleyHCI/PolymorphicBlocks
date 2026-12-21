@@ -646,7 +646,23 @@ class Block(BaseBlock, metaclass=BlockMeta):
 
     @override
     def connect(self, *connects: Union[BasePort, Connection], flatten: bool = False) -> Connection:
+        from ..electronics_model.SubboardBlock import ExportTappableBlock
+
         assert not flatten, "flatten only allowed in links"
+        for connect in connects:
+            if isinstance(connect, BasePort):
+                block_parent = connect._block_parent()
+                if (
+                    block_parent is not self
+                    and isinstance(block_parent, ExportTappableBlock)
+                    and connect._recursive_parameters()
+                ):
+                    warnings.warn(
+                        "ExportTappableBlock ports with parameters may not be part of connect",
+                        FutureWarning,
+                        stacklevel=2,
+                    )
+
         return super().connect(*connects, flatten=flatten)
 
     CastableType = TypeVar("CastableType")
