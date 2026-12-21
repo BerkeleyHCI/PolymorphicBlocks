@@ -663,7 +663,17 @@ class Block(BaseBlock, metaclass=BlockMeta):
                         stacklevel=2,
                     )
 
-        return super().connect(*connects, flatten=flatten)
+        connection = super().connect(*connects, flatten=flatten)
+
+        # note, only Blocks connects propagate parameters outwards
+        for connect in connects:
+            if isinstance(connect, BasePort) and connect._block_parent() is self:
+                for param in connect._recursive_parameters():
+                    if param in self._assigns:
+                        raise OverassignParameterError(self, param)
+                    self._assigns[param] = connect
+
+        return connection
 
     CastableType = TypeVar("CastableType")
     from .ConstraintExpr import BoolLike, BoolExpr, FloatLike, FloatExpr, RangeLike, RangeExpr

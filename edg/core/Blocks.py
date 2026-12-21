@@ -112,17 +112,8 @@ class Connection:
         if len(self.ports) == 1:
             if not (self.flatten and isinstance(port0, BaseVector)):  # flatten can result in multiple connections
                 return  # single element connection, can be a naming operation
-        elif len(self.ports) == 2:
-            is_export = self._is_export()
-            if is_export:
-                ext_port, int_port = is_export
-                initializers = ext_port._get_initializers([])
-                if initializers:
-                    raise UnconnectableError(
-                        f"Connected boundary port {self.parent._path_name_of(ext_port, debug=True)} may not have initializers, "
-                        f"got {', '.join(['.'.join(path) + '=' + str(value) for _, path, value in initializers])}"
-                    )
-                return  # is an export, not a connection
+        elif len(self.ports) == 2 and self._is_export():
+            return  # is an export, not a connection
 
         # otherwise, is a link-mediated connection
         if self.link_instance is None:  # if link not yet defined, create using the first port as authoritative
