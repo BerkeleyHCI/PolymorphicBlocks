@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import functools
 import itertools
 from abc import abstractmethod
 from functools import cached_property
@@ -244,15 +243,7 @@ class Vector(BaseVector, Generic[VectorType]):
 
         # generate initializers as assigns
         for param, path, initializer in elt._get_initializers([]):
-            assign = block_parent.assign(param, initializer)
-            # partial captures current value of path
-            block_parent._namer.add_name(
-                assign,
-                functools.partial(
-                    lambda this_param_path: f"(init){block_parent._name_of(self)}.{suggested_name}.{this_param_path}",
-                    ".".join(path),
-                ),
-            )
+            block_parent._assign_initializer(param, initializer, self, [suggested_name] + path)
 
         return self._elts[suggested_name]
 

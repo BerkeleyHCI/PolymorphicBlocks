@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import functools
 import inspect
 import itertools
 import warnings
@@ -609,6 +608,18 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         return constraint
 
+    def _assign_initializer(
+        self,
+        target: ConstraintExpr[ConstrType, Any],
+        value: Union[ConstraintExpr[ConstrType, Any], ConstrType],
+        naming_elt: Union[BaseBlock, BasePort, ConstraintExpr],
+        naming_postfix: List[str],
+    ) -> None:
+        """Adds an initializer assignment statement for the target parameter.
+        Generates lazy naming from elt and postfix."""
+        assign = self.assign(target, value)
+        self._namer.add_name(assign, lambda: f"(init){'.'.join(self._path_of(naming_elt) + naming_postfix)}")
+
     T = TypeVar("T", bound=BasePort)
 
     def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
@@ -637,17 +648,8 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         if doc is not None:
             self._port_docs[elt] = doc
 
-        # generate initializers as assigns
         for param, path, initializer in elt._get_initializers([]):
-            assign = self.assign(param, initializer)
-            # partial captures current value of path
-            self._namer.add_name(
-                assign,
-                functools.partial(
-                    lambda this_param_path: f"(init){self._name_of(elt)}.{this_param_path}",
-                    ".".join(path),
-                ),
-            )
+            self._assign_initializer(param, initializer, elt, path)
 
         return elt
 
@@ -668,8 +670,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         self._parameters.append(elt)
         self._namer.add_expected(elt, SourceLocator.from_caller())
         if elt.initializer is not None:
-            assign = self.assign(elt, elt.initializer)
-            self._namer.add_name(assign, lambda: f"(init){self._name_of(elt)}")
+            self._assign_initializer(elt, elt.initializer, elt, [])
 
         if doc is not None:
             self._param_docs[elt] = doc

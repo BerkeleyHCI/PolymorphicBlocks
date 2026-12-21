@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import functools
 from abc import abstractmethod
 from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List, ClassVar
@@ -201,17 +200,8 @@ class Port(BasePort, Generic[PortLinkType]):
 
         walk_params(self, other)
 
-        # generate initializers as assigns
         for param, path, initializer in other._get_initializers([]):
-            assign = block_parent.assign(param_mapping[param], initializer)
-            # partial captures current value of path
-            block_parent._namer.add_name(
-                assign,
-                functools.partial(
-                    lambda this_param_path: f"(init){block_parent._path_name_of(self)}.{this_param_path}",
-                    ".".join(path),
-                ),
-            )
+            block_parent._assign_initializer(param_mapping[param], initializer, self, path)
 
     def _bridge(self) -> Optional[PortBridge]:
         """Creates a (unbound) bridge and returns it."""

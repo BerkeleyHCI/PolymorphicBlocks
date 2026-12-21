@@ -282,6 +282,8 @@ class NamingContainer:
         If debug is false, raises an error for unassigned names."""
         if elt is self:
             return []
+        elif elt in self._namer:
+            return [self._namer.name(elt, debug=debug)]
         else:
             assert elt._parent is not None, "can't get path / name for non-bound element"
             return self._path_of(elt._parent, debug=debug) + [elt._parent._name_of(elt, debug=debug)]

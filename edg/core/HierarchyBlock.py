@@ -555,14 +555,8 @@ class Block(BaseBlock, metaclass=BlockMeta):
         for block_param in elt._parameters:
             if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
                 assert isinstance(self._parent, Block)
-                assign = self._parent.assign(block_param, block_param.binding.value)
-                # partial captures current value of block_param_name
-                self._parent._namer.add_name(
-                    assign,
-                    functools.partial(
-                        lambda this_param_name: f"(init){self._parent._name_of(elt)}.{this_param_name}",  # type: ignore[union-attr]
-                        elt._name_of(block_param),
-                    ),
+                self._parent._assign_initializer(
+                    block_param, block_param.binding.value, elt, [elt._name_of(block_param)]
                 )
 
         return elt
@@ -784,15 +778,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
         # generate initializers as assigns
         for block_param in elt._parameters:
             if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
-                assign = self.assign(block_param, block_param.binding.value)
-                # partial captures current value of block_param_name
-                self._namer.add_name(
-                    assign,
-                    functools.partial(
-                        lambda this_param_name: f"(init){self._name_of(elt)}.{this_param_name}",
-                        elt._name_of(block_param),
-                    ),
-                )
+                self._assign_initializer(block_param, block_param.binding.value, elt, [elt._name_of(block_param)])
 
         return elt
 
