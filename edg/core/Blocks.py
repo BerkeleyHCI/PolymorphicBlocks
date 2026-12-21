@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import inspect
 import itertools
 import warnings
@@ -426,16 +427,6 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         named_metadata = {self._name_of(metadata): metadata for metadata in self._metadata}
         self._populate_metadata(pb.meta, named_metadata, ref_map)
 
-    def _populate_def_proto_port_init(self, pb: edgir.BlockLikeTypes, ref_map: Refable.RefMapType) -> None:
-        for port in self._ports:
-            for param, path, initializer in port._get_initializers([self._name_of(port)]):
-                AssignBinding.populate_assign_proto(
-                    edgir.add_pair(pb.constraints, f"(init){'.'.join(path)}"),
-                    param,
-                    param._to_expr_type(initializer),
-                    ref_map,
-                )
-
     def _collect_unassigned_params(self) -> List[List[str]]:
         """Walks through all params and checks that they have been assigned.
         TODO: return List[ConstraintExpr] when param names can be resolved."""
@@ -645,6 +636,18 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         if doc is not None:
             self._port_docs[elt] = doc
+
+        # generate initializers as assigns
+        for param, path, initializer in elt._get_initializers([]):
+            assign = self.assign(param, initializer)
+            # partial captures current value of path
+            self._namer.add_name(
+                assign,
+                functools.partial(
+                    lambda this_param_path: f"(init){self._name_of(elt)}.{this_param_path}",
+                    ".".join(path),
+                ),
+            )
 
         return elt
 

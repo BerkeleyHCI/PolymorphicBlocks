@@ -517,7 +517,6 @@ class Block(BaseBlock, metaclass=BlockMeta):
         # TODO integrate with a non-link populate_def_proto_block...
         pb.prerefine_class.target.name = self._get_def_name()
         self._populate_def_proto_block_base(pb)
-        self._populate_def_proto_port_init(pb, ref_map)
 
         self._populate_def_proto_hierarchy(pb, ref_map)
         self._populate_def_proto_block_contents(pb, ref_map)
