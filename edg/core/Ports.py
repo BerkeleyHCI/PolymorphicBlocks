@@ -200,7 +200,7 @@ class Port(BasePort, Generic[PortLinkType]):
         for other_param in other_params:
             if other_param.initializer is not None:
                 self_param = param_mapping[other_param]
-                block_parent._assign_initializer(self_param, other_param.initializer, self_param, [])
+                block_parent._assign_initializer(self_param, other_param.initializer)
 
     def _bridge(self) -> Optional[PortBridge]:
         """Creates a (unbound) bridge and returns it."""

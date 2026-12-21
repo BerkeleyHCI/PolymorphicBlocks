@@ -254,7 +254,7 @@ class Vector(BaseVector, Generic[VectorType]):
 
         for param in elt._recursive_parameters():
             if param.initializer is not None:
-                block_parent._assign_initializer(param, param.initializer, param, [])
+                block_parent._assign_initializer(param, param.initializer)
 
         return self._elts[suggested_name]
 

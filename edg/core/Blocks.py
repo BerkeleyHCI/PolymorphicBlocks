@@ -595,16 +595,12 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         return constraint
 
     def _assign_initializer(
-        self,
-        target: ConstraintExpr[ConstrType, Any],
-        value: Union[ConstraintExpr[ConstrType, Any], ConstrType],
-        naming_elt: Union[BaseBlock, BasePort, ConstraintExpr],
-        naming_postfix: List[str],
+        self, target: ConstraintExpr[ConstrType, Any], value: Union[ConstraintExpr[ConstrType, Any], ConstrType]
     ) -> None:
         """Adds an initializer assignment statement for the target parameter.
         Generates lazy naming from elt and postfix."""
         assign = self.assign(target, value)
-        self._namer.add_name(assign, lambda: f"(init){'.'.join(self._path_of(naming_elt) + naming_postfix)}")
+        self._namer.add_name(assign, lambda: f"(init){'.'.join(self._path_of(target))}")
 
     T = TypeVar("T", bound=BasePort)
 
@@ -636,7 +632,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         for param in elt._recursive_parameters():
             if param.initializer is not None:
-                self._assign_initializer(param, param.initializer, param, [])
+                self._assign_initializer(param, param.initializer)
 
         return elt
 
@@ -657,7 +653,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         self._parameters.append(elt)
         self._namer.add_expected(elt, SourceLocator.from_caller())
         if elt.initializer is not None:
-            self._assign_initializer(elt, elt.initializer, elt, [])
+            self._assign_initializer(elt, elt.initializer)
 
         if doc is not None:
             self._param_docs[elt] = doc

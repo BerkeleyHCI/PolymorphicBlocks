@@ -552,12 +552,10 @@ class Block(BaseBlock, metaclass=BlockMeta):
         self._mixins.append(elt)
 
         # generate initializers as assigns
+        assert isinstance(self._parent, Block)
         for block_param in elt._parameters:
             if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
-                assert isinstance(self._parent, Block)
-                self._parent._assign_initializer(
-                    block_param, block_param.binding.value, elt, [elt._name_of(block_param)]
-                )
+                self._parent._assign_initializer(block_param, block_param.binding.value)
 
         return elt
 
@@ -807,7 +805,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
         # generate initializers as assigns
         for block_param in elt._parameters:
             if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
-                self._assign_initializer(block_param, block_param.binding.value, elt, [elt._name_of(block_param)])
+                self._assign_initializer(block_param, block_param.binding.value)
 
         return elt
 
