@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import itertools
 from abc import abstractmethod
 from functools import cached_property
@@ -226,7 +227,8 @@ class Vector(BaseVector, Generic[VectorType]):
         Can only be called from the block defining this port (where this is a boundary port),
         and this port must be bound."""
         assert self._is_bound(), "not bound, can't create array elements"
-        assert builder.block() is self._block_parent(), "can only create elts in block parent of array"
+        block_parent = self._block_parent()
+        assert builder.block() is block_parent, "can only create elts in block parent of array"
         assert type(tpe) is type(
             self._tpe
         ), f"created elts {type(tpe)} must be same type as array type {type(self._tpe)}"
@@ -238,7 +240,20 @@ class Vector(BaseVector, Generic[VectorType]):
             self._elt_next_index += 1
         assert suggested_name not in self._elts, f"duplicate Port Vector element name {suggested_name}"
 
-        self._elts[suggested_name] = tpe._bind(self)
+        self._elts[suggested_name] = elt = tpe._bind(self)
+
+        # generate initializers as assigns
+        for param, path, initializer in elt._get_initializers([]):
+            assign = builder.block().assign(param, initializer)
+            # partial captures current value of path
+            block_parent._namer.add_name(
+                assign,
+                functools.partial(
+                    lambda this_param_path: f"(init){block_parent._name_of(self)}.{suggested_name}.{this_param_path}",
+                    ".".join(path),
+                ),
+            )
+
         return self._elts[suggested_name]
 
     @deprecated("renamed to request", category=FutureWarning)
