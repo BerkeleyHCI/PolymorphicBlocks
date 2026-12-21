@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 from abc import abstractmethod
 from functools import cached_property
 from typing import Generic, Optional, Dict, Hashable, List, ClassVar
@@ -180,7 +181,34 @@ class Port(BasePort, Generic[PortLinkType]):
     def init_from(self: SelfType, other: SelfType) -> None:
         assert self._parent is not None, "may only init_from on an bound port"
         assert not self._get_initializers([]), "may only init_from an empty model"
+        block_parent = self._block_parent()
         self._cloned_from(other)
+
+        # generate initializers as assigns
+        param_mapping = IdentityDict()  # map initializer (non-bound) params to my params
+
+        def walk_params(self_port: Port, other_port: Port) -> None:
+            assert len(other_port._ports) == len(self_port._ports)
+            for self_param, other_param in zip(self_port._parameters, other_port._parameters):
+                assert type(other_param) is type(self_param)
+                param_mapping[other_param] = self_param
+            assert len(other_port._ports) == len(self_port._ports)
+            for self_subport, other_subport in zip(self_port._ports, other_port._ports):
+                assert type(other_subport) is type(self_subport)
+                walk_params(self_subport, other_subport)
+
+        walk_params(self, other)
+
+        for param, path, initializer in other._get_initializers([]):
+            assign = block_parent.assign(param_mapping[param], initializer)
+            # partial captures current value of path
+            block_parent._namer.add_name(
+                assign,
+                functools.partial(
+                    lambda this_param_path: f"(init){block_parent._name_of(self)}.{this_param_path}",
+                    ".".join(path),
+                ),
+            )
 
     def _bridge(self) -> Optional[PortBridge]:
         """Creates a (unbound) bridge and returns it."""

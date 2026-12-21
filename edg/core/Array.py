@@ -244,7 +244,7 @@ class Vector(BaseVector, Generic[VectorType]):
 
         # generate initializers as assigns
         for param, path, initializer in elt._get_initializers([]):
-            assign = builder.block().assign(param, initializer)
+            assign = block_parent.assign(param, initializer)
             # partial captures current value of path
             block_parent._namer.add_name(
                 assign,
