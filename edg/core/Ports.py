@@ -205,7 +205,7 @@ class Port(BasePort, Generic[PortLinkType]):
             block_parent._namer.add_name(
                 assign,
                 functools.partial(
-                    lambda this_param_path: f"(init){block_parent._name_of(self)}.{this_param_path}",
+                    lambda this_param_path: f"(init){block_parent._path_name_of(self)}.{this_param_path}",
                     ".".join(path),
                 ),
             )
