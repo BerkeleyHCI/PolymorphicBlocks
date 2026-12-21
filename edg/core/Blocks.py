@@ -309,7 +309,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             Connection, List[Connection]
         ]()  # for net joins, joined connect -> prior connects
         self._constraints: List[ConstraintExpr] = []
-        self._assigns = IdentityDict[ConstraintExpr, ConstraintExpr]()  # target -> assign constraint
+        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Connection]]()  # target -> assign constraint
 
         self._name = StringExpr()._bind(NameBinding(self))
 
@@ -436,11 +436,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         # TODO instead of filtering by binding, init should have assign record
         for param in self._parameters:
-            if (
-                param not in self._assigns
-                and param.initializer is None
-                and not isinstance(param.binding, ExternallyAssignedParamBinding)
-            ):
+            if param not in self._assigns and not isinstance(param.binding, ExternallyAssignedParamBinding):
                 unassigned.append([self._name_of(param)])
 
         for port in self._ports:
@@ -461,7 +457,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
                 unassigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
-                if param not in self._assigns and param.initializer is None:
+                if param not in self._assigns:
                     unassigned.append(path + [container_port._name_of(param)])
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
@@ -765,7 +761,7 @@ class BaseBlockDisallowedPortParamAssigns(BaseBlock):
                 assigned.extend(self._collect_assigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
-                if param in self._assigns or param.initializer is not None:
+                if param in self._assigns:
                     assigned.append(path + [container_port._name_of(param)])
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
