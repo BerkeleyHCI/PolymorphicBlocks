@@ -523,23 +523,38 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         self._parent = parent
 
     def _check_constraint(self, constraint: ConstraintExpr) -> None:
+        from .Link import Link
+
         def check_subexpr(expr: Union[ConstraintExpr, BasePort]) -> None:  # TODO rewrite this whole method
             if isinstance(expr, ConstraintExpr) and isinstance(expr.binding, ParamBinding):
                 expr_parent = expr.binding.parent
+                expr_parent_parent = expr_parent._parent  # may be None for top-level
+                if expr_parent is self or expr_parent_parent is self:
+                    return  # ok, references own parameter or subblock's parameter
+
                 if isinstance(expr_parent, BasePort):
                     expr_block_parent = expr_parent._block_parent()
                     assert expr_block_parent is not None
-                    expr_parent = expr_block_parent
+                    if expr_block_parent is self:
+                        return  # ok, references own port's parameter
+                    expr_block_parent_parent = expr_block_parent._parent
+                    if expr_block_parent_parent is self:
+                        return  # allow references to subblocks' ports' parameters
+                elif isinstance(expr_parent, Link):
+                    assert isinstance(expr_parent_parent, BasePort)
+                    expr_port_parent = expr_parent_parent._block_parent()  # resolve to port's parent block
+                    assert expr_port_parent is not None
+                    if expr_port_parent is self:
+                        return  # ok, references own port's link's parameter
+                    expr_port_parent_parent = expr_port_parent._parent
+                    if expr_port_parent_parent is self:
+                        # TODO: deprecate this
+                        return  # for now, allow subblocks port link parameter, until we can reference connection links
 
-                expr_parent_parent = expr_parent._parent  # may be None for top-level
-                if isinstance(expr_parent_parent, BasePort):  # resolve Link parent port to parent block
-                    expr_parent_parent = expr_parent_parent._block_parent()
-
-                if not (expr_parent is self or expr_parent_parent is self):
-                    raise UnreachableParameterError(
-                        f"In {self}, constraint references unreachable parameter {expr}. "
-                        "Only own parameters, or immediate contained blocks' parameters can be accessed."
-                    )
+                raise UnreachableParameterError(
+                    f"In {self}, constraint references unreachable parameter {expr}. "
+                    "Only own parameters, or immediate contained blocks' parameters can be accessed."
+                )
             elif isinstance(expr, BasePort):
                 block_parent = cast(BaseBlock, expr._block_parent())
                 assert block_parent is not None
