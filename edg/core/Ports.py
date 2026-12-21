@@ -298,9 +298,9 @@ class Port(BasePort, Generic[PortLinkType]):
     @override
     def _recursive_parameters(self) -> List[ConstraintExpr]:
         initializers: List[ConstraintExpr] = []
+        initializers.extend(self._parameters)
         for port in self._ports:
             initializers.extend(port._recursive_parameters())
-        initializers.extend(self._parameters)
         return initializers
 
     def _with_elt_initializers(self: SelfType, replace_elts: dict[str, "Port"]) -> SelfType:
