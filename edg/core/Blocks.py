@@ -134,10 +134,6 @@ class Connection:
         for port in ports_to_connect:
             if isinstance(self.parent, Block):  # check if bridge is needed
                 if port._block_parent() is self.parent:
-                    if port._get_initializers([]):
-                        raise UnconnectableError(
-                            f"Connected boundary port {self.parent._path_name_of(port, debug=True)} may not have initializers"
-                        )
                     if not isinstance(port, Port):
                         raise UnconnectableError(
                             f"Can't generate bridge for non-Port {self.parent._path_name_of(port, debug=True)}"

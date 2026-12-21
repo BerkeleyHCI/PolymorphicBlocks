@@ -252,9 +252,9 @@ class Vector(BaseVector, Generic[VectorType]):
 
         self._elts[suggested_name] = elt = tpe._bind(self)
 
-        # generate initializers as assigns
-        for param, path, initializer in elt._get_initializers([]):
-            block_parent._assign_initializer(param, initializer, self, [suggested_name] + path)
+        for param in elt._recursive_parameters():
+            if param.initializer is not None:
+                block_parent._assign_initializer(param, param.initializer, param, [])
 
         return self._elts[suggested_name]
 

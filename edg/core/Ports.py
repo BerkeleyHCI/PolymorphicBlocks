@@ -186,7 +186,6 @@ class Port(BasePort, Generic[PortLinkType]):
 
     def init_from(self: SelfType, other: SelfType) -> None:
         assert self._parent is not None, "may only init_from on an bound port"
-        assert not self._get_initializers([]), "may only init_from an empty model"
         block_parent = self._block_parent()
         assert block_parent is not None
         self._cloned_from(other)
