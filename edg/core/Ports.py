@@ -182,10 +182,12 @@ class Port(BasePort, Generic[PortLinkType]):
         assert self._parent is not None, "may only init_from on an bound port"
         assert not self._get_initializers([]), "may only init_from an empty model"
         block_parent = self._block_parent()
+        assert block_parent is not None
         self._cloned_from(other)
 
-        # generate initializers as assigns
-        param_mapping = IdentityDict()  # map initializer (non-bound) params to my params
+        param_mapping = IdentityDict[
+            ConstraintExpr, ConstraintExpr
+        ]()  # map initializer (non-bound) params to my params
 
         def walk_params(self_port: Port, other_port: Port) -> None:
             assert len(other_port._ports) == len(self_port._ports)
@@ -199,6 +201,7 @@ class Port(BasePort, Generic[PortLinkType]):
 
         walk_params(self, other)
 
+        # generate initializers as assigns
         for param, path, initializer in other._get_initializers([]):
             assign = block_parent.assign(param_mapping[param], initializer)
             # partial captures current value of path
