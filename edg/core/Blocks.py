@@ -296,7 +296,10 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             Connection, List[Connection]
         ]()  # for net joins, joined connect -> prior connects
         self._constraints: List[ConstraintExpr] = []
-        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Connection]]()  # target -> assign constraint
+        # target -> assign constraint or Connection for implicit-assign-from-connection
+        # this uses a universal Connection and only guards against assign / connect conflicts, connect-connect
+        # conflicts are handled via the connect mechanism
+        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Type[Connection]]]()
 
         self._name = StringExpr()._bind(NameBinding(self))
 

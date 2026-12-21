@@ -669,11 +669,12 @@ class Block(BaseBlock, metaclass=BlockMeta):
         for connect in connects:
             if isinstance(connect, BasePort) and connect._block_parent() is self:
                 for param in connect._recursive_parameters():
-                    pass
-                    # TODO allow connect net merges
-                    # if param in self._assigns:
-                    #     raise OverassignParameterError(self, param)
-                    # self._assigns[param] = connect
+                    prev_assign = self._assigns.get(param, None)
+                    if prev_assign is not None:
+                        if prev_assign is not Connection:
+                            raise OverassignParameterError(self, param)
+                    else:
+                        self._assigns[param] = Connection
 
         return connection
 
