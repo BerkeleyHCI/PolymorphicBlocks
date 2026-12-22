@@ -11,7 +11,7 @@ from typing_extensions import override
 
 from .. import edgir
 from .Array import BaseVector, Vector
-from .Binding import AssignBinding, NameBinding, ExternallyAssignedParamBinding
+from .Binding import AssignBinding, NameBinding, InitParamBinding
 from .ConstraintExpr import ConstraintExpr, BoolExpr, ParamBinding, AssignExpr, StringExpr, BoolLike
 from .Builder import builder
 from .Core import (
@@ -296,10 +296,10 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             Connection, List[Connection]
         ]()  # for net joins, joined connect -> prior connects
         self._constraints: List[ConstraintExpr] = []
-        # target -> assign constraint or Connection for implicit-assign-from-connection
+        # target -> assign constraint, Connection for implicit-assign-from-connection, or InitParamBinding for init args
         # this uses a universal Connection and only guards against assign / connect conflicts, connect-connect
         # conflicts are handled via the connect mechanism
-        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Type[Connection]]]()
+        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Type[Connection], Type[InitParamBinding]]]()
 
         self._name = StringExpr()._bind(NameBinding(self))
 
@@ -424,9 +424,8 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         unassigned: List[List[str]] = []
 
-        # TODO instead of filtering by binding, init should have assign record
         for param in self._parameters:
-            if param not in self._assigns and not isinstance(param.binding, ExternallyAssignedParamBinding):
+            if param not in self._assigns:
                 unassigned.append([self._name_of(param)])
 
         for port in self._ports:

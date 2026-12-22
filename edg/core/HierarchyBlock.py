@@ -23,7 +23,7 @@ from . import (
     ArrayStringLike,
 )
 from .Array import BaseVector, Vector
-from .Binding import InitParamBinding, AssignBinding
+from .Binding import InitParamBinding
 from .Blocks import BaseBlock, Connection, BlockElaborationState, AbstractBlockProperty, BaseBlockMeta
 from .ConstraintExpr import BoolLike, FloatLike, IntLike, RangeLike, StringLike
 from .ConstraintExpr import ConstraintExpr, BoolExpr, FloatExpr, IntExpr, RangeExpr, StringExpr
@@ -337,6 +337,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
             self._init_params: Dict[str, ConstraintExpr]
             for param_name, param in self._init_params.items():
                 self._parameters.append(param)
+                self._assigns[param] = InitParamBinding
                 self._namer.add_expected(param, SourceLocator.from_caller())
                 self._namer.add_name(param, param_name)
             delattr(self, "_init_params")
@@ -492,15 +493,9 @@ class Block(BaseBlock, metaclass=BlockMeta):
         if (self.__class__, AbstractBlockProperty) in self._elt_properties:
             return []  # abstract blocks do not need assigned parameters
 
-        # TODO instead of filtering by binding, init should have assign record
-
         for block in self._blocks:
             for param in block._parameters:
-                if (
-                    param not in self._assigns
-                    and isinstance(param.binding, InitParamBinding)
-                    and (isinstance(param.binding, InitParamBinding) and param.binding.value is None)
-                ):
+                if param not in self._assigns and isinstance(param.binding, InitParamBinding):
                     unassigned.append([self._name_of(block), block._name_of(param)])
 
         return unassigned
