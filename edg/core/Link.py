@@ -3,10 +3,8 @@ from __future__ import annotations
 import functools
 import warnings
 from typing import *
-
 from typing_extensions import override
 
-from .Binding import ExternallyAssignedParamBinding
 from .. import edgir
 from .Array import BaseVector, DerivedVector
 from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
