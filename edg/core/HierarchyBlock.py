@@ -659,15 +659,16 @@ class Block(BaseBlock, metaclass=BlockMeta):
         connection = super().connect(*connects, flatten=flatten)
 
         # note, only Blocks connects propagate parameters outwards
-        for connect in connects:
-            if isinstance(connect, BasePort) and connect._block_parent() is self:
-                for param in connect._recursive_parameters():
-                    prev_assign = self._assigns.get(param, None)
-                    if prev_assign is not None:
-                        if prev_assign is not Connection:
-                            raise OverassignParameterError(self, param)
-                    else:
-                        self._assigns[param] = Connection
+        if len(connection.ports) > 1:  # ignore net naming "connections"
+            for connect in connects:
+                if isinstance(connect, BasePort) and connect._block_parent() is self:
+                    for param in connect._recursive_parameters():
+                        prev_assign = self._assigns.get(param, None)
+                        if prev_assign is not None:
+                            if prev_assign is not Connection:
+                                raise OverassignParameterError(self, param)
+                        else:
+                            self._assigns[param] = Connection
 
         return connection
 
@@ -723,7 +724,15 @@ class Block(BaseBlock, metaclass=BlockMeta):
     T = TypeVar("T", bound=BasePort)
 
     @override
-    def Port(self, tpe: T, tags: Iterable[PortTag] = [], *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
+    def Port(
+        self,
+        tpe: T,
+        tags: Iterable[PortTag] = [],
+        *,
+        optional: BoolLike = False,
+        doc: Optional[str] = None,
+        _no_assign_initializer: bool = False,
+    ) -> T:
         """Registers a port for this Block"""
         if not isinstance(tpe, (Port, Vector)):
             raise NotImplementedError("Non-Port (eg, Vector) ports not (yet?) supported")

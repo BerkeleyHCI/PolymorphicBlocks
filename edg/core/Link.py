@@ -10,6 +10,7 @@ from .Array import BaseVector, DerivedVector, Vector
 from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
 from .Builder import builder
 from .Core import non_library
+from .ConstraintExpr import BoolLike
 from .HdlUserExceptions import UnconnectableError
 from .Ports import Port, BasePort
 
@@ -96,3 +97,11 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
     @override
     def _elaborated_def_to_proto(self) -> edgir.Link:
         return cast(edgir.Link, super()._elaborated_def_to_proto())
+
+    T = TypeVar("T", bound=BasePort)
+
+    @override
+    def Port(
+        self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None, _no_assign_initializer: bool = False
+    ) -> T:
+        return super().Port(tpe, optional=optional, doc=doc, _no_assign_initializer=True)  # deprecation compatibility

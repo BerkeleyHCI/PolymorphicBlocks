@@ -605,7 +605,9 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
     T = TypeVar("T", bound=BasePort)
 
-    def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
+    def Port(
+        self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None, _no_assign_initializer: bool = False
+    ) -> T:
         """Registers a port for this Block"""
         if self._elaboration_state != BlockElaborationState.init:
             raise BlockDefinitionError(
@@ -631,9 +633,10 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         if doc is not None:
             self._port_docs[elt] = doc
 
-        for param in elt._recursive_parameters():
-            if param.initializer is not None:
-                self._assign_initializer(param, param.initializer)
+        if not _no_assign_initializer:  # deprecation compatibility
+            for param in elt._recursive_parameters():
+                if param.initializer is not None:
+                    self._assign_initializer(param, param.initializer)
 
         return elt
 
