@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import functools
+import warnings
 from typing import *
 
 from typing_extensions import override
 
+from .Binding import ExternallyAssignedParamBinding
 from .. import edgir
 from .Array import BaseVector, DerivedVector
 from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
@@ -100,7 +102,19 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
     T = TypeVar("T", bound=BasePort)
 
     @override
-    def Port(
-        self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None, _no_assign_initializer: bool = False
-    ) -> T:
-        return super().Port(tpe, optional=optional, doc=doc, _no_assign_initializer=True)  # deprecation compatibility
+    def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
+        port_had_initializer = False
+        for param in tpe._recursive_parameters():
+            self._assigns[param] = ExternallyAssignedParamBinding  # link port params set by block side
+            if param.initializer is not None:
+                port_had_initializer = True
+                warnings.warn(
+                    "Link port parameters may not have initializers and must be .empty()",
+                    FutureWarning,
+                    stacklevel=2,
+                )
+        if port_had_initializer:
+            assert isinstance(tpe, Port)
+            tpe = tpe.empty()
+
+        return super().Port(tpe, optional=optional, doc=doc)

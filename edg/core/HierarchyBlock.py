@@ -660,7 +660,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
 
         # note, only Blocks connects propagate parameters outwards
         if len(connection.ports) > 1:  # ignore net naming "connections"
-            for connect in connects:
+            for connect in connection.ports:
                 if isinstance(connect, BasePort) and connect._block_parent() is self:
                     for param in connect._recursive_parameters():
                         prev_assign = self._assigns.get(param, None)
@@ -724,15 +724,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
     T = TypeVar("T", bound=BasePort)
 
     @override
-    def Port(
-        self,
-        tpe: T,
-        tags: Iterable[PortTag] = [],
-        *,
-        optional: BoolLike = False,
-        doc: Optional[str] = None,
-        _no_assign_initializer: bool = False,
-    ) -> T:
+    def Port(self, tpe: T, tags: Iterable[PortTag] = [], *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
         """Registers a port for this Block"""
         if not isinstance(tpe, (Port, Vector)):
             raise NotImplementedError("Non-Port (eg, Vector) ports not (yet?) supported")
