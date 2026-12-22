@@ -182,6 +182,16 @@ class ParamAssignmentsTestCase(unittest.TestCase):
         with self.assertRaises(OverassignParameterError):
             self.OverassignInitializerParamBlock()._elaborated_def_to_proto()
 
+    class OverassignInitArgParamBlock(Block):
+        def __init__(self, param: IntLike = 1) -> None:
+            super().__init__()
+            self.param = self.ArgParameter(param)
+            self.assign(self.param, 2)
+
+    def test_overassign_initarg_param(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignInitArgParamBlock()._elaborated_def_to_proto()
+
     class MissingParamInnerBlock(Block):
         """This block defines an arg-param but does not define an output parameter value."""
 
