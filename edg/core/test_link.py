@@ -4,14 +4,7 @@ from typing_extensions import override
 
 from .. import edgir
 from . import *
-from .test_elaboration_common import TestLink
-
-
-class TestBadLink(TestLink):
-    @override
-    def contents(self) -> None:
-        super().contents()
-        self.assign(self.source.range_param, RangeExpr.ALL)
+from .test_elaboration_common import TestLink, TestPortSource
 
 
 class LinkTestCase(unittest.TestCase):
@@ -89,6 +82,21 @@ class LinkTestCase(unittest.TestCase):
         expected_constr.binary.rhs.ref.steps.add().name = "range_param_sink_common"
         self.assertIn(expected_constr, constraints)
 
+    class TestBadLinkPort(Link):
+        def __init__(self) -> None:
+            super().__init__()
+            self.source = self.Port(TestPortSource(), optional=True)
+
+    def test_port_param_init_disallowed(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.TestBadLinkPort()._elaborated_def_to_proto()
+
+    class TestBadLink(TestLink):
+        @override
+        def contents(self) -> None:
+            super().contents()
+            self.assign(self.source.range_param, RangeExpr.ALL)
+
     def test_port_param_assignments_disallowed(self) -> None:
         with self.assertWarns(FutureWarning):
-            TestBadLink()._elaborated_def_to_proto()
+            self.TestBadLink()._elaborated_def_to_proto()

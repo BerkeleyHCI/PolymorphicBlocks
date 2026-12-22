@@ -6,6 +6,7 @@ from typing_extensions import override
 from . import *
 from .HdlUserExceptions import *
 from .test_common import TestPortSource, TestBlockSource, TestBlockSink
+from .. import ExportTappableBlock
 
 
 class BadLinkTestCase(unittest.TestCase):
@@ -90,7 +91,7 @@ class BadNamingTestCase(unittest.TestCase):
     def test_unnamed_param(self) -> None:
         with self.assertRaises(ElementNamingError) as exc:
             self.UnnamedParamBlock()._elaborated_def_to_proto()
-        self.assertIn("87", str(exc.exception))
+        self.assertIn("88", str(exc.exception))  # line number
 
     class DuplicateNameBlock(Block):
         def __init__(self) -> None:
@@ -135,7 +136,19 @@ class HasParamPort(Port[HasParamLink]):
         self.param = self.Parameter(IntExpr(param))
 
 
-class MissingParamTestCase(unittest.TestCase):
+class HasParamPortBlock(Block):
+    def __init__(self) -> None:
+        super().__init__()
+        self.source = self.Port(HasParamPort(0))
+
+
+class ExportTappableHasParamPortBlock(ExportTappableBlock):
+    def __init__(self) -> None:
+        super().__init__()
+        self.source = self.Port(HasParamPort.empty())
+
+
+class ParamAssignmentsTestCase(unittest.TestCase):
 
     class MissingParamBlock(Block):
         def __init__(self) -> None:
@@ -169,6 +182,16 @@ class MissingParamTestCase(unittest.TestCase):
         with self.assertRaises(OverassignParameterError):
             self.OverassignInitializerParamBlock()._elaborated_def_to_proto()
 
+    class OverassignInitArgParamBlock(Block):
+        def __init__(self, param: IntLike = 1) -> None:
+            super().__init__()
+            self.param = self.ArgParameter(param)
+            self.assign(self.param, 2)
+
+    def test_overassign_initarg_param(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignInitArgParamBlock()._elaborated_def_to_proto()
+
     class MissingParamInnerBlock(Block):
         """This block defines an arg-param but does not define an output parameter value."""
 
@@ -192,6 +215,18 @@ class MissingParamTestCase(unittest.TestCase):
         with self.assertWarns(FutureWarning):
             self.MissingParamContainerBlock()._elaborated_def_to_proto()
 
+    class OverassignParamContainerBlock(Block):
+        """This block contains a child that defines an arg-param but does not define an output parameter value."""
+
+        def __init__(self) -> None:
+            super().__init__()
+            self.inner = self.Block(HasParamInnerBlock(0))
+            self.assign(self.inner.in_param, 2)
+
+    def test_overassign_param_container(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignParamContainerBlock()._elaborated_def_to_proto()
+
     class MissingParamPortBlock(Block):
         def __init__(self) -> None:
             super().__init__()
@@ -200,6 +235,28 @@ class MissingParamTestCase(unittest.TestCase):
     def test_missing_param_port(self) -> None:
         with self.assertWarns(FutureWarning):
             self.MissingParamPortBlock()._elaborated_def_to_proto()
+
+    class OverassignParamPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort(0))
+            self.assign(self.port.param, 2)  # direct overassign
+
+    def test_overassign_param_port(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignParamPortBlock()._elaborated_def_to_proto()
+
+    class OverassignConnectedParamPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort.empty())
+            self.inner = self.Block(HasParamPortBlock())
+            self.connect(self.port, self.inner.source)
+            self.assign(self.port.param, 2)
+
+    def test_overassign_connected_param_port(self) -> None:
+        with self.assertRaises(OverassignParameterError):
+            self.OverassignConnectedParamPortBlock()._elaborated_def_to_proto()
 
     class MissingParamVectorBlock(Block):
         def __init__(self) -> None:
@@ -222,3 +279,14 @@ class MissingParamTestCase(unittest.TestCase):
     def test_missing_param_link(self) -> None:
         with self.assertWarns(FutureWarning):
             self.MissingParamLink()._elaborated_def_to_proto()
+
+    class MissingParamExportTapPortBlock(Block):
+        def __init__(self) -> None:
+            super().__init__()
+            self.port = self.Port(HasParamPort.empty())
+            self.inner = self.Block(ExportTappableHasParamPortBlock())
+            self.connect(self.port, self.inner.source)
+
+    def test_missing_param_port_export_tap(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.MissingParamExportTapPortBlock()._elaborated_def_to_proto()

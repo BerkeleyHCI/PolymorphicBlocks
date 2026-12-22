@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import inspect
-from types import FrameType, FunctionType
+from types import FrameType
 from typing import *
 from abc import abstractmethod
 
@@ -9,7 +9,6 @@ from typing_extensions import override
 
 from .HdlUserExceptions import ElementNamingError
 from .. import edgir
-from .Builder import builder
 from .IdentityDict import IdentityDict
 
 ElementType = TypeVar("ElementType")
@@ -118,7 +117,7 @@ class NamespaceManager:
         name = self._base_names.get(item, None)
         if isinstance(name, str):
             return name
-        elif isinstance(name, FunctionType):
+        elif callable(name):
             name = name()
             assert isinstance(name, str)
             self._base_names.update(item, name)
@@ -280,11 +279,19 @@ class NamingContainer:
         """Returns the name path of an inner element.
         If debug is true, will return the best-effort name even if it is not yet assigned.
         If debug is false, raises an error for unassigned names."""
+        from .ConstraintExpr import ConstraintExpr
+        from .Binding import ParamBinding
+
         if elt is self:
             return []
         else:
-            assert elt._parent is not None, "can't get path / name for non-bound element"
-            return self._path_of(elt._parent, debug=debug) + [elt._parent._name_of(elt, debug=debug)]
+            if isinstance(elt, ConstraintExpr):
+                assert isinstance(elt.binding, ParamBinding), "can't get path / name for non-bound constraint"
+                parent = elt.binding.parent
+            else:
+                assert elt._parent is not None, "can't get path / name for non-bound element"
+                parent = elt._parent
+            return self._path_of(parent, debug=debug) + [parent._name_of(elt, debug=debug)]
 
     def _path_name_of(self, elt: Any, *, debug: bool = False) -> str:
         """Convenience stringify wrapper around _path_of."""

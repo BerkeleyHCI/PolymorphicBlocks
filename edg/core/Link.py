@@ -1,15 +1,16 @@
 from __future__ import annotations
 
 import functools
+import warnings
 from typing import *
-
 from typing_extensions import override
 
 from .. import edgir
-from .Array import BaseVector, DerivedVector, Vector
+from .Array import BaseVector, DerivedVector
 from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
 from .Builder import builder
 from .Core import non_library
+from .ConstraintExpr import BoolLike
 from .HdlUserExceptions import UnconnectableError
 from .Ports import Port, BasePort
 
@@ -48,7 +49,6 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
         self._populate_def_proto_block_base(pb)
         self._populate_def_proto_block_contents(pb, ref_map)
         self._populate_def_proto_description(pb, ref_map)
-        # specifically ignore the port initializers
 
         # actually generate the links and connects
         delegated_connects = self._all_delegated_connects()
@@ -96,3 +96,22 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
     @override
     def _elaborated_def_to_proto(self) -> edgir.Link:
         return cast(edgir.Link, super()._elaborated_def_to_proto())
+
+    T = TypeVar("T", bound=BasePort)
+
+    @override
+    def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
+        port_had_initializer = False
+        for param in tpe._recursive_parameters():
+            if param.initializer is not None:
+                port_had_initializer = True
+                warnings.warn(
+                    "Link port parameters may not have initializers and must be .empty()",
+                    FutureWarning,
+                    stacklevel=2,
+                )
+        if port_had_initializer:
+            assert isinstance(tpe, Port)
+            tpe = tpe.empty()
+
+        return super().Port(tpe, optional=optional, doc=doc)

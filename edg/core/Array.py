@@ -112,6 +112,10 @@ class DerivedVector(BaseVector, Generic[VectorType]):
     def _get_initializers(self, path_prefix: List[str]) -> List[Tuple[ConstraintExpr, List[str], ConstraintExpr]]:
         raise RuntimeError()  # should never happen
 
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        raise RuntimeError()  # should never happen
+
 
 # An 'elastic' array of ports type, with unspecified length at declaration time, and length
 # determined by connections in the parent block.
@@ -207,6 +211,13 @@ class Vector(BaseVector, Generic[VectorType]):
         else:
             return []
 
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        if self._elts is not None:
+            return list(itertools.chain(*[elt._recursive_parameters() for (_, elt) in self._elts.items()]))
+        else:
+            return []
+
     def defined(self) -> None:
         """Marks this vector as defined, even if it is empty. Can be called multiple times, and append_elt can continue
         to be used.
@@ -226,7 +237,8 @@ class Vector(BaseVector, Generic[VectorType]):
         Can only be called from the block defining this port (where this is a boundary port),
         and this port must be bound."""
         assert self._is_bound(), "not bound, can't create array elements"
-        assert builder.block() is self._block_parent(), "can only create elts in block parent of array"
+        block_parent = self._block_parent()
+        assert builder.block() is block_parent, "can only create elts in block parent of array"
         assert type(tpe) is type(
             self._tpe
         ), f"created elts {type(tpe)} must be same type as array type {type(self._tpe)}"
@@ -238,7 +250,12 @@ class Vector(BaseVector, Generic[VectorType]):
             self._elt_next_index += 1
         assert suggested_name not in self._elts, f"duplicate Port Vector element name {suggested_name}"
 
-        self._elts[suggested_name] = tpe._bind(self)
+        self._elts[suggested_name] = elt = tpe._bind(self)
+
+        for param in elt._recursive_parameters():
+            if param.initializer is not None:
+                block_parent._assign_initializer(param, param.initializer)
+
         return self._elts[suggested_name]
 
     @deprecated("renamed to request", category=FutureWarning)

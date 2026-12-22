@@ -23,7 +23,7 @@ from . import (
     ArrayStringLike,
 )
 from .Array import BaseVector, Vector
-from .Binding import InitParamBinding, AssignBinding
+from .Binding import InitParamBinding, ExternallyAssignedParamBinding
 from .Blocks import BaseBlock, Connection, BlockElaborationState, AbstractBlockProperty, BaseBlockMeta
 from .ConstraintExpr import BoolLike, FloatLike, IntLike, RangeLike, StringLike
 from .ConstraintExpr import ConstraintExpr, BoolExpr, FloatExpr, IntExpr, RangeExpr, StringExpr
@@ -337,6 +337,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
             self._init_params: Dict[str, ConstraintExpr]
             for param_name, param in self._init_params.items():
                 self._parameters.append(param)
+                self._assigns[param] = ExternallyAssignedParamBinding
                 self._namer.add_expected(param, SourceLocator.from_caller())
                 self._namer.add_name(param, param_name)
             delattr(self, "_init_params")
@@ -485,21 +486,6 @@ class Block(BaseBlock, metaclass=BlockMeta):
             else:
                 raise ValueError("unknown connect type")
 
-        # generate block initializers
-        for block in self._blocks:
-            all_block_params = {block._name_of(param): param for param in block._parameters}
-            for mixin in block._mixins:
-                all_block_params.update({mixin._name_of(param): param for param in mixin._parameters})
-            for block_param_name, block_param in all_block_params.items():
-                if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
-                    param_typed_value = block_param._to_expr_type(block_param.binding.value)
-                    AssignBinding.populate_assign_proto(
-                        edgir.add_pair(pb.constraints, f"(init){self._name_of(block)}.{block_param_name}"),
-                        block_param,
-                        param_typed_value,
-                        ref_map,
-                    )
-
     @override
     def _collect_unassigned_params(self) -> List[List[str]]:
         unassigned = super()._collect_unassigned_params()
@@ -507,15 +493,9 @@ class Block(BaseBlock, metaclass=BlockMeta):
         if (self.__class__, AbstractBlockProperty) in self._elt_properties:
             return []  # abstract blocks do not need assigned parameters
 
-        # TODO instead of filtering by binding, init should have assign record
-
         for block in self._blocks:
             for param in block._parameters:
-                if (
-                    param not in self._assigns
-                    and isinstance(param.binding, InitParamBinding)
-                    and (isinstance(param.binding, InitParamBinding) and param.binding.value is None)
-                ):
+                if param not in self._assigns and isinstance(param.binding, InitParamBinding):
                     unassigned.append([self._name_of(block), block._name_of(param)])
 
         return unassigned
@@ -532,7 +512,6 @@ class Block(BaseBlock, metaclass=BlockMeta):
         # TODO integrate with a non-link populate_def_proto_block...
         pb.prerefine_class.target.name = self._get_def_name()
         self._populate_def_proto_block_base(pb)
-        self._populate_def_proto_port_init(pb, ref_map)
 
         self._populate_def_proto_hierarchy(pb, ref_map)
         self._populate_def_proto_block_contents(pb, ref_map)
@@ -566,6 +545,12 @@ class Block(BaseBlock, metaclass=BlockMeta):
         elt = tpe._bind(self._parent)
         self._parent._namer.add_alias(elt, self)
         self._mixins.append(elt)
+
+        # generate initializers as assigns
+        assert isinstance(self._parent, Block)
+        for block_param in elt._parameters:
+            if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
+                self._parent._assign_initializer(block_param, block_param.binding.value)
 
         return elt
 
@@ -654,8 +639,38 @@ class Block(BaseBlock, metaclass=BlockMeta):
 
     @override
     def connect(self, *connects: Union[BasePort, Connection], flatten: bool = False) -> Connection:
+        from ..electronics_model.SubboardBlock import ExportTappableBlock
+
         assert not flatten, "flatten only allowed in links"
-        return super().connect(*connects, flatten=flatten)
+        for connect in connects:
+            if isinstance(connect, BasePort):
+                block_parent = connect._block_parent()
+                if (
+                    block_parent is not self
+                    and isinstance(block_parent, ExportTappableBlock)
+                    and connect._recursive_parameters()
+                ):
+                    warnings.warn(
+                        "ExportTappableBlock ports with parameters may not be part of connect",
+                        FutureWarning,
+                        stacklevel=2,
+                    )
+
+        connection = super().connect(*connects, flatten=flatten)
+
+        # note, only Blocks connects propagate parameters outwards
+        if len(connection.ports) > 1:  # ignore net naming "connections"
+            for connect in connection.ports:
+                if isinstance(connect, BasePort) and connect._block_parent() is self:
+                    for param in connect._recursive_parameters():
+                        prev_assign = self._assigns.get(param, None)
+                        if prev_assign is not None:
+                            if prev_assign is not Connection:
+                                raise OverassignParameterError(self, param)
+                        else:
+                            self._assigns[param] = Connection
+
+        return connection
 
     CastableType = TypeVar("CastableType")
     from .ConstraintExpr import BoolLike, BoolExpr, FloatLike, FloatExpr, RangeLike, RangeExpr
@@ -782,6 +797,11 @@ class Block(BaseBlock, metaclass=BlockMeta):
         elt = tpe._bind(self)
         self._blocks.append(elt)
         self._namer.add_expected(elt, SourceLocator.from_caller())
+
+        # generate initializers as assigns
+        for block_param in elt._parameters:
+            if isinstance(block_param.binding, InitParamBinding) and block_param.binding.value is not None:
+                self._assign_initializer(block_param, block_param.binding.value)
 
         return elt
 

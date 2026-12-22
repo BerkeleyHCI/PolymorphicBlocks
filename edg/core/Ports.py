@@ -121,6 +121,13 @@ class BasePort(HasMetadata, NamingContainer, metaclass=InitializerContextMeta):
         Parameters without initializers are skipped."""
         raise NotImplementedError
 
+    @abstractmethod
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        """Returns all contained parameters recursively.
+        Parameters are always returned in the same order, _recursive_parameter on two objects of the
+        same type returns the same order of parameters."""
+        raise NotImplementedError
+
 
 PortLinkType = TypeVar("PortLinkType", bound="Link", covariant=True, default="Link")  # TODO: this breaks w/ selftypes
 
@@ -179,8 +186,21 @@ class Port(BasePort, Generic[PortLinkType]):
 
     def init_from(self: SelfType, other: SelfType) -> None:
         assert self._parent is not None, "may only init_from on an bound port"
-        assert not self._get_initializers([]), "may only init_from an empty model"
+        block_parent = self._block_parent()
+        assert block_parent is not None
         self._cloned_from(other)
+
+        self_params = self._recursive_parameters()
+        other_params = other._recursive_parameters()
+        assert len(self_params) == len(other_params)
+        param_mapping = IdentityDict(
+            [(other_param, self_param) for self_param, other_param in zip(self_params, other_params)]
+        )
+
+        for other_param in other_params:
+            if other_param.initializer is not None:
+                self_param = param_mapping[other_param]
+                block_parent._assign_initializer(self_param, other_param.initializer)
 
     def _bridge(self) -> Optional[PortBridge]:
         """Creates a (unbound) bridge and returns it."""
@@ -272,6 +292,14 @@ class Port(BasePort, Generic[PortLinkType]):
         ]
         for port in self._ports:
             initializers.extend(port._get_initializers(path_prefix + [self._name_of(port)]))
+        return initializers
+
+    @override
+    def _recursive_parameters(self) -> List[ConstraintExpr]:
+        initializers: List[ConstraintExpr] = []
+        initializers.extend(self._parameters)
+        for port in self._ports:
+            initializers.extend(port._recursive_parameters())
         return initializers
 
     def _with_elt_initializers(self: SelfType, replace_elts: dict[str, "Port"]) -> SelfType:

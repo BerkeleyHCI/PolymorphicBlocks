@@ -11,12 +11,12 @@ from typing_extensions import override
 
 from .. import edgir
 from .Array import BaseVector, Vector
-from .Binding import AssignBinding, NameBinding, InitParamBinding, ExternallyAssignedParamBinding
+from .Binding import AssignBinding, NameBinding, ExternallyAssignedParamBinding
 from .ConstraintExpr import ConstraintExpr, BoolExpr, ParamBinding, AssignExpr, StringExpr, BoolLike
+from .Builder import builder
 from .Core import (
     Refable,
     HasMetadata,
-    builder,
     non_library,
     EltPropertiesBase,
     SourceLocator,
@@ -112,17 +112,8 @@ class Connection:
         if len(self.ports) == 1:
             if not (self.flatten and isinstance(port0, BaseVector)):  # flatten can result in multiple connections
                 return  # single element connection, can be a naming operation
-        elif len(self.ports) == 2:
-            is_export = self._is_export()
-            if is_export:
-                ext_port, int_port = is_export
-                initializers = ext_port._get_initializers([])
-                if initializers:
-                    raise UnconnectableError(
-                        f"Connected boundary port {self.parent._path_name_of(ext_port, debug=True)} may not have initializers, "
-                        f"got {', '.join(['.'.join(path) + '=' + str(value) for _, path, value in initializers])}"
-                    )
-                return  # is an export, not a connection
+        elif len(self.ports) == 2 and self._is_export():
+            return  # is an export, not a connection
 
         # otherwise, is a link-mediated connection
         if self.link_instance is None:  # if link not yet defined, create using the first port as authoritative
@@ -143,10 +134,6 @@ class Connection:
         for port in ports_to_connect:
             if isinstance(self.parent, Block):  # check if bridge is needed
                 if port._block_parent() is self.parent:
-                    if port._get_initializers([]):
-                        raise UnconnectableError(
-                            f"Connected boundary port {self.parent._path_name_of(port, debug=True)} may not have initializers"
-                        )
                     if not isinstance(port, Port):
                         raise UnconnectableError(
                             f"Can't generate bridge for non-Port {self.parent._path_name_of(port, debug=True)}"
@@ -309,7 +296,12 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             Connection, List[Connection]
         ]()  # for net joins, joined connect -> prior connects
         self._constraints: List[ConstraintExpr] = []
-        self._assigns = IdentityDict[ConstraintExpr, ConstraintExpr]()  # target -> assign constraint
+        # target -> assign constraint, Connection for implicit-assign-from-connection, or ExternallyAssignedParamBinding
+        # this uses a universal Connection and only guards against assign / connect conflicts, connect-connect
+        # conflicts are handled via the connect mechanism
+        self._assigns = IdentityDict[
+            ConstraintExpr, Union[ConstraintExpr, Type[Connection], Type[ExternallyAssignedParamBinding]]
+        ]()
 
         self._name = StringExpr()._bind(NameBinding(self))
 
@@ -426,16 +418,6 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         named_metadata = {self._name_of(metadata): metadata for metadata in self._metadata}
         self._populate_metadata(pb.meta, named_metadata, ref_map)
 
-    def _populate_def_proto_port_init(self, pb: edgir.BlockLikeTypes, ref_map: Refable.RefMapType) -> None:
-        for port in self._ports:
-            for param, path, initializer in port._get_initializers([self._name_of(port)]):
-                AssignBinding.populate_assign_proto(
-                    edgir.add_pair(pb.constraints, f"(init){'.'.join(path)}"),
-                    param,
-                    param._to_expr_type(initializer),
-                    ref_map,
-                )
-
     def _collect_unassigned_params(self) -> List[List[str]]:
         """Walks through all params and checks that they have been assigned.
         TODO: return List[ConstraintExpr] when param names can be resolved."""
@@ -444,13 +426,8 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         unassigned: List[List[str]] = []
 
-        # TODO instead of filtering by binding, init should have assign record
         for param in self._parameters:
-            if (
-                param not in self._assigns
-                and param.initializer is None
-                and not isinstance(param.binding, ExternallyAssignedParamBinding)
-            ):
+            if param not in self._assigns:
                 unassigned.append([self._name_of(param)])
 
         for port in self._ports:
@@ -471,7 +448,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
                 unassigned.extend(self._collect_unassigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
-                if param not in self._assigns and param.initializer is None:
+                if param not in self._assigns:
                     unassigned.append(path + [container_port._name_of(param)])
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
@@ -523,23 +500,38 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         self._parent = parent
 
     def _check_constraint(self, constraint: ConstraintExpr) -> None:
+        from .Link import Link
+
         def check_subexpr(expr: Union[ConstraintExpr, BasePort]) -> None:  # TODO rewrite this whole method
             if isinstance(expr, ConstraintExpr) and isinstance(expr.binding, ParamBinding):
                 expr_parent = expr.binding.parent
+                expr_parent_parent = expr_parent._parent  # may be None for top-level
+                if expr_parent is self or expr_parent_parent is self:
+                    return  # ok, references own parameter or subblock's parameter
+
                 if isinstance(expr_parent, BasePort):
                     expr_block_parent = expr_parent._block_parent()
                     assert expr_block_parent is not None
-                    expr_parent = expr_block_parent
+                    if expr_block_parent is self:
+                        return  # ok, references own port's parameter
+                    expr_block_parent_parent = expr_block_parent._parent
+                    if expr_block_parent_parent is self:
+                        return  # allow references to subblocks' ports' parameters
+                elif isinstance(expr_parent, Link):
+                    assert isinstance(expr_parent_parent, BasePort)
+                    expr_port_parent = expr_parent_parent._block_parent()  # resolve to port's parent block
+                    assert expr_port_parent is not None
+                    if expr_port_parent is self:
+                        return  # ok, references own port's link's parameter
+                    expr_port_parent_parent = expr_port_parent._parent
+                    if expr_port_parent_parent is self:
+                        # TODO: deprecate this
+                        return  # for now, allow subblocks port link parameter, until we can reference connection links
 
-                expr_parent_parent = expr_parent._parent  # may be None for top-level
-                if isinstance(expr_parent_parent, BasePort):  # resolve Link parent port to parent block
-                    expr_parent_parent = expr_parent_parent._block_parent()
-
-                if not (expr_parent is self or expr_parent_parent is self):
-                    raise UnreachableParameterError(
-                        f"In {self}, constraint references unreachable parameter {expr}. "
-                        "Only own parameters, or immediate contained blocks' parameters can be accessed."
-                    )
+                raise UnreachableParameterError(
+                    f"In {self}, constraint references unreachable parameter {expr}. "
+                    "Only own parameters, or immediate contained blocks' parameters can be accessed."
+                )
             elif isinstance(expr, BasePort):
                 block_parent = cast(BaseBlock, expr._block_parent())
                 assert block_parent is not None
@@ -603,6 +595,14 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
 
         return constraint
 
+    def _assign_initializer(
+        self, target: ConstraintExpr[ConstrType, Any], value: Union[ConstraintExpr[ConstrType, Any], ConstrType]
+    ) -> None:
+        """Adds an initializer assignment statement for the target parameter.
+        Generates lazy naming from elt and postfix."""
+        assign = self.assign(target, value)
+        self._namer.add_name(assign, lambda: f"(init){'.'.join(self._path_of(target))}")
+
     T = TypeVar("T", bound=BasePort)
 
     def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
@@ -631,6 +631,10 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         if doc is not None:
             self._port_docs[elt] = doc
 
+        for param in elt._recursive_parameters():
+            if param.initializer is not None:
+                self._assign_initializer(param, param.initializer)
+
         return elt
 
     ConstraintType = TypeVar("ConstraintType", bound=ConstraintExpr)
@@ -650,8 +654,7 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
         self._parameters.append(elt)
         self._namer.add_expected(elt, SourceLocator.from_caller())
         if elt.initializer is not None:
-            assign = self.assign(elt, elt.initializer)
-            self._namer.add_name(assign, lambda: f"(init){self._name_of(elt)}")
+            self._assign_initializer(elt, elt.initializer)
 
         if doc is not None:
             self._param_docs[elt] = doc
@@ -745,7 +748,7 @@ class BaseBlockDisallowedPortParamAssigns(BaseBlock):
                 assigned.extend(self._collect_assigned_port_params(port, path + [container_port._name_of(port)]))
 
             for param in container_port._parameters:
-                if param in self._assigns or param.initializer is not None:
+                if param in self._assigns:
                     assigned.append(path + [container_port._name_of(param)])
         elif isinstance(container_port, Vector):
             if container_port._elts is not None:
