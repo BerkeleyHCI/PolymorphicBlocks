@@ -6,7 +6,7 @@ from typing import *
 from typing_extensions import override
 
 from .. import edgir
-from .Array import BaseVector, DerivedVector, Vector
+from .Array import BaseVector, DerivedVector
 from .Blocks import BaseBlock, Connection, BaseBlockMeta, BaseBlockDisallowedPortParamAssigns
 from .Builder import builder
 from .Core import non_library
@@ -49,7 +49,6 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
         self._populate_def_proto_block_base(pb)
         self._populate_def_proto_block_contents(pb, ref_map)
         self._populate_def_proto_description(pb, ref_map)
-        # specifically ignore the port initializers
 
         # actually generate the links and connects
         delegated_connects = self._all_delegated_connects()
