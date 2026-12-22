@@ -105,7 +105,6 @@ class Link(BaseBlockDisallowedPortParamAssigns, BaseBlock, metaclass=LinkMeta):
     def Port(self, tpe: T, *, optional: BoolLike = False, doc: Optional[str] = None) -> T:
         port_had_initializer = False
         for param in tpe._recursive_parameters():
-            self._assigns[param] = ExternallyAssignedParamBinding  # link port params set by block side
             if param.initializer is not None:
                 port_had_initializer = True
                 warnings.warn(
