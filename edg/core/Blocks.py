@@ -11,7 +11,7 @@ from typing_extensions import override
 
 from .. import edgir
 from .Array import BaseVector, Vector
-from .Binding import AssignBinding, NameBinding, InitParamBinding
+from .Binding import AssignBinding, NameBinding, ExternallyAssignedParamBinding
 from .ConstraintExpr import ConstraintExpr, BoolExpr, ParamBinding, AssignExpr, StringExpr, BoolLike
 from .Builder import builder
 from .Core import (
@@ -296,10 +296,12 @@ class BaseBlock(HasMetadata, NamingContainer, metaclass=BaseBlockMeta):
             Connection, List[Connection]
         ]()  # for net joins, joined connect -> prior connects
         self._constraints: List[ConstraintExpr] = []
-        # target -> assign constraint, Connection for implicit-assign-from-connection, or InitParamBinding for init args
+        # target -> assign constraint, Connection for implicit-assign-from-connection, or ExternallyAssignedParamBinding
         # this uses a universal Connection and only guards against assign / connect conflicts, connect-connect
         # conflicts are handled via the connect mechanism
-        self._assigns = IdentityDict[ConstraintExpr, Union[ConstraintExpr, Type[Connection], Type[InitParamBinding]]]()
+        self._assigns = IdentityDict[
+            ConstraintExpr, Union[ConstraintExpr, Type[Connection], Type[ExternallyAssignedParamBinding]]
+        ]()
 
         self._name = StringExpr()._bind(NameBinding(self))
 

@@ -288,6 +288,7 @@ class MultipackBlock(Block):
             raise TypeError()
         self.packed_assign(new_param, packed_param)
         self._parameters.append(new_param)
+        self._assigns[new_param] = ExternallyAssignedParamBinding
         self._namer.add_expected(new_param, SourceLocator.from_caller())
         return new_param
 

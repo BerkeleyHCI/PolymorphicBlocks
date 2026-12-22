@@ -23,7 +23,7 @@ from . import (
     ArrayStringLike,
 )
 from .Array import BaseVector, Vector
-from .Binding import InitParamBinding
+from .Binding import InitParamBinding, ExternallyAssignedParamBinding
 from .Blocks import BaseBlock, Connection, BlockElaborationState, AbstractBlockProperty, BaseBlockMeta
 from .ConstraintExpr import BoolLike, FloatLike, IntLike, RangeLike, StringLike
 from .ConstraintExpr import ConstraintExpr, BoolExpr, FloatExpr, IntExpr, RangeExpr, StringExpr
@@ -337,7 +337,7 @@ class Block(BaseBlock, metaclass=BlockMeta):
             self._init_params: Dict[str, ConstraintExpr]
             for param_name, param in self._init_params.items():
                 self._parameters.append(param)
-                self._assigns[param] = InitParamBinding
+                self._assigns[param] = ExternallyAssignedParamBinding
                 self._namer.add_expected(param, SourceLocator.from_caller())
                 self._namer.add_name(param, param_name)
             delattr(self, "_init_params")
