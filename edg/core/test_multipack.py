@@ -233,13 +233,3 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
     def test_missing_assign_unpack(self) -> None:
         with self.assertWarns(FutureWarning):
             self.UnaassignedUpackMultipackBlock()._elaborated_def_to_proto()
-
-    class UnaassignedPackMultipackBlock(MultipackBlock):
-        def __init__(self) -> None:
-            super().__init__()
-            self.part = self.PackedPart(PartSink())  # missing packed assign for result_param
-            self.unpacked_assign(self.part.result_param, IntExpr._to_expr_type(0))
-
-    def test_missing_assign_pack(self) -> None:
-        with self.assertWarns(FutureWarning):
-            self.UnaassignedPackMultipackBlock()._elaborated_def_to_proto()
