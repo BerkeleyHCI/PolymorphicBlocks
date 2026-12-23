@@ -12,9 +12,9 @@ from .ScalaCompilerInterface import ScalaCompiler
 
 @abstract_block
 class PartSink(Block):
-    def __init__(self) -> None:
+    def __init__(self, param: FloatLike = 0) -> None:
         super().__init__()
-        self.param = self.Parameter(FloatExpr())
+        self.param = self.ArgParameter(param)
         self.result_param = self.Parameter(IntExpr())
         self.sink = self.Port(TestPortSink(), optional=True)
 
@@ -224,3 +224,23 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
             redirect_stderr(io.StringIO()),
         ):  # suppress generator error
             self.compiled = ScalaCompiler.compile(InvalidMultipackDesign)
+
+    class UnaassignedUpackMultipackBlock(MultipackBlock):
+        def __init__(self) -> None:
+            super().__init__()
+            self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
+            self.param = self.PackedParameter(self.part.param)
+
+    def test_missing_assign_unpack(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnaassignedUpackMultipackBlock()._elaborated_def_to_proto()
+
+    class UnaassignedPackMultipackBlock(MultipackBlock):
+        def __init__(self) -> None:
+            super().__init__()
+            self.part = self.PackedPart(PartSink())  # missing packed assign for result_param
+            self.unpacked_assign(self.part.result_param, IntExpr._to_expr_type(0))
+
+    def test_missing_assign_pack(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnaassignedPackMultipackBlock()._elaborated_def_to_proto()

@@ -168,9 +168,17 @@ class MultipackBlock(Block):
         unassigned = super()._collect_unassigned_params()
 
         for packed_block, packed_assign_dict in self._packed_assigns_by_packed_block.items():
-            # check that blocks have their parameters assigned via packed assign,
+            # check that blocks have their init-arg parameters assigned via packed assign,
             # assuming that an abstract block does not assign its own parameters
             assigned_params = IdentitySet[ConstraintExpr](*packed_assign_dict.values())
+            for param in packed_block._parameters:
+                if param not in assigned_params and isinstance(param.binding, ExternallyAssignedParamBinding):
+                    unassigned.append([self._name_of(packed_block), packed_block._path_name_of(param)])
+
+        for packed_block, unpacked_assign_dict in self._unpacked_assigns_by_packed_block.items():
+            # check that blocks have their parameters assigned via packed assign,
+            # assuming that an abstract block does not assign its own parameters
+            assigned_params = IdentitySet[ConstraintExpr](*unpacked_assign_dict.values())
             for param in packed_block._parameters:
                 if param not in assigned_params and not isinstance(param.binding, ExternallyAssignedParamBinding):
                     unassigned.append([self._name_of(packed_block), packed_block._path_name_of(param)])
