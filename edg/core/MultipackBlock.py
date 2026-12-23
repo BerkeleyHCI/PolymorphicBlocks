@@ -163,6 +163,20 @@ class MultipackBlock(Block):
                 return []  # packed ports delegate their implementations
         return super()._collect_unassigned_port_params(container_port, path)
 
+    @override
+    def _collect_unassigned_params(self) -> List[List[str]]:
+        unassigned = super()._collect_unassigned_params()
+
+        for packed_block, packed_assign_dict in self._packed_assigns_by_packed_block.items():
+            # check that blocks have their parameters assigned via packed assign,
+            # assuming that an abstract block does not assign its own parameters
+            assigned_params = IdentitySet[ConstraintExpr](*packed_assign_dict.values())
+            for param in packed_block._parameters:
+                if param not in assigned_params and not isinstance(param.binding, ExternallyAssignedParamBinding):
+                    unassigned.append([self._name_of(packed_block), packed_block._path_name_of(param)])
+
+        return unassigned
+
     PackedPartType = TypeVar("PackedPartType", bound=Union[Block, PackedBlockArray])
 
     def PackedPart(self, tpe: PackedPartType) -> PackedPartType:
