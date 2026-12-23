@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any, cast
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any, cast, Iterable, Type
 from typing_extensions import deprecated, override, TypeVar
 
 from .Array import Vector
@@ -167,32 +167,21 @@ class MultipackBlock(Block):
     def _collect_unassigned_params(self) -> List[List[str]]:
         unassigned = super()._collect_unassigned_params()
 
-        for packed_block, packed_assign_dict in self._packed_assigns_by_packed_block.items():
-            # check that blocks have their init-arg parameters assigned via packed assign,
-            # assuming that an abstract block does not assign its own parameters
-            if isinstance(packed_block, Block):
-                packed_constrs = [cast(ConstraintExpr, elt) for elt in packed_assign_dict.values()]
-                packed_block_sample = packed_block
-            elif isinstance(packed_block, PackedBlockArray):
-                packed_constrs = [cast(PackedBlockParamArray, arr).param for arr in packed_assign_dict.values()]
-                assert packed_block._elt_sample is not None
-                packed_block_sample = packed_block._elt_sample
-            else:
-                raise TypeError()
+        T = TypeVar("T")
 
-            assigned_constrs = IdentitySet[ConstraintExpr](*packed_constrs)
-            for param in packed_block_sample._parameters:
-                if param not in assigned_constrs and isinstance(param.binding, ExternallyAssignedParamBinding):
-                    unassigned.append([self._name_of(packed_block), packed_block_sample._path_name_of(param)])
+        def cast_array(tpe: Type[T], arr: Iterable[Any]) -> List[T]:
+            for elt in arr:
+                assert isinstance(elt, tpe), f"Expected type {tpe}, but got {type(elt)}"
+            return [cast(T, elt) for elt in arr]
 
         for packed_block, unpacked_assign_dict in self._unpacked_assigns_by_packed_block.items():
             # check that blocks have their parameters assigned via packed assign,
             # assuming that an abstract block does not assign its own parameters
             if isinstance(packed_block, Block):
-                packed_constrs = [cast(ConstraintExpr, elt) for elt in unpacked_assign_dict.values()]
+                packed_constrs = cast_array(ConstraintExpr, unpacked_assign_dict.values())  # type: ignore[type-abstract]
                 packed_block_sample = packed_block
             elif isinstance(packed_block, PackedBlockArray):
-                packed_constrs = [cast(PackedBlockParam, arr).param for arr in unpacked_assign_dict.values()]
+                packed_constrs = [elt.param for elt in cast_array(PackedBlockParam, unpacked_assign_dict.values())]
                 assert packed_block._elt_sample is not None
                 packed_block_sample = packed_block._elt_sample
             else:
