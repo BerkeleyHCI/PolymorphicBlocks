@@ -40,10 +40,9 @@ class MultipackBlockSink(MultipackBlock):
 class TestBlockContainerSink(Block):
     def __init__(self) -> None:
         super().__init__()
-        self.inner = self.Block(PartSink())
         self.param = self.Parameter(FloatExpr())
+        self.inner = self.Block(PartSink(self.param))
         self.sink = self.Export(self.inner.sink)
-        self.assign(self.inner.param, self.param)
 
 
 class TopMultipackDesign(DesignTop):
@@ -67,7 +66,7 @@ class TopMultipackDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 6)
+        self.assertEqual(len(self.constraints), 7)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
@@ -152,7 +151,7 @@ class TopMultipackArrayDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 5)
+        self.assertEqual(len(self.constraints), 6)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
