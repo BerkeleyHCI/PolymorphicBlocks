@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import warnings
-from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any
+from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any, cast
 from typing_extensions import deprecated, override, TypeVar
 
 from .Array import Vector
@@ -50,7 +50,7 @@ PackedBlockElement = TypeVar("PackedBlockElement", covariant=True, bound=Block, 
 
 class PackedBlockArray(Generic[PackedBlockElement]):
     """A container "block" (for multipack packing only) for an arbitrary-length array of Blocks.
-    This is meant to be analogous to Vector (port arrays), though there isn't an use case for this in general
+    This is meant to be analogous to Vector (port arrays), though there isn't a use case for this in general
     (non-multipack) core infrastructure yet.
 
     Same rules for tpe as PackedPart()"""
@@ -170,18 +170,38 @@ class MultipackBlock(Block):
         for packed_block, packed_assign_dict in self._packed_assigns_by_packed_block.items():
             # check that blocks have their init-arg parameters assigned via packed assign,
             # assuming that an abstract block does not assign its own parameters
-            assigned_params = IdentitySet[ConstraintExpr](*packed_assign_dict.values())
-            for param in packed_block._parameters:
-                if param not in assigned_params and isinstance(param.binding, ExternallyAssignedParamBinding):
-                    unassigned.append([self._name_of(packed_block), packed_block._path_name_of(param)])
+            if isinstance(packed_block, Block):
+                packed_constrs = [cast(ConstraintExpr, elt) for elt in packed_assign_dict.values()]
+                packed_block_sample = packed_block
+            elif isinstance(packed_block, PackedBlockArray):
+                packed_constrs = [cast(PackedBlockParamArray, arr).param for arr in packed_assign_dict.values()]
+                assert packed_block._elt_sample is not None
+                packed_block_sample = packed_block._elt_sample
+            else:
+                raise TypeError()
+
+            assigned_constrs = IdentitySet[ConstraintExpr](*packed_constrs)
+            for param in packed_block_sample._parameters:
+                if param not in assigned_constrs and isinstance(param.binding, ExternallyAssignedParamBinding):
+                    unassigned.append([self._name_of(packed_block), packed_block_sample._path_name_of(param)])
 
         for packed_block, unpacked_assign_dict in self._unpacked_assigns_by_packed_block.items():
             # check that blocks have their parameters assigned via packed assign,
             # assuming that an abstract block does not assign its own parameters
-            assigned_params = IdentitySet[ConstraintExpr](*unpacked_assign_dict.values())
-            for param in packed_block._parameters:
-                if param not in assigned_params and not isinstance(param.binding, ExternallyAssignedParamBinding):
-                    unassigned.append([self._name_of(packed_block), packed_block._path_name_of(param)])
+            if isinstance(packed_block, Block):
+                packed_constrs = [cast(ConstraintExpr, elt) for elt in unpacked_assign_dict.values()]
+                packed_block_sample = packed_block
+            elif isinstance(packed_block, PackedBlockArray):
+                packed_constrs = [cast(PackedBlockParam, arr).param for arr in unpacked_assign_dict.values()]
+                assert packed_block._elt_sample is not None
+                packed_block_sample = packed_block._elt_sample
+            else:
+                raise TypeError()
+
+            assigned_constrs = IdentitySet[ConstraintExpr](*packed_constrs)
+            for param in packed_block_sample._parameters:
+                if param not in assigned_constrs and not isinstance(param.binding, ExternallyAssignedParamBinding):
+                    unassigned.append([self._name_of(packed_block), packed_block_sample._path_name_of(param)])
 
         return unassigned
 
