@@ -49,7 +49,7 @@ class JlcResistorArray(PartsTableSelectorFootprint, JlcTableSelector, TableResis
             new_cols = cls.parse_full_description(row[cls.DESCRIPTION_COL], cls.DESCRIPTION_PARSERS)
             if new_cols is None:
                 return None
-            new_cols[cls.VOLTAGE_RATING] = RangeExpr.ALL  # not specified in datasheet
+            new_cols[cls.VOLTAGE_RATING] = RangeExpr.ALL  # not specified in table
 
             new_cols[cls.KICAD_FOOTPRINT] = footprint
             new_cols.update(cls._parse_jlcpcb_common(row))

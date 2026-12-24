@@ -127,8 +127,9 @@ class MultipackBlock(Block):
     """A block that represents a packed single device that is composed of other blocks - for example,
     a dual-pack opamp or quad-pack (or n-pack) resistor array.
 
-    This allows the single element blocks (eg, single opamp or single resistor) to be packed into these as
-    a type of cross-hierarchy optimization, specified at the top level.
+    This allows the single element abstract blocks (eg, single opamp or single resistor) to be packed into these
+    as a type of cross-hierarchy optimization, specified at the top level. This must assign parameters of
+    packed abstract blocks.
 
     While this block can be directly instantiated (and will do what you think) anywhere, using this in libraries
     is not recommended - instead use the single-element blocks (to make libraries as general as possible, without
