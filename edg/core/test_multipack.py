@@ -12,9 +12,9 @@ from .ScalaCompilerInterface import ScalaCompiler
 
 @abstract_block
 class PartSink(Block):
-    def __init__(self) -> None:
+    def __init__(self, param: FloatLike = 0) -> None:
         super().__init__()
-        self.param = self.Parameter(FloatExpr())
+        self.param = self.ArgParameter(param)
         self.result_param = self.Parameter(IntExpr())
         self.sink = self.Port(TestPortSink(), optional=True)
 
@@ -33,17 +33,17 @@ class MultipackBlockSink(MultipackBlock):
         self.param2 = self.PackedParameter(self.sink2.param)
 
         self.result_param = self.Parameter(IntExpr())
+        self.assign(self.result_param, 0)
         self.unpacked_assign(self.sink1.result_param, self.result_param)
         self.unpacked_assign(self.sink2.result_param, self.result_param)
 
 
 class TestBlockContainerSink(Block):
-    def __init__(self) -> None:
+    def __init__(self, param: FloatLike = 0) -> None:
         super().__init__()
-        self.inner = self.Block(PartSink())
-        self.param = self.Parameter(FloatExpr())
+        self.param = self.ArgParameter(param)
+        self.inner = self.Block(PartSink(self.param))
         self.sink = self.Export(self.inner.sink)
-        self.assign(self.inner.param, self.param)
 
 
 class TopMultipackDesign(DesignTop):
@@ -67,7 +67,7 @@ class TopMultipackDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 6)
+        self.assertEqual(len(self.constraints), 8)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
@@ -152,7 +152,7 @@ class TopMultipackArrayDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 5)
+        self.assertEqual(len(self.constraints), 7)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
@@ -224,3 +224,25 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
             redirect_stderr(io.StringIO()),
         ):  # suppress generator error
             self.compiled = ScalaCompiler.compile(InvalidMultipackDesign)
+
+    class UnusedPackedParamUnpackMultipackBlock(MultipackBlock):
+        def __init__(self) -> None:
+            super().__init__()
+            self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
+            self.result_param = self.Parameter(IntExpr())
+            self.assign(self.result_param, 0)
+            self.unpacked_assign(self.part.result_param, self.result_param)
+
+    def test_missing_packed_param(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnusedPackedParamUnpackMultipackBlock()._elaborated_def_to_proto()
+
+    class UnassignedUnpackMultipackBlock(MultipackBlock):
+        def __init__(self) -> None:
+            super().__init__()
+            self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
+            self.param = self.PackedParameter(self.part.param)
+
+    def test_missing_assign_unpack(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnassignedUnpackMultipackBlock()._elaborated_def_to_proto()

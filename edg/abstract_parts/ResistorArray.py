@@ -24,13 +24,16 @@ class ResistorArray(MultipackDevice, MultipackBlock, HasStandardFootprint):
         self.b = self.PackedExport(self.elements.ports_array(lambda x: x.b))
         self.resistances = self.PackedParameter(self.elements.params_array(lambda x: x.resistance))
         self.powers = self.PackedParameter(self.elements.params_array(lambda x: x.power))
+        self.voltages = self.PackedParameter(self.elements.params_array(lambda x: x.voltage))
 
         self.actual_count = self.Parameter(IntExpr())
         self.actual_resistance = self.Parameter(RangeExpr())
         self.actual_power_rating = self.Parameter(RangeExpr())  # per element
+        self.actual_voltage_rating = self.Parameter(RangeExpr())  # per element
 
         self.unpacked_assign(self.elements.params(lambda x: x.actual_resistance), self.actual_resistance)
         self.unpacked_assign(self.elements.params(lambda x: x.actual_power_rating), self.actual_power_rating)
+        self.unpacked_assign(self.elements.params(lambda x: x.actual_voltage_rating), self.actual_voltage_rating)
 
     @override
     def contents(self) -> None:
@@ -95,11 +98,14 @@ class ResistorArrayStandardFootprint(StandardFootprint[ResistorArray]):
 class TableResistorArray(PartsTableSelector, ResistorArray):
     RESISTANCE = PartsTableColumn(Range)
     POWER_RATING = PartsTableColumn(Range)
+    VOLTAGE_RATING = PartsTableColumn(Range)
     COUNT = PartsTableColumn(int)
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.generator_param(self.count, self.a.requested(), self.b.requested(), self.resistances, self.powers)
+        self.generator_param(
+            self.count, self.a.requested(), self.b.requested(), self.resistances, self.powers, self.voltages
+        )
 
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
@@ -113,9 +119,14 @@ class TableResistorArray(PartsTableSelector, ResistorArray):
         powers_max = max([power.upper for power in self.get(self.powers)])
         powers_hull = Range(powers_min, powers_max)
 
+        voltages_min = min([voltage.lower for voltage in self.get(self.voltages)])
+        voltages_max = max([voltage.upper for voltage in self.get(self.voltages)])
+        voltages_hull = Range(voltages_min, voltages_max)
+
         return (
             row[self.RESISTANCE].fuzzy_in(resistance_intersect)
             and powers_hull.fuzzy_in(row[self.POWER_RATING])
+            and voltages_hull.fuzzy_in(row[self.VOLTAGE_RATING])
             and (self.get(self.count) == 0 or self.get(self.count) == row[self.COUNT])
             and (
                 row[self.COUNT] >= len(self.get(self.a.requested()))
@@ -135,3 +146,4 @@ class TableResistorArray(PartsTableSelector, ResistorArray):
         self.assign(self.actual_count, row[self.COUNT])
         self.assign(self.actual_resistance, row[self.RESISTANCE])
         self.assign(self.actual_power_rating, row[self.POWER_RATING])
+        self.assign(self.actual_voltage_rating, row[self.VOLTAGE_RATING])

@@ -8,14 +8,17 @@ from .JlcPart import DescriptionParser, JlcTableSelector
 
 
 class JlcResistorArray(PartsTableSelectorFootprint, JlcTableSelector, TableResistorArray):
-    SERIES_PACKAGE_FOOTPRINT_MAP = {
-        ("4D03", "0603_x4"): "Resistor_SMD:R_Array_Concave_4x0603",  # 1206 overall size
+    SERIES_PACKAGE_FOOTPRINT_VOLTAGE_MAP = {
+        ("4D03", "0603_x4"): ("Resistor_SMD:R_Array_Concave_4x0603", 50),  # 1206 overall size
         (
             "4D03",
             "RES-ARRAY-SMD",
-        ): "Resistor_SMD:R_Array_Concave_4x0603",  # same as above, but inconsistent footprint field
-        ("4D02", "0402_x4"): "Resistor_SMD:R_Array_Concave_4x0402",  # 2x1mm overall size
-        ("RC-M", "0402_x4"): "Resistor_SMD:R_Array_Convex_4x0402",  # 2x1mm overall size
+        ): (
+            "Resistor_SMD:R_Array_Concave_4x0603",
+            50,
+        ),  # same as above, but inconsistent footprint field
+        ("4D02", "0402_x4"): ("Resistor_SMD:R_Array_Concave_4x0402", 50),  # 2x1mm overall size
+        ("RC-M", "0402_x4"): ("Resistor_SMD:R_Array_Convex_4x0402", 50),  # 2x1mm overall size
     }
 
     DESCRIPTION_PARSERS: List[DescriptionParser] = [
@@ -39,16 +42,19 @@ class JlcResistorArray(PartsTableSelectorFootprint, JlcTableSelector, TableResis
                 return None
 
             footprint = None
-            for (series, package), map_footprint in cls.SERIES_PACKAGE_FOOTPRINT_MAP.items():
+            max_voltage = 0
+            for (series, package), (map_footprint, map_max_voltage) in cls.SERIES_PACKAGE_FOOTPRINT_VOLTAGE_MAP.items():
                 if row[cls.PART_NUMBER_COL].startswith(series) and row[cls._PACKAGE_HEADER] == package:
                     assert footprint is None, f"multiple footprint rules match {row[cls.PART_NUMBER_COL]}"
                     footprint = map_footprint
+                    max_voltage = map_max_voltage
             if footprint is None:
                 return None
 
             new_cols = cls.parse_full_description(row[cls.DESCRIPTION_COL], cls.DESCRIPTION_PARSERS)
             if new_cols is None:
                 return None
+            new_cols[cls.VOLTAGE_RATING] = Range(-max_voltage, max_voltage)
 
             new_cols[cls.KICAD_FOOTPRINT] = footprint
             new_cols.update(cls._parse_jlcpcb_common(row))
