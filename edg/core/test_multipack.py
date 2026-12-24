@@ -224,7 +224,7 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
         ):  # suppress generator error
             self.compiled = ScalaCompiler.compile(InvalidMultipackDesign)
 
-    class UnaassignedUpackMultipackBlock(MultipackBlock):
+    class UnaassignedUnpackMultipackBlock(MultipackBlock):
         def __init__(self) -> None:
             super().__init__()
             self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
@@ -232,4 +232,4 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
 
     def test_missing_assign_unpack(self) -> None:
         with self.assertWarns(FutureWarning):
-            self.UnaassignedUpackMultipackBlock()._elaborated_def_to_proto()
+            self.UnaassignedUnpackMultipackBlock()._elaborated_def_to_proto()
