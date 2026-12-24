@@ -67,7 +67,7 @@ class TopMultipackDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 7)
+        self.assertEqual(len(self.constraints), 8)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
@@ -152,7 +152,7 @@ class TopMultipackArrayDesignTestCase(unittest.TestCase):
         self.constraints = list(map(lambda pair: pair.value, pb.constraints))
 
     def test_constraints_count(self) -> None:  # so individual cases (export / assigns) can still pass
-        self.assertEqual(len(self.constraints), 6)
+        self.assertEqual(len(self.constraints), 7)
 
     def test_export_tunnel(self) -> None:
         expected_constr = edgir.ValueExpr()
