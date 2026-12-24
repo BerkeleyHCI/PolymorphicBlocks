@@ -39,9 +39,9 @@ class MultipackBlockSink(MultipackBlock):
 
 
 class TestBlockContainerSink(Block):
-    def __init__(self) -> None:
+    def __init__(self, param: FloatLike = 0) -> None:
         super().__init__()
-        self.param = self.Parameter(FloatExpr())
+        self.param = self.ArgParameter(param)
         self.inner = self.Block(PartSink(self.param))
         self.sink = self.Export(self.inner.sink)
 

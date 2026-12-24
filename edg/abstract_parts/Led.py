@@ -321,6 +321,14 @@ class IndicatorSinkPackedRgbLed(MultipackDevice, MultipackBlock):
         self.green = self.PackedPart(IndicatorSinkLed(current_draw=RangeExpr()))
         self.blue = self.PackedPart(IndicatorSinkLed(current_draw=RangeExpr()))
 
+        self.red_color = self.PackedParameter(self.red.color)
+        self.green_color = self.PackedParameter(self.green.color)
+        self.blue_color = self.PackedParameter(self.blue.color)
+
+        self.require((self.red_color == Led.Red) | (self.red_color == ""))
+        self.require((self.green_color == Led.Green) | (self.green_color == ""))
+        self.require((self.blue_color == Led.Blue) | (self.blue_color == ""))
+
         self.red_sig = self.PackedExport(self.red.signal)
         self.green_sig = self.PackedExport(self.green.signal)
         self.blue_sig = self.PackedExport(self.blue.signal)

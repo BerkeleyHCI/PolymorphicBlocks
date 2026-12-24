@@ -100,7 +100,7 @@ class AnalogClampZenerDiode(Protection, KiCadImportableBlock):
         self.diode = self.Block(ZenerDiode(zener_voltage=voltage))
 
         self.gnd = self.Port(Ground(), [Common])
-        self.signal_in = self.Port(AnalogSink(), [Input])
+        self.signal_in = self.Port(AnalogSink(current_draw=RangeExpr()), [Input])
         self.signal_out = self.Port(
             AnalogSource(
                 voltage=self.signal_in.link().voltage.intersect(
