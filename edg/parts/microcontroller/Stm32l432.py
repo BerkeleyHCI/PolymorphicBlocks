@@ -178,7 +178,7 @@ class Stm32l432_Device(
                     {"scl": ["PA9", "PB6"], "sda": ["PA10", "PB7"]},  # TODO shared resource w/ I2C controller
                 ),
                 PeripheralFixedResource("USART2", uart_model, {"tx": ["PA9"], "rx": ["PA10"]}),
-                PeripheralFixedResource("CAN", can_model, {"tx": ["PA12"], "rx": ["PA11"]}),
+                PeripheralFixedResource("CAN", can_model, {"txd": ["PA12"], "rxd": ["PA11"]}),
                 PeripheralFixedResource(
                     "USB", UsbDevicePort(speed=UsbLink.UsbFullSpeedOnly), {"dp": ["PA12"], "dm": ["PA11"]}
                 ),

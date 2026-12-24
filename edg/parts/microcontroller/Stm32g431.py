@@ -206,7 +206,7 @@ class Stm32g431_Device(
                 PeripheralFixedResource("I2C2", i2c_model, {"scl": ["PA9"], "sda": ["PA8", "PF0"]}),
                 PeripheralFixedResource("I2C2_T", i2c_target_model, {"scl": ["PA9"], "sda": ["PA8", "PF0"]}),
                 PeripheralFixedResource("I2C3", i2c_model, {"scl": ["PA8"], "sda": ["PB5"]}),
-                PeripheralFixedResource("FDCAN", fdcan_model, {"tx": ["PA12", "PB9"], "rx": ["PA11", "PB8"]}),
+                PeripheralFixedResource("FDCAN", fdcan_model, {"txd": ["PA12", "PB9"], "rxd": ["PA11", "PB8"]}),
                 PeripheralFixedResource(
                     "SWD",
                     SwdTargetPort(DigitalBidir.empty()),

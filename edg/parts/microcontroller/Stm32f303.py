@@ -234,7 +234,7 @@ class Nucleo_F303k8(
                     "USART3", uart_model, {"tx": ["PB10", "PC10", "PB9"], "rx": ["PB11", "PC11", "PB8"]}  # 1/3 check
                 ),
                 PeripheralFixedResource("USART1", uart_model, {"tx": ["PA9", "PB6"], "rx": ["PA10", "PB7"]}),
-                PeripheralFixedResource("CAN", can_model, {"tx": ["PA12", "PB9"], "rx": ["PA11", "PB8"]}),
+                PeripheralFixedResource("CAN", can_model, {"txd": ["PA12", "PB9"], "rxd": ["PA11", "PB8"]}),
                 PeripheralFixedResource(
                     "I2C1", i2c_model, {"scl": ["PA15", "PB6", "PB8"], "sda": ["PA14", "PB7", "PB9"]}
                 ),
