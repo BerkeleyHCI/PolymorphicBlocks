@@ -4,8 +4,7 @@ from typing_extensions import override
 
 from . import *
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
-from .test_block import TestBlock
-from .test_mixin import TestMixin, TestMixinBase, TestMixinConcreteBlock
+from .test_mixin import TestMixin, TestMixinBase
 
 
 class BadMixinDefinitionTestCase(unittest.TestCase):
@@ -43,3 +42,14 @@ class BadMixinUsageTestCase(unittest.TestCase):
     def test_bad_base_mixin(self) -> None:
         with self.assertRaises(EdgTypeError):
             self.BadBaseMixin()._elaborated_def_to_proto()
+
+    class UnassignedMixinBlock(Block):
+        @override
+        def contents(self) -> None:
+            super().contents()
+            self.block = self.Block(TestMixinBase())
+            self.mixin = self.block.with_mixin(TestMixin(mixin_float=FloatExpr()))
+
+    def test_unassigned_mixin_param(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnassignedMixinBlock()._elaborated_def_to_proto()
