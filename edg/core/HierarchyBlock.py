@@ -497,6 +497,10 @@ class Block(BaseBlock, metaclass=BlockMeta):
             for param in block._parameters:
                 if param not in self._assigns and isinstance(param.binding, InitParamBinding):
                     unassigned.append([self._name_of(block), block._name_of(param)])
+            for mixin in block._mixins:
+                for param in mixin._parameters:
+                    if param not in self._assigns and isinstance(param.binding, InitParamBinding):
+                        unassigned.append([self._name_of(block), mixin._name_of(param)])
 
         return unassigned
 
