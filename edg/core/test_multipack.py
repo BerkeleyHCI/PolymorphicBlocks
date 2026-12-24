@@ -33,6 +33,7 @@ class MultipackBlockSink(MultipackBlock):
         self.param2 = self.PackedParameter(self.sink2.param)
 
         self.result_param = self.Parameter(IntExpr())
+        self.assign(self.result_param, 0)
         self.unpacked_assign(self.sink1.result_param, self.result_param)
         self.unpacked_assign(self.sink2.result_param, self.result_param)
 
@@ -224,7 +225,19 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
         ):  # suppress generator error
             self.compiled = ScalaCompiler.compile(InvalidMultipackDesign)
 
-    class UnaassignedUnpackMultipackBlock(MultipackBlock):
+    class UnusedPackedParamUnpackMultipackBlock(MultipackBlock):
+        def __init__(self) -> None:
+            super().__init__()
+            self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
+            self.result_param = self.Parameter(IntExpr())
+            self.assign(self.result_param, 0)
+            self.unpacked_assign(self.part.result_param, self.result_param)
+
+    def test_missing_packed_param(self) -> None:
+        with self.assertWarns(FutureWarning):
+            self.UnusedPackedParamUnpackMultipackBlock()._elaborated_def_to_proto()
+
+    class UnassignedUnpackMultipackBlock(MultipackBlock):
         def __init__(self) -> None:
             super().__init__()
             self.part = self.PackedPart(PartSink())  # missing unpacked assign for result_param
@@ -232,4 +245,4 @@ class InvalidMultipackDesignTestCase(unittest.TestCase):
 
     def test_missing_assign_unpack(self) -> None:
         with self.assertWarns(FutureWarning):
-            self.UnaassignedUnpackMultipackBlock()._elaborated_def_to_proto()
+            self.UnassignedUnpackMultipackBlock()._elaborated_def_to_proto()

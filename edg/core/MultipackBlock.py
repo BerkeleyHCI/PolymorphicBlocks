@@ -4,13 +4,14 @@ import warnings
 from typing import NamedTuple, Optional, Union, List, Tuple, Generic, Callable, overload, Any, cast, Iterable, Type
 from typing_extensions import deprecated, override, TypeVar
 
+from .. import edgir
 from .Array import Vector
 from .ArrayExpr import ArrayExpr, ArrayBoolExpr, ArrayStringExpr, ArrayRangeExpr, ArrayFloatExpr, ArrayIntExpr
 from .Binding import ParamBinding, ExternallyAssignedParamBinding
 from .Blocks import BlockElaborationState
 from .HdlUserExceptions import BlockDefinitionError, EdgTypeError
 from .IdentityDict import IdentityDict
-from .Core import non_library, SourceLocator
+from .Core import non_library, SourceLocator, Refable
 from .ConstraintExpr import ConstraintExpr, BoolExpr, IntExpr, FloatExpr, RangeExpr, StringExpr
 from .Ports import BasePort, Port
 from .HierarchyBlock import Block, BlockPrototype
@@ -157,6 +158,14 @@ class MultipackBlock(Block):
             PackedBlockTypes, IdentityDict[ConstraintExpr, UnpackedParamTypes]
         ]()
 
+    T = TypeVar("T")
+
+    @staticmethod
+    def _cast_array(tpe: Type[T], arr: Iterable[Any]) -> List[T]:
+        for elt in arr:
+            assert isinstance(elt, tpe), f"Expected type {tpe}, but got {type(elt)}"
+        return [cast(MultipackBlock.T, elt) for elt in arr]
+
     @override
     def _collect_unassigned_port_params(self, container_port: BasePort, path: List[str]) -> List[List[str]]:
         for packed_block, connects in self._packed_connects_by_packed_block.items():
@@ -168,21 +177,16 @@ class MultipackBlock(Block):
     def _collect_unassigned_params(self) -> List[List[str]]:
         unassigned = super()._collect_unassigned_params()
 
-        T = TypeVar("T")
-
-        def cast_array(tpe: Type[T], arr: Iterable[Any]) -> List[T]:
-            for elt in arr:
-                assert isinstance(elt, tpe), f"Expected type {tpe}, but got {type(elt)}"
-            return [cast(T, elt) for elt in arr]
-
         for packed_block, unpacked_assign_dict in self._unpacked_assigns_by_packed_block.items():
             # check that blocks have their parameters assigned via packed assign,
             # assuming that an abstract block does not assign its own parameters
             if isinstance(packed_block, Block):
-                packed_constrs = cast_array(ConstraintExpr, unpacked_assign_dict.values())  # type: ignore[type-abstract]
+                packed_constrs = self._cast_array(ConstraintExpr, unpacked_assign_dict.values())  # type: ignore[type-abstract]
                 packed_block_sample = packed_block
             elif isinstance(packed_block, PackedBlockArray):
-                packed_constrs = [elt.param for elt in cast_array(PackedBlockParam, unpacked_assign_dict.values())]
+                packed_constrs = [
+                    elt.param for elt in self._cast_array(PackedBlockParam, unpacked_assign_dict.values())
+                ]
                 assert packed_block._elt_sample is not None
                 packed_block_sample = packed_block._elt_sample
             else:
@@ -194,6 +198,41 @@ class MultipackBlock(Block):
                     unassigned.append([self._name_of(packed_block), packed_block_sample._path_name_of(param)])
 
         return unassigned
+
+    def _check_packed_params_used(self) -> None:
+        unassigned = []
+
+        for packed_block, packed_assign_dict in self._packed_assigns_by_packed_block.items():
+            # check that blocks init params are all read (assigned via packed assign),
+            # even if they are not actually used
+            if isinstance(packed_block, Block):
+                packed_constrs = self._cast_array(ConstraintExpr, packed_assign_dict.values())  # type: ignore[type-abstract]
+                packed_block_sample = packed_block
+            elif isinstance(packed_block, PackedBlockArray):
+                packed_constrs = [
+                    elt.param for elt in self._cast_array(PackedBlockParamArray, packed_assign_dict.values())
+                ]
+                assert packed_block._elt_sample is not None
+                packed_block_sample = packed_block._elt_sample
+            else:
+                raise TypeError()
+
+            used_constrs = IdentitySet[ConstraintExpr](*packed_constrs)
+            for param in packed_block_sample._parameters:
+                if param not in used_constrs and isinstance(param.binding, ExternallyAssignedParamBinding):
+                    unassigned.append([self._name_of(packed_block), packed_block_sample._path_name_of(param)])
+
+        if unassigned:
+            warnings.warn(
+                f"{self.__class__.__name__} does not define PackedParameter or packed_assign for packed part params: {', '.join(['.'.join(path) for path in unassigned])}, "
+                "this will become an error.",
+                FutureWarning,
+            )
+
+    @override
+    def _populate_def_proto_block_contents(self, pb: edgir.BlockLikeTypes, ref_map: Refable.RefMapType) -> None:
+        super()._populate_def_proto_block_contents(pb, ref_map)
+        self._check_packed_params_used()
 
     PackedPartType = TypeVar("PackedPartType", bound=Union[Block, PackedBlockArray])
 
