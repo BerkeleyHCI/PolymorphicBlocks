@@ -103,7 +103,9 @@ class TableResistorArray(PartsTableSelector, ResistorArray):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.generator_param(self.count, self.a.requested(), self.b.requested(), self.resistances, self.powers)
+        self.generator_param(
+            self.count, self.a.requested(), self.b.requested(), self.resistances, self.powers, self.voltages
+        )
 
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
