@@ -360,7 +360,7 @@ class Sx1262(Resettable, DiscreteRfWarning, Block):
                         50 * Ohm,
                         0,
                         50 * Ohm,
-                        0.2,  # Q=1
+                        0.2,
                         rf_voltage,
                         rf_current,
                     )
