@@ -14,11 +14,12 @@ class PiLowPassFilterTest(unittest.TestCase):
         self.assertAlmostEqual(c1, 6.366e-12, delta=0.001e-12)
         self.assertAlmostEqual(c2, 9.353e-12, delta=0.001e-12)
 
-        # ESP32 example - NOTE this has excessively large Q
-        c1, c2, l, rv = PiLowPassFilter._calculate_values(2443e6, 2443 / 82, complex(35, 10), 50)
-        self.assertAlmostEqual(l, 0.204e-9, delta=0.001e-9)
-        self.assertAlmostEqual(c1, 45.095e-12, delta=0.001e-12)
-        self.assertAlmostEqual(c2, 38.82e-12, delta=0.01e-12)
+        # ESP32 example, within recommended values from
+        # https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html#tab-recommended-value-ranges-components
+        c1, c2, l, rv = PiLowPassFilter._calculate_values(2443e6, 1.0, complex(35, 10), 50)
+        self.assertAlmostEqual(l, 2.80e-9, delta=0.01e-9)
+        self.assertAlmostEqual(c1, 1.73e-12, delta=0.01e-12)
+        self.assertAlmostEqual(c2, 1.31e-12, delta=0.01e-12)
 
     def test_calculate_l_lpf(self) -> None:
         # examples from https://www.silabs.com/documents/public/application-notes/an1275-imp-match-for-network-arch.pdf

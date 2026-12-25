@@ -329,11 +329,12 @@ class Sx1262(Resettable, DiscreteRfWarning, Block):
                 ),
                 imp.Block(
                     PiLowPassFilter(
-                        (915 - 915 / 2, 915 + 915 / 2) * MHertz,
+                        (902, 928) * MHertz,
+                        1.0,
                         50 * Ohm,
                         0,
                         50 * Ohm,
-                        0.2,  # Q=1
+                        0.2,
                         rf_voltage,
                         rf_current,
                     )
@@ -354,7 +355,8 @@ class Sx1262(Resettable, DiscreteRfWarning, Block):
                 self.rfc_dcblock.pos,
                 imp.Block(
                     PiLowPassFilter(
-                        (915 - 915 / 2, 915 + 915 / 2) * MHertz,
+                        (902, 928) * MHertz,
+                        1.0,
                         50 * Ohm,
                         0,
                         50 * Ohm,

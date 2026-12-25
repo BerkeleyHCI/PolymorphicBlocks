@@ -157,7 +157,9 @@ class PiLowPassFilter(GeneratorBlock, RfFilter):
     Based on equations from https://www.silabs.com/documents/public/application-notes/an1275-imp-match-for-network-arch.pdf
     and also referencing https://www.electronicdesign.com/technologies/communications/article/21801154/back-to-basics-impedance-matching-part-3
     and https://www.qsl.net/zl1an/CH1.pdf
-    Frequency defines the entire bandwidth this filter should work across.
+
+    Only the center frequency + q is used, but the frequency should define the intended operating bandwidth.
+    Future work may add validations.
 
     WORK IN PROGRESS. NON-STABLE API.
 
@@ -186,6 +188,7 @@ class PiLowPassFilter(GeneratorBlock, RfFilter):
     def __init__(
         self,
         frequency: RangeLike,
+        q: FloatLike,
         src_resistance: FloatLike,
         src_reactance: FloatLike,
         load_resistance: FloatLike,
@@ -199,6 +202,7 @@ class PiLowPassFilter(GeneratorBlock, RfFilter):
         self.gnd = self.Port(Ground(), [Common])
 
         self.frequency = self.ArgParameter(frequency)
+        self.q = self.ArgParameter(q)
         self.src_resistance = self.ArgParameter(src_resistance)
         self.src_reactance = self.ArgParameter(src_reactance)
         self.load_resistance = self.ArgParameter(load_resistance)
@@ -207,7 +211,7 @@ class PiLowPassFilter(GeneratorBlock, RfFilter):
         self.tolerance = self.ArgParameter(tolerance)
 
         self.generator_param(
-            self.frequency, self.src_resistance, self.src_reactance, self.load_resistance, self.tolerance
+            self.frequency, self.q, self.src_resistance, self.src_reactance, self.load_resistance, self.tolerance
         )
 
     @override
@@ -215,8 +219,7 @@ class PiLowPassFilter(GeneratorBlock, RfFilter):
         super().generate()
 
         frequency = self.get(self.frequency)
-        bandwidth = frequency.upper - frequency.lower
-        q = frequency.center() / bandwidth
+        q = self.get(self.q)
 
         rg = complex(self.get(self.src_resistance), self.get(self.src_reactance))
         rl = self.get(self.load_resistance)
