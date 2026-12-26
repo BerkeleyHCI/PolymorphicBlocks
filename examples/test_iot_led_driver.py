@@ -127,6 +127,8 @@ class IotLedDriver(JlcBoardTop):
                     ],
                 ),
                 (["mcu", "programming"], "uart-auto"),
+                (["mcu", "pi", "c1", "require_basic_part"], False),
+                (["mcu", "pi", "c2", "require_basic_part"], False),
                 (["reg_3v3", "power_path", "inductor", "manual_frequency_rating"], Range(0, 9e6)),
                 (["led_drv[0]", "diode_voltage_drop"], Range(0, 0.5)),
                 (["led_drv[1]", "diode_voltage_drop"], ParamValue(["led_drv[0]", "diode_voltage_drop"])),

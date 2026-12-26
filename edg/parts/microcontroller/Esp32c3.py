@@ -263,18 +263,20 @@ class Esp32c3(
             self.ant = imp.Block(
                 Antenna(frequency=(2402, 2484) * MHertz, impedance=50 * Ohm(tol=0.1), power=(0, 0.126) * Watt)
             )
-            # expand the bandwidth to allow a lower Q and higher bandwidth
-            # TODO: more principled calculation of Q / bandwidth, voltage, current and tolerance
-            # 10% tolerance is roughly to support 5% off-nominal tolerance plus 5% component tolerance
+
+            # Q=1 roughly matches the recommended component values from
+            # https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html#rf-tuning
+            # C11, C12 = 1.2-1.8pF; L2 = 2.0-3.0nH
             (self.pi,), _ = self.chain(
                 self.ic.lna_in,
                 imp.Block(
                     PiLowPassFilter(
-                        (2402 - 200, 2484 + 200) * MHertz,
+                        (2402, 2484) * MHertz,
+                        1.0,
                         35 * Ohm,
                         10 * Ohm,
                         50 * Ohm,
-                        0.10,
+                        0.15,
                         self.pwr.link().voltage,
                         (0, 0.1) * Amp,
                     )
