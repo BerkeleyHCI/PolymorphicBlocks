@@ -145,7 +145,7 @@ from .IoControllerInterfaceMixins import (
 )
 from .IoControllerInterfaceMixins import IoControllerPowerOut, IoControllerUsbOut, IoControllerVin
 from .IoControllerInterfaceMixins import IoControllerWifi, IoControllerBluetooth, IoControllerBle
-from .IoControllerProgramming import IoControllerWithSwdTargetConnector
+from .IoControllerProgramming import IoControllerProgrammingSwd, IoControllerWithSwdTargetConnector
 from .IoControllerMixins import WithCrystalGenerator
 from .PinMappable import PinMappable, PinMapUtil
 from .PinMappable import PinResource, PeripheralFixedPin, PeripheralAnyResource, PeripheralFixedResource
