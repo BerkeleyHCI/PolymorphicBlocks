@@ -314,12 +314,13 @@ class IoController(ProgrammableController, BaseIoController):
     This defines a power input port that powers the device, though the IoControllerPowerOut mixin can be used
     for a controller that provides power (like USB-powered dev boards).
 
-    This block generates a programming connector internally, specifics vary by chip but roughly a common connector.
+    This block typically generates a programming connector internally, specifics varying by device.
     This may be an abstract connector block, to allow refinements.
     The connector includes the most common connections supported by the connector, for example SWD also includes
     power, ground, and reset.
 
-    Alternatively, connecting the programming port (`prog_*`) disables internal programming connector generator.
+    Alternatively, connecting the programming port (`prog_*`), where supported, disables internal programming
+    connector generator.
     This programming port is the minimal set needed to program the device, and commonly does not include reset,
     which may be connected separately with the Resettable mixin.
     """
