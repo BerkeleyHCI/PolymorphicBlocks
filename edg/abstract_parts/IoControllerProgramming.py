@@ -58,8 +58,8 @@ class IoControllerWithSwdTargetConnector(IoControllerProgrammingSwd, IoControlle
 
         if self.get(self.prog_swd.is_connected()):
             self.connect(self.prog_swd, self.swd_node)
-            assert not self.get(self.swd_connect_swo), "can't use both swd_connect_swo and explicit swd connection"
-            assert not self.get(self.swd_connect_tdi), "can't use both swd_connect_tdi and explicit swd connection"
+            self.require(~self.swd_connect_swo, "can't use both swd_connect_swo and explicit swd connection")
+            self.require(~self.swd_connect_tdi, "can't use both swd_connect_tdi and explicit swd connection")
         else:
             self.swd = self.Block(SwdCortexTargetConnector())
             self.connect(self.swd.gnd, self.gnd)
