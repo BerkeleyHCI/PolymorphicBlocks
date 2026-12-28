@@ -130,7 +130,7 @@ const C4 = board.add(C_0603_1608Metric, {
   translate: pt(0.058, 0.472), rotate: 0,
   id: 'C4'
 })
-// mcu.swd_conn.conn
+// mcu.swd.conn
 const J1 = board.add(Tag_Connect_TC2030_IDC_NL_2x03_P1_27mm_Vertical, {
   translate: pt(0.138, 0.325), rotate: 0,
   id: 'J1'
@@ -200,7 +200,7 @@ board.setNetlist([
   {name: "mcu.swd_node.swdio", pads: [["U2", "20"], ["J1", "2"]]},
   {name: "mcu.swd_node.swclk", pads: [["U2", "21"], ["J1", "4"]]},
   {name: "mcu.reset_node", pads: [["U2", "5"], ["J1", "3"]]},
-  {name: "mcu.swd_conn.swo", pads: [["J1", "6"]]},
+  {name: "mcu.swd.swo", pads: [["J1", "6"]]},
   {name: "sw.out", pads: [["U2", "19"], ["SW1", "1"]]},
   {name: "rgb.package.k_red", pads: [["D7", "3"], ["R3", "1"]]},
   {name: "rgb.package.k_green", pads: [["D7", "4"], ["R4", "1"]]},

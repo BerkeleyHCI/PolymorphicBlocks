@@ -86,7 +86,7 @@ const C10 = board.add(C_0603_1608Metric, {
   translate: pt(1.644, 0.647), rotate: 0,
   id: 'C10'
 })
-// mcu.swd_conn.conn
+// mcu.swd.conn
 const J2 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
   translate: pt(1.732, 0.146), rotate: 0,
   id: 'J2'
@@ -135,8 +135,8 @@ board.setNetlist([
   {name: "mcu.swd_node.swdio", pads: [["U3", "34"], ["J2", "2"]]},
   {name: "mcu.swd_node.swclk", pads: [["U3", "37"], ["J2", "4"]]},
   {name: "mcu.reset_node", pads: [["U3", "7"], ["J2", "10"]]},
-  {name: "mcu.swd_conn.tdi", pads: [["J2", "8"]]},
-  {name: "mcu.swd_conn.swo", pads: [["J2", "6"]]},
+  {name: "mcu.swd.tdi", pads: [["J2", "8"]]},
+  {name: "mcu.swd.swo", pads: [["J2", "6"]]},
   {name: "led.signal", pads: [["U3", "10"], ["D1", "2"]]},
   {name: "led.package.k", pads: [["D1", "1"], ["R4", "1"]]},
   {name: "sw.npx_din", pads: [["D3", "3"], ["U4", "4"]]},
