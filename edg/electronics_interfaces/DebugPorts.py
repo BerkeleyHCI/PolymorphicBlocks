@@ -1,9 +1,8 @@
 from typing import *
-
 from typing_extensions import override
 
 from ..electronics_model import *
-from .DigitalPorts import DigitalSink, DigitalSource, DigitalBidir
+from .DigitalPorts import DigitalSink, DigitalSource, DigitalBidir, DigitalBidirBridge, DigitalSinkBridge
 
 
 class SwdLink(Link):
@@ -37,8 +36,29 @@ class SwdHostPort(Port[SwdLink]):
         self.swclk = self.Port(DigitalSource.from_bidir(model))
 
 
+class SwdTargetBridge(PortBridge):
+    def __init__(self) -> None:
+        super().__init__()
+
+        self.outer_port = self.Port(SwdTargetPort.empty())
+        self.inner_link = self.Port(SwdHostPort(DigitalBidir.empty()))
+
+    @override
+    def contents(self) -> None:
+        super().contents()
+
+        self.swdio_bridge = self.Block(DigitalBidirBridge())
+        self.connect(self.outer_port.swdio, self.swdio_bridge.outer_port)
+        self.connect(self.swdio_bridge.inner_link, self.inner_link.swdio)
+
+        self.swclk_bridge = self.Block(DigitalSinkBridge())
+        self.connect(self.outer_port.swclk, self.swclk_bridge.outer_port)
+        self.connect(self.swclk_bridge.inner_link, self.inner_link.swclk)
+
+
 class SwdTargetPort(Port[SwdLink]):
     link_type = SwdLink
+    bridge_type = SwdTargetBridge
 
     def __init__(self, model: Optional[DigitalBidir] = None) -> None:
         super().__init__()

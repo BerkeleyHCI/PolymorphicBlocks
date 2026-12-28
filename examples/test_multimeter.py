@@ -236,8 +236,12 @@ class Multimeter(JlcBoardTop):
             ImplicitConnect(self.v3v3, [Power]),
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
-            self.mcu = imp.Block(Mdbt50q_1mv2())  # needed to define required Vusb
             # TODO ideally this would have a Ble mixin, but mixins can't be applied to the concrete microcontroller
+            self.mcu = imp.Block(Mdbt50q_1mv2())  # needed to define required Vusb
+            self.swd = imp.Block(SwdCortexTargetTagConnect())
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd.swd)
+            self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
+            self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
 
             (self.vbatsense,), _ = self.chain(
                 self.gate.pwr_out,  # TODO update to use VoltageSenseDivider
@@ -361,7 +365,6 @@ class Multimeter(JlcBoardTop):
                 (["driver", "diode"], CustomDiode),
             ],
             instance_values=[
-                (["mcu", "swd_connect_swo"], True),
                 (
                     ["mcu", "pin_assigns"],
                     [
@@ -415,7 +418,6 @@ class Multimeter(JlcBoardTop):
                 (AnalogSwitchTree, ["switch_size"], 2),
             ],
             class_refinements=[
-                (SwdCortexTargetConnector, SwdCortexTargetTagConnect),
                 (TagConnect, TagConnectNonLegged),
                 (Opamp, Tlv9061),  # higher precision opamps
                 (BananaSafetyJack, Fcr7350),

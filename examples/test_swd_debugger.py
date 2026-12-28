@@ -121,6 +121,10 @@ class SwdDebugger(JlcBoardTop):
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
             self.mcu = imp.Block(IoController())
+            self.swd = imp.Block(SwdCortexTargetHeader())
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd.swd)
+            self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
+            self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
 
             self.connect(self.usb.usb, self.mcu.usb.request())
 
@@ -170,7 +174,6 @@ class SwdDebugger(JlcBoardTop):
             ],
             instance_values=[
                 (["refdes_prefix"], "S"),  # unique refdes for panelization
-                (["mcu", "swd_connect_swo"], True),
                 (
                     ["mcu", "pin_assigns"],
                     [
@@ -239,6 +242,10 @@ class PicoProbe(JlcBoardTop):
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
             self.mcu = imp.Block(IoController())
+            self.swd = imp.Block(SwdCortexTargetTagConnect())
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd.swd)
+            self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
+            self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
 
             self.connect(self.usb.usb, self.mcu.usb.request())
 
@@ -282,7 +289,6 @@ class PicoProbe(JlcBoardTop):
             ],
             instance_values=[
                 (["refdes_prefix"], "S"),  # unique refdes for panelization
-                (["mcu", "swd_connect_swo"], True),
                 (
                     ["mcu", "pin_assigns"],
                     [
@@ -305,7 +311,6 @@ class PicoProbe(JlcBoardTop):
                 (["target_reg", "out_cap", "cap", "capacitance"], Range.from_tolerance(4.7e-6, 0.2)),
             ],
             class_refinements=[
-                (SwdCortexTargetHeader, SwdCortexTargetTagConnect),
                 (TagConnect, TagConnectNonLegged),
             ],
             class_values=[

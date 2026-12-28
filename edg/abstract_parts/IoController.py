@@ -313,6 +313,19 @@ class IoController(ProgrammableController, BaseIoController):
 
     This defines a power input port that powers the device, though the IoControllerPowerOut mixin can be used
     for a controller that provides power (like USB-powered dev boards).
+
+    This block typically generates a programming connector internally, specifics varying by device.
+    This may be an abstract connector block, to allow refinements.
+    The connector includes the most common connections supported by the connector, for example SWD also includes
+    power, ground, and reset.
+
+    Alternatively, connecting the programming port (`prog_*`), where supported, disables internal programming
+    connector generation.
+    This programming port is the minimal set needed to program the device, and commonly does not include reset,
+    which may be connected separately with the Resettable mixin.
+    This is for atypical programming connections, for example using additional pins of the programming connector,
+    or omitting default connected pins.
+    For typical connections, use the internally generated programming connector, optionally with refinements.
     """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:

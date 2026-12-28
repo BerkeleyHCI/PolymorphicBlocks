@@ -99,8 +99,18 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
         ) as imp:
             self.mcu = imp.Block(IoController())
             self.mcu_servo = imp.Block(IoController())
-            self.connect(self.mcu.gpio.request("srv_rst"), self.mcu_servo.with_mixin(Resettable()).reset)
+            self.swd_servo = imp.Block(SwdCortexTargetTagConnect())
+            self.connect(self.mcu_servo.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd_servo.swd)
+            self.connect(
+                self.mcu_servo.with_mixin(Resettable()).reset, self.mcu.gpio.request("srv_rst"), self.swd_servo.reset
+            )
+            self.connect(self.mcu_servo.gpio.request("swd_swo"), self.swd_servo.swo)
+
             self.mcu_test = imp.Block(IoController())  # test revised subcircuit only
+            self.swd_test = imp.Block(SwdCortexTargetTagConnect())
+            self.connect(self.mcu_test.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd_test.swd)
+            self.connect(self.mcu_test.with_mixin(Resettable()).reset, self.swd_test.reset)
+            self.connect(self.mcu_test.gpio.request("swd_swo"), self.swd_test.swo)
 
             self.i2c = self.mcu.i2c.request("i2c")
             (self.i2c_pull, self.i2c_tp), self.i2c_chain = self.chain(
@@ -179,8 +189,8 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
                 (["reg_1v2"], Xc6206p),
                 (["reg_14v"], Tps61040),
                 (["batt", "conn"], JstPhKVertical),
-                (["mcu_servo", "swd", "conn"], TagConnectNonLegged),
-                (["mcu_test", "swd", "conn"], TagConnectNonLegged),
+                (["swd_servo", "conn"], TagConnectNonLegged),
+                (["swd_test", "conn"], TagConnectNonLegged),
             ],
             instance_values=[
                 (["refdes_prefix"], "R"),  # unique refdes for panelization
@@ -214,7 +224,6 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
                         "oled_reset=8",
                     ],
                 ),
-                (["mcu_servo", "swd_connect_swo"], True),
                 (
                     ["mcu_servo", "pin_assigns"],
                     [
@@ -244,7 +253,6 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
                         "swd_swo=PB6",  # USART1_TX
                     ],
                 ),
-                (["mcu_test", "swd_connect_swo"], True),
                 (
                     ["mcu_test", "pin_assigns"],
                     [
@@ -264,7 +272,6 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
             ],
             class_refinements=[
                 (EspProgrammingHeader, EspProgrammingTc2030),
-                (SwdCortexTargetHeader, SwdCortexTargetTagConnect),
                 (Neopixel, Sk6812_Side_A),
                 (TestPoint, CompactKeystone5015),
             ],

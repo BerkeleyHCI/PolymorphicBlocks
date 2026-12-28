@@ -1,6 +1,7 @@
 from typing_extensions import override
 
 from ..electronics_interfaces import *
+from .Resettable import Resettable
 from .IoController import IoController
 from .IoControllerInterfaceMixins import (
     IoControllerSpiPeripheral,
@@ -13,9 +14,12 @@ from .IoControllerInterfaceMixins import (
     IoControllerBluetooth,
     IoControllerBle,
 )
+from .IoControllerProgramming import IoControllerProgrammingSwd
 
 
 class IdealIoController(
+    IoControllerProgrammingSwd,
+    Resettable,
     IoControllerSpiPeripheral,
     IoControllerI2cTarget,
     IoControllerDac,
@@ -52,6 +56,10 @@ class IdealIoController(
     def generate(self) -> None:
         self.pwr.init_from(VoltageSink(current_draw=RangeExpr()))
         self.gnd.init_from(Ground())
+
+        self.reset.init_from(DigitalSink())
+
+        self.prog_swd.init_from(SwdTargetPort(DigitalBidir()))
 
         io_current_draw_builder = RangeExpr._to_expr_type(RangeExpr.ZERO)
 
