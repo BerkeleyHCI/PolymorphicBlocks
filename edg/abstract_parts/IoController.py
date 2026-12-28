@@ -323,6 +323,9 @@ class IoController(ProgrammableController, BaseIoController):
     connector generator.
     This programming port is the minimal set needed to program the device, and commonly does not include reset,
     which may be connected separately with the Resettable mixin.
+    This is for atypical programming connections, for example using additional pins of the programming connector,
+    or omitting default connected pins.
+    For typical connections, use the internally generated programming connector, optionally with refinements.
     """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
