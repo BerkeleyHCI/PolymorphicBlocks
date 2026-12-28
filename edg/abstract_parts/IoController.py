@@ -316,9 +316,12 @@ class IoController(ProgrammableController, BaseIoController):
 
     This block generates a programming connector internally, specifics vary by chip but roughly a common connector.
     This may be an abstract connector block, to allow refinements.
-    Alternatively, connecting the programming port (`prog_*`) disables internal programming connector generator.
     The connector includes the most common connections supported by the connector, for example SWD also includes
     power, ground, and reset.
+
+    Alternatively, connecting the programming port (`prog_*`) disables internal programming connector generator.
+    This programming port is the minimal set needed to program the device, and commonly does not include reset,
+    which may be connected separately with the Resettable mixin.
     """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
