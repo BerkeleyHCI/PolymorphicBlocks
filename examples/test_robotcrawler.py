@@ -100,7 +100,7 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
             self.mcu = imp.Block(IoController())
             self.mcu_servo = imp.Block(IoController())
             self.swd_servo = imp.Block(SwdCortexTargetTagConnect())
-            self.connect(self.mcu_servo.with_mixin(IoControllerProgrammingSwd()).swd, self.swd_servo.swd)
+            self.connect(self.mcu_servo.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd_servo.swd)
             self.connect(
                 self.mcu_servo.with_mixin(Resettable()).reset, self.mcu.gpio.request("srv_rst"), self.swd_servo.reset
             )
@@ -108,7 +108,7 @@ class RobotCrawler(RobotCrawlerSpec, JlcBoardTop):
 
             self.mcu_test = imp.Block(IoController())  # test revised subcircuit only
             self.swd_test = imp.Block(SwdCortexTargetTagConnect())
-            self.connect(self.mcu_test.with_mixin(IoControllerProgrammingSwd()).swd, self.swd_test.swd)
+            self.connect(self.mcu_test.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd_test.swd)
             self.connect(self.mcu_test.with_mixin(Resettable()).reset, self.swd_test.reset)
             self.connect(self.mcu_test.gpio.request("swd_swo"), self.swd_test.swo)
 

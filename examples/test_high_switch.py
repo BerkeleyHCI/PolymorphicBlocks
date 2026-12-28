@@ -282,7 +282,7 @@ class HighSwitch(BoardTop):
         ) as imp:
             self.mcu = imp.Block(IoController())
             self.swd = imp.Block(SwdCortexTargetHeader())
-            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).swd, self.swd.swd)
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).prog_swd, self.swd.swd)
             self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
             self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
 
