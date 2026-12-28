@@ -2,7 +2,7 @@ const board = new PCB();
 
 // pwr_conn
 const J1 = board.add(Molex_DuraClik_vert_3pin, {
-  translate: pt(2.459, 1.764), rotate: 0,
+  translate: pt(2.916, 1.764), rotate: 0,
   id: 'J1'
 })
 // pwr.ic
@@ -52,92 +52,92 @@ const U2 = board.add(LQFP_48_7x7mm_P0_5mm, {
 })
 // mcu.swd_pull.swdio.res
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(1.723, 1.356), rotate: 0,
+  translate: pt(2.168, 1.084), rotate: 0,
   id: 'R3'
 })
 // mcu.swd_pull.swclk.res
 const R4 = board.add(R_0603_1608Metric, {
-  translate: pt(1.879, 1.356), rotate: 0,
+  translate: pt(1.994, 1.200), rotate: 0,
   id: 'R4'
 })
 // mcu.pwr_cap[0].cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(2.035, 1.356), rotate: 0,
+  translate: pt(2.150, 1.200), rotate: 0,
   id: 'C5'
 })
 // mcu.pwr_cap[1].cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(2.191, 1.356), rotate: 0,
+  translate: pt(2.306, 1.200), rotate: 0,
   id: 'C6'
 })
 // mcu.pwr_cap[2].cap
 const C7 = board.add(C_0603_1608Metric, {
-  translate: pt(2.346, 1.356), rotate: 0,
+  translate: pt(1.550, 1.356), rotate: 0,
   id: 'C7'
 })
 // mcu.pwr_cap[3].cap
 const C8 = board.add(C_0603_1608Metric, {
-  translate: pt(1.550, 1.472), rotate: 0,
+  translate: pt(1.706, 1.356), rotate: 0,
   id: 'C8'
 })
 // mcu.pwr_cap[4].cap
 const C9 = board.add(C_0603_1608Metric, {
-  translate: pt(1.706, 1.472), rotate: 0,
+  translate: pt(1.861, 1.356), rotate: 0,
   id: 'C9'
 })
 // mcu.pwr_cap[5].cap
 const C10 = board.add(C_0603_1608Metric, {
-  translate: pt(1.861, 1.472), rotate: 0,
+  translate: pt(2.017, 1.356), rotate: 0,
   id: 'C10'
 })
 // mcu.vbat_cap.cap
 const C11 = board.add(C_0603_1608Metric, {
-  translate: pt(2.017, 1.472), rotate: 0,
+  translate: pt(2.173, 1.356), rotate: 0,
   id: 'C11'
 })
 // mcu.pwra_cap[0].cap
 const C12 = board.add(C_0603_1608Metric, {
-  translate: pt(2.173, 1.472), rotate: 0,
+  translate: pt(1.550, 1.452), rotate: 0,
   id: 'C12'
 })
 // mcu.pwra_cap[1].cap
 const C13 = board.add(C_0805_2012Metric, {
-  translate: pt(2.381, 1.094), rotate: 0,
+  translate: pt(2.208, 0.920), rotate: 0,
   id: 'C13'
 })
 // mcu.vref_cap[0].cap
 const C14 = board.add(C_0603_1608Metric, {
-  translate: pt(2.329, 1.472), rotate: 0,
+  translate: pt(1.706, 1.452), rotate: 0,
   id: 'C14'
 })
 // mcu.vref_cap[1].cap
 const C15 = board.add(C_0603_1608Metric, {
-  translate: pt(1.550, 1.569), rotate: 0,
+  translate: pt(1.861, 1.452), rotate: 0,
   id: 'C15'
 })
 // mcu.vref_cap[2].cap
 const C16 = board.add(C_0805_2012Metric, {
-  translate: pt(1.558, 1.365), rotate: 0,
+  translate: pt(2.003, 1.094), rotate: 0,
   id: 'C16'
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(2.397, 0.949), rotate: 0,
+  translate: pt(2.019, 0.949), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
 const C17 = board.add(C_0603_1608Metric, {
-  translate: pt(1.706, 1.569), rotate: 0,
+  translate: pt(2.017, 1.452), rotate: 0,
   id: 'C17'
 })
 // mcu.crystal.cap_b
 const C18 = board.add(C_0603_1608Metric, {
-  translate: pt(1.861, 1.569), rotate: 0,
+  translate: pt(2.173, 1.452), rotate: 0,
   id: 'C18'
 })
-// mcu.swd.conn
+// swd.conn
 const J2 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
-  translate: pt(2.106, 1.028), rotate: 0,
+  translate: pt(1.613, 1.909), rotate: 0,
   id: 'J2'
 })
 // can.conn
@@ -187,52 +187,52 @@ const C22 = board.add(C_0603_1608Metric, {
 })
 // vsense.div.top_res
 const R5 = board.add(R_0603_1608Metric, {
-  translate: pt(2.283, 1.793), rotate: 0,
+  translate: pt(2.739, 1.793), rotate: 0,
   id: 'R5'
 })
 // vsense.div.bottom_res
 const R6 = board.add(R_0603_1608Metric, {
-  translate: pt(2.283, 1.889), rotate: 0,
+  translate: pt(2.739, 1.889), rotate: 0,
   id: 'R6'
 })
 // rgb1.package
 const D1 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(1.485, 1.819), rotate: 0,
+  translate: pt(1.941, 1.819), rotate: 0,
   id: 'D1'
 })
 // rgb1.red_res
 const R7 = board.add(R_0603_1608Metric, {
-  translate: pt(1.624, 1.793), rotate: 0,
+  translate: pt(2.080, 1.793), rotate: 0,
   id: 'R7'
 })
 // rgb1.green_res
 const R8 = board.add(R_0603_1608Metric, {
-  translate: pt(1.502, 1.942), rotate: 0,
+  translate: pt(1.958, 1.942), rotate: 0,
   id: 'R8'
 })
 // rgb1.blue_res
 const R9 = board.add(R_0603_1608Metric, {
-  translate: pt(1.657, 1.942), rotate: 0,
+  translate: pt(2.114, 1.942), rotate: 0,
   id: 'R9'
 })
 // rgb2.package
 const D2 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(1.875, 1.819), rotate: 0,
+  translate: pt(2.332, 1.819), rotate: 0,
   id: 'D2'
 })
 // rgb2.red_res
 const R10 = board.add(R_0603_1608Metric, {
-  translate: pt(2.014, 1.793), rotate: 0,
+  translate: pt(2.471, 1.793), rotate: 0,
   id: 'R10'
 })
 // rgb2.green_res
 const R11 = board.add(R_0603_1608Metric, {
-  translate: pt(1.892, 1.942), rotate: 0,
+  translate: pt(2.349, 1.942), rotate: 0,
   id: 'R11'
 })
 // rgb2.blue_res
 const R12 = board.add(R_0603_1608Metric, {
-  translate: pt(2.048, 1.942), rotate: 0,
+  translate: pt(2.505, 1.942), rotate: 0,
   id: 'R12'
 })
 // light[0].conn
@@ -461,15 +461,15 @@ board.setNetlist([
   {name: "mcu.gpio.rgb2_red", pads: [["U2", "18"], ["R10", "2"]]},
   {name: "mcu.gpio.rgb2_green", pads: [["U2", "15"], ["R11", "2"]]},
   {name: "mcu.gpio.rgb2_blue", pads: [["U2", "13"], ["R12", "2"]]},
+  {name: "mcu.reset", pads: [["U2", "34"], ["J2", "10"]]},
   {name: "mcu.xtal_node.xi", pads: [["U2", "26"], ["X1", "1"], ["C17", "1"]]},
   {name: "mcu.xtal_node.xo", pads: [["U2", "25"], ["X1", "3"], ["C18", "1"]]},
   {name: "mcu.swd_node.swdio", pads: [["U2", "33"], ["R3", "2"], ["J2", "2"]]},
   {name: "mcu.swd_node.swclk", pads: [["U2", "29"], ["R4", "2"], ["J2", "4"]]},
-  {name: "mcu.reset_node", pads: [["U2", "34"], ["J2", "10"]]},
   {name: "mcu.ic.xtal_rtc.xtal_in", pads: [["U2", "31"]]},
   {name: "mcu.ic.xtal_rtc.xtal_out", pads: [["U2", "32"]]},
-  {name: "mcu.swd.tdi", pads: [["J2", "8"]]},
-  {name: "mcu.swd.swo", pads: [["U2", "9"], ["J2", "6"]]},
+  {name: "swd.tdi", pads: [["J2", "8"]]},
+  {name: "swd.swo", pads: [["U2", "9"], ["J2", "6"]]},
   {name: "can.can.canh", pads: [["J3", "4"], ["U4", "2"], ["U5", "7"]]},
   {name: "can.can.canl", pads: [["J3", "5"], ["U4", "1"], ["U5", "6"]]},
   {name: "can.conn.pwr", pads: [["J3", "2"], ["F1", "1"]]},

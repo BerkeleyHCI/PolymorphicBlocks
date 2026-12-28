@@ -79,7 +79,8 @@ class IoControllerWithSwdTargetConnector(IoControllerProgrammingSwd, IoControlle
                 )
             if self.get(self.swd_connect_reset):  # reset commonly connected but not required by SWD
                 self.connect(self.reset_node, self.swd_conn.with_mixin(SwdCortexTargetConnectorReset()).reset)
+            else:
                 warnings.warn(
-                    "instantiate and connect a programming port at the top-level instead of using swd_connect_reset",
+                    "instantiate and connect a programming port at the top-level instead of using !swd_connect_reset",
                     FutureWarning,
                 )

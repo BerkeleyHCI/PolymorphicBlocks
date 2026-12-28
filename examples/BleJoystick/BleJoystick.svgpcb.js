@@ -155,7 +155,7 @@ const JC6 = board.add(C_0805_2012Metric, {
   translate: pt(0.667, 0.235), rotate: 0,
   id: 'JC6'
 })
-// mcu.swd.conn
+// mcu.swd_conn.conn
 const JJ3 = board.add(Tag_Connect_TC2030_IDC_NL_2x03_P1_27mm_Vertical, {
   translate: pt(0.738, 0.079), rotate: 0,
   id: 'JJ3'
@@ -295,7 +295,7 @@ board.setNetlist([
   {name: "mcu.swd_node.swdio", pads: [["JU5", "32"], ["JJ3", "2"]]},
   {name: "mcu.swd_node.swclk", pads: [["JU5", "31"], ["JJ3", "4"]]},
   {name: "mcu.reset_node", pads: [["JU5", "21"], ["JJ3", "3"]]},
-  {name: "mcu.swd.swo", pads: [["JJ3", "6"]]},
+  {name: "mcu.swd_conn.swo", pads: [["JJ3", "6"]]},
   {name: "mcu.usb_res.interior.dp", pads: [["JU5", "24"], ["JR7", "2"]]},
   {name: "mcu.usb_res.interior.dm", pads: [["JU5", "23"], ["JR8", "2"]]},
   {name: "ledr.signal", pads: [["JU5", "10"], ["JD4", "2"]]},

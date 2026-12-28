@@ -281,6 +281,10 @@ class HighSwitch(BoardTop):
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
             self.mcu = imp.Block(IoController())
+            self.swd = imp.Block(SwdCortexTargetHeader())
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).swd, self.swd.swd)
+            self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
+            self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
 
             (self.can,), self.can_chain = self.chain(
                 self.mcu.with_mixin(IoControllerCan()).can.request("can"), imp.Block(CalSolCanBlock())
@@ -322,7 +326,6 @@ class HighSwitch(BoardTop):
                 (["mcu"], Lpc1549_48),
             ],
             instance_values=[
-                (["mcu", "swd_connect_swo"], True),
                 (
                     ["mcu", "pin_assigns"],
                     [

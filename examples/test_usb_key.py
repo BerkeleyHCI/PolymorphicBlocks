@@ -90,6 +90,8 @@ class UsbKey(JlcBoardTop):
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
             self.mcu = imp.Block(IoController())
+            self.swd = imp.Block(SwdCortexTargetTagConnect())  # no reset connection
+            self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).swd, self.swd.swd)
 
             self.connect(self.mcu.usb.request("usb"), self.usb.usb)
 
@@ -124,7 +126,6 @@ class UsbKey(JlcBoardTop):
             ],
             class_refinements=[
                 (RgbLedCommonAnode, Smt0404RgbLed),
-                (SwdCortexTargetHeader, SwdCortexTargetTagConnect),
                 (TagConnect, TagConnectNonLegged),
             ],
             instance_values=[
@@ -142,7 +143,6 @@ class UsbKey(JlcBoardTop):
                         "c15_gnd=PC15",
                     ],
                 ),
-                (["mcu", "swd_connect_reset"], False),
                 (["packed_mcu_vdd1_cap", "cap", "capacitance_minimum_size"], False),
             ],
             class_values=[
