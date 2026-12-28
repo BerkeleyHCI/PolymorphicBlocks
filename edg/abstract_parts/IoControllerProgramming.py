@@ -66,19 +66,19 @@ class IoControllerWithSwdTargetConnector(IoControllerProgrammingSwd, IoControlle
             self.connect(self.swd_node, self.swd_conn.swd)
 
             if self.get(self.swd_connect_swo):
-                self.connect(self.ic.gpio.request("swd_swo"), self.swd.with_mixin(SwdCortexTargetConnectorSwo()).swo)  # type: ignore
+                self.connect(self.ic.gpio.request("swd_swo"), self.swd_conn.with_mixin(SwdCortexTargetConnectorSwo()).swo)  # type: ignore
                 warnings.warn(
                     "instantiate and connect a programming port at the top-level instead of using swd_connect_swo",
                     FutureWarning,
                 )
             if self.get(self.swd_connect_tdi):
-                self.connect(self.ic.gpio.request("swd_tdi"), self.swd.with_mixin(SwdCortexTargetConnectorTdi()).tdi)  # type: ignore
+                self.connect(self.ic.gpio.request("swd_tdi"), self.swd_conn.with_mixin(SwdCortexTargetConnectorTdi()).tdi)  # type: ignore
                 warnings.warn(
                     "instantiate and connect a programming port at the top-level instead of using swd_connect_tdi",
                     FutureWarning,
                 )
             if self.get(self.swd_connect_reset):  # reset commonly connected but not required by SWD
-                self.connect(self.reset_node, self.swd.with_mixin(SwdCortexTargetConnectorReset()).reset)
+                self.connect(self.reset_node, self.swd_conn.with_mixin(SwdCortexTargetConnectorReset()).reset)
                 warnings.warn(
                     "instantiate and connect a programming port at the top-level instead of using swd_connect_reset",
                     FutureWarning,
