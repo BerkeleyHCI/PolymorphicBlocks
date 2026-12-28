@@ -320,7 +320,7 @@ class IoController(ProgrammableController, BaseIoController):
     power, ground, and reset.
 
     Alternatively, connecting the programming port (`prog_*`), where supported, disables internal programming
-    connector generator.
+    connector generation.
     This programming port is the minimal set needed to program the device, and commonly does not include reset,
     which may be connected separately with the Resettable mixin.
     This is for atypical programming connections, for example using additional pins of the programming connector,
