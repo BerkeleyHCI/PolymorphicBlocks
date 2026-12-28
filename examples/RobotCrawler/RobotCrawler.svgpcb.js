@@ -2,7 +2,7 @@ const board = new PCB();
 
 // batt.conn
 const RJ1 = board.add(JST_PH_B2B_PH_K_1x02_P2_00mm_Vertical, {
-  translate: pt(1.659, 3.066), rotate: 0,
+  translate: pt(0.487, 3.066), rotate: 0,
   id: 'RJ1'
 })
 // servos[0].conn
@@ -67,17 +67,17 @@ const RJ13 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
 })
 // imu.ic
 const RU1 = board.add(Bosch_LGA_14_3x2_5mm_P0_5mm, {
-  translate: pt(1.244, 2.999), rotate: 0,
+  translate: pt(0.073, 2.999), rotate: 0,
   id: 'RU1'
 })
 // imu.vdd_cap.cap
 const RC1 = board.add(C_0603_1608Metric, {
-  translate: pt(1.230, 3.130), rotate: 0,
+  translate: pt(0.058, 3.130), rotate: 0,
   id: 'RC1'
 })
 // imu.vddio_cap.cap
 const RC2 = board.add(C_0603_1608Metric, {
-  translate: pt(1.386, 3.130), rotate: 0,
+  translate: pt(0.214, 3.130), rotate: 0,
   id: 'RC2'
 })
 // servos_cam[0].conn
@@ -92,47 +92,47 @@ const RJ15 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
 })
 // jlc_th.th1
 const RH1 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(3.908, 2.936), rotate: 0,
+  translate: pt(3.524, 2.936), rotate: 0,
   id: 'RH1'
 })
 // jlc_th.th2
 const RH2 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(3.948, 2.936), rotate: 0,
+  translate: pt(3.563, 2.936), rotate: 0,
   id: 'RH2'
 })
 // jlc_th.th3
 const RH3 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(3.908, 2.976), rotate: 0,
+  translate: pt(3.524, 2.976), rotate: 0,
   id: 'RH3'
 })
 // tp_vbatt.tp
 const RTP1 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.973, 2.974), rotate: 0,
+  translate: pt(2.589, 2.974), rotate: 0,
   id: 'RTP1'
 })
 // tp_gnd.tp
 const RTP2 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.223, 2.974), rotate: 0,
+  translate: pt(2.839, 2.974), rotate: 0,
   id: 'RTP2'
 })
 // reg_3v3.ic
 const RU2 = board.add(SOT_89_3, {
-  translate: pt(0.112, 3.035), rotate: 0,
+  translate: pt(3.531, 2.476), rotate: 0,
   id: 'RU2'
 })
 // reg_3v3.in_cap.cap
 const RC3 = board.add(C_0603_1608Metric, {
-  translate: pt(0.058, 3.201), rotate: 0,
+  translate: pt(3.477, 2.642), rotate: 0,
   id: 'RC3'
 })
 // reg_3v3.out_cap.cap
 const RC4 = board.add(C_0603_1608Metric, {
-  translate: pt(0.214, 3.201), rotate: 0,
+  translate: pt(3.633, 2.642), rotate: 0,
   id: 'RC4'
 })
 // tp_3v3.tp
 const RTP3 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.474, 2.974), rotate: 0,
+  translate: pt(3.089, 2.974), rotate: 0,
   id: 'RTP3'
 })
 // reg_14v.ic
@@ -177,37 +177,37 @@ const RC7 = board.add(C_1206_3216Metric, {
 })
 // tp_14v.tp
 const RTP4 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.724, 2.974), rotate: 0,
+  translate: pt(3.340, 2.974), rotate: 0,
   id: 'RTP4'
 })
 // reg_2v5.ic
 const RU4 = board.add(SOT_23, {
-  translate: pt(0.466, 3.003), rotate: 0,
+  translate: pt(3.885, 2.444), rotate: 0,
   id: 'RU4'
 })
 // reg_2v5.in_cap.cap
 const RC8 = board.add(C_0603_1608Metric, {
-  translate: pt(0.449, 3.138), rotate: 0,
+  translate: pt(3.868, 2.579), rotate: 0,
   id: 'RC8'
 })
 // reg_2v5.out_cap.cap
 const RC9 = board.add(C_0603_1608Metric, {
-  translate: pt(0.605, 3.138), rotate: 0,
+  translate: pt(4.024, 2.579), rotate: 0,
   id: 'RC9'
 })
 // reg_1v2.ic
 const RU5 = board.add(SOT_23, {
-  translate: pt(0.857, 3.003), rotate: 0,
+  translate: pt(4.276, 2.444), rotate: 0,
   id: 'RU5'
 })
 // reg_1v2.in_cap.cap
 const RC10 = board.add(C_0603_1608Metric, {
-  translate: pt(0.839, 3.138), rotate: 0,
+  translate: pt(4.258, 2.579), rotate: 0,
   id: 'RC10'
 })
 // reg_1v2.out_cap.cap
 const RC11 = board.add(C_0603_1608Metric, {
-  translate: pt(0.995, 3.138), rotate: 0,
+  translate: pt(4.414, 2.579), rotate: 0,
   id: 'RC11'
 })
 // mcu.prog.conn
@@ -276,8 +276,8 @@ const RC20 = board.add(C_0603_1608Metric, {
   id: 'RC20'
 })
 // swd_servo.conn
-const RJ17 = board.add(Tag_Connect_TC2030_IDC_FP_2x03_P1_27mm_Vertical, {
-  translate: pt(3.586, 2.544), rotate: 0,
+const RJ17 = board.add(Tag_Connect_TC2030_IDC_NL_2x03_P1_27mm_Vertical, {
+  translate: pt(1.169, 3.015), rotate: 0,
   id: 'RJ17'
 })
 // mcu_test.ic
@@ -351,48 +351,48 @@ const RC32 = board.add(C_0603_1608Metric, {
   id: 'RC32'
 })
 // swd_test.conn
-const RJ18 = board.add(Tag_Connect_TC2030_IDC_FP_2x03_P1_27mm_Vertical, {
-  translate: pt(4.019, 2.544), rotate: 0,
+const RJ18 = board.add(Tag_Connect_TC2030_IDC_NL_2x03_P1_27mm_Vertical, {
+  translate: pt(1.562, 3.015), rotate: 0,
   id: 'RJ18'
 })
 // i2c_pull.scl_res.res
 const RR4 = board.add(R_0603_1608Metric, {
-  translate: pt(2.730, 2.965), rotate: 0,
+  translate: pt(2.346, 2.965), rotate: 0,
   id: 'RR4'
 })
 // i2c_pull.sda_res.res
 const RR5 = board.add(R_0603_1608Metric, {
-  translate: pt(2.730, 3.062), rotate: 0,
+  translate: pt(2.346, 3.062), rotate: 0,
   id: 'RR5'
 })
 // i2c_tp.tp_scl.tp
 const RTP5 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.018, 2.974), rotate: 0,
+  translate: pt(0.846, 2.974), rotate: 0,
   id: 'RTP5'
 })
 // i2c_tp.tp_sda.tp
 const RTP6 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.018, 3.088), rotate: 0,
+  translate: pt(0.846, 3.088), rotate: 0,
   id: 'RTP6'
 })
 // led.package
 const RD2 = board.add(LED_0603_1608Metric, {
-  translate: pt(2.261, 2.965), rotate: 0,
+  translate: pt(1.877, 2.965), rotate: 0,
   id: 'RD2'
 })
 // led.res
 const RR6 = board.add(R_0603_1608Metric, {
-  translate: pt(2.261, 3.062), rotate: 0,
+  translate: pt(1.876, 3.062), rotate: 0,
   id: 'RR6'
 })
 // servo_led.package
 const RD3 = board.add(LED_0603_1608Metric, {
-  translate: pt(2.496, 2.965), rotate: 0,
+  translate: pt(2.111, 2.965), rotate: 0,
   id: 'RD3'
 })
 // servo_led.res
 const RR7 = board.add(R_0603_1608Metric, {
-  translate: pt(2.495, 3.062), rotate: 0,
+  translate: pt(2.111, 3.062), rotate: 0,
   id: 'RR7'
 })
 // test_led.led[0].package
@@ -723,7 +723,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(4.486614173228346, 3.348031496062992);
+const limit1 = pt(4.590551181102363, 3.2771653543307084);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

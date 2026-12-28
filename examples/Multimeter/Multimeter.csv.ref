@@ -23,7 +23,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 22,TP3,TestPoint:TestPoint_Keystone_5015_Micro-Minature,1,vanalog,,C238130,Keystone,5015,,,
 23,U6,RF_Module:Raytac_MDBT50Q,1,,,C5118826,Raytac,MDBT50Q-1MV2,,,
 24,"R6,R7",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±200ppm/℃ -55℃~+155℃ 27Ω 0603 Chip Resistor - Surface Mount ROHS,,C25190,UNI-ROYAL(Uniroyal Elec),0603WAF270JT5E,,,
-25,J2,Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD,1,,,C2962219,Generic,PinHeader1.27 Shrouded 2x5,-90.0,,
+25,J2,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,1,,,,,,,,
 26,"R8,R10,R11,R12,R14,R20,R25,R29",Resistor_SMD:R_0603_1608Metric,8,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C21190,UNI-ROYAL(Uniroyal Elec),0603WAF1001T5E,,,
 27,R9,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 2.2kΩ 0603 Chip Resistor - Surface Mount ROHS,,C4190,UNI-ROYAL(Uniroyal Elec),0603WAF2201T5E,,,
 28,D6,LED_SMD:LED_LiteOn_LTST-C19HE1WT,1,,,C264517,Everlight Electronics Co Ltd,EAST1616RGBB2,180.0,,

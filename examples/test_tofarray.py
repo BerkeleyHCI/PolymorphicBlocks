@@ -65,7 +65,7 @@ class TofArray(JlcBoardTop):
             ImplicitConnect(self.gnd, [Common]),
         ) as imp:
             self.mcu = imp.Block(IoController())
-            self.swd = imp.Block(SwdCortexTargetHeader())
+            self.swd = imp.Block(SwdCortexTargetTagConnect())
             self.connect(self.mcu.with_mixin(IoControllerProgrammingSwd()).swd, self.swd.swd)
             self.connect(self.mcu.with_mixin(Resettable()).reset, self.swd.reset)
             self.connect(self.mcu.gpio.request("swd_swo"), self.swd.swo)
@@ -164,7 +164,6 @@ class TofArray(JlcBoardTop):
                 ),
             ],
             class_refinements=[
-                (SwdCortexTargetConnector, SwdCortexTargetTagConnect),
                 (Speaker, ConnectorSpeaker),
             ],
         )
