@@ -387,7 +387,7 @@
     ]
   },
   "Battery:BatteryClip_Keystone_54_D16-19mm": {
-    "area": -282.0,
+    "area": 282.0,
     "bbox": [
       -4.18,
       -10.0,
@@ -8685,7 +8685,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350B_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -8694,7 +8694,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350G_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -8703,7 +8703,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350L_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -8712,7 +8712,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350N_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -8721,7 +8721,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350R_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -8730,7 +8730,7 @@
     ]
   },
   "Connector:Banana_Cliff_FCR7350Y_S16N-PC_Horizontal": {
-    "area": -442.0,
+    "area": 442.0,
     "bbox": [
       -28.0,
       -6.5,
@@ -11313,7 +11313,7 @@
     ]
   },
   "Connector_Coaxial:BNC_Amphenol_031-5539_Vertical": {
-    "area": -257.3,
+    "area": 257.3,
     "bbox": [
       -7.75,
       -7.92,
@@ -69867,7 +69867,7 @@
     ]
   },
   "Connector_USB:USB_C_Plug_ShenzhenJingTuoJin_918-118A2021Y40002_Vertical": {
-    "area": -41.4904,
+    "area": 41.4904,
     "bbox": [
       -2.17,
       -4.78,
@@ -78120,7 +78120,7 @@
     ]
   },
   "Diode_SMD:Nexperia_DSN0603-2_0.6x0.3mm_P0.4mm": {
-    "area": -0.54,
+    "area": 0.54,
     "bbox": [
       -0.56,
       -0.3,
@@ -78147,7 +78147,7 @@
     ]
   },
   "Diode_SMD:ST_QFN-2L_1.6x1.0mm": {
-    "area": -3.15,
+    "area": 3.15,
     "bbox": [
       -1.05,
       -0.75,
@@ -80190,7 +80190,7 @@
     ]
   },
   "Filter:Filter_SAW_Epcos_DCC6C_3x3mm": {
-    "area": -15.75,
+    "area": 15.75,
     "bbox": [
       -2.26,
       -1.76,
@@ -88794,7 +88794,7 @@
     ]
   },
   "Inductor_THT:L_CommonMode_TDK_B82747E6163A040": {
-    "area": -2456.25,
+    "area": 2456.25,
     "bbox": [
       -3.4,
       -12.75,
@@ -88803,7 +88803,7 @@
     ]
   },
   "Inductor_THT:L_CommonMode_TDK_B82747E6203A040": {
-    "area": -2456.25,
+    "area": 2456.25,
     "bbox": [
       -3.4,
       -12.75,
@@ -88812,7 +88812,7 @@
     ]
   },
   "Inductor_THT:L_CommonMode_TDK_B82747E6253A040": {
-    "area": -2456.25,
+    "area": 2456.25,
     "bbox": [
       -3.4,
       -12.75,
@@ -88821,7 +88821,7 @@
     ]
   },
   "Inductor_THT:L_CommonMode_TDK_B82747E6353A040": {
-    "area": -2456.25,
+    "area": 2456.25,
     "bbox": [
       -3.4,
       -12.75,
@@ -92700,7 +92700,7 @@
     ]
   },
   "OptoDevice:Hamamatsu_S14160-6050HS": {
-    "area": -43.56,
+    "area": 43.56,
     "bbox": [
       -3.4,
       -3.4,
@@ -94122,7 +94122,7 @@
     ]
   },
   "Package_BGA:BGA-100_11.0x11.0mm_Layout10x10_P1.0mm_Ball0.5mm_Pad0.4mm_NSMD": {
-    "area": -169.0,
+    "area": 169.0,
     "bbox": [
       -6.5,
       -6.5,
@@ -94149,7 +94149,7 @@
     ]
   },
   "Package_BGA:BGA-100_6.0x6.0mm_Layout11x11_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD": {
-    "area": -64.0,
+    "area": 64.0,
     "bbox": [
       -4.0,
       -4.0,
@@ -94221,7 +94221,7 @@
     ]
   },
   "Package_BGA:BGA-144_7.0x7.0mm_Layout13x13_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD": {
-    "area": -81.0,
+    "area": 81.0,
     "bbox": [
       -4.5,
       -4.5,
@@ -94248,7 +94248,7 @@
     ]
   },
   "Package_BGA:BGA-153_8.0x8.0mm_Layout15x15_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD": {
-    "area": -100.0,
+    "area": 100.0,
     "bbox": [
       -5.0,
       -5.0,
@@ -94257,7 +94257,7 @@
     ]
   },
   "Package_BGA:BGA-169_11.0x11.0mm_Layout13x13_P0.8mm_Ball0.5mm_Pad0.4mm_NSMD": {
-    "area": -169.0,
+    "area": 169.0,
     "bbox": [
       -6.5,
       -6.5,
@@ -94311,7 +94311,7 @@
     ]
   },
   "Package_BGA:BGA-256_11.0x11.0mm_Layout20x20_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD": {
-    "area": -169.0,
+    "area": 169.0,
     "bbox": [
       -6.5,
       -6.5,
@@ -94347,7 +94347,7 @@
     ]
   },
   "Package_BGA:BGA-324_15.0x15.0mm_Layout18x18_P0.8mm_Ball0.5mm_Pad0.4mm_NSMD": {
-    "area": -289.0,
+    "area": 289.0,
     "bbox": [
       -8.5,
       -8.5,
@@ -94365,7 +94365,7 @@
     ]
   },
   "Package_BGA:BGA-324_19.0x19.0mm_Layout18x18_P1.0mm_Ball0.5mm_Pad0.4mm_NSMD": {
-    "area": -441.0,
+    "area": 441.0,
     "bbox": [
       -10.5,
       -10.5,
@@ -94482,7 +94482,7 @@
     ]
   },
   "Package_BGA:BGA-68_5.0x5.0mm_Layout9x9_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD": {
-    "area": -49.0,
+    "area": 49.0,
     "bbox": [
       -3.5,
       -3.5,
@@ -121608,7 +121608,7 @@
     ]
   },
   "RF_Antenna:Pulse_W3000": {
-    "area": -17.43,
+    "area": 17.43,
     "bbox": [
       -4.16,
       -1.06,
@@ -123372,7 +123372,7 @@
     ]
   },
   "Sensor:Avago_APDS-9960": {
-    "area": -12.6984,
+    "area": 12.6984,
     "bbox": [
       -2.22,
       -1.43,
@@ -123390,7 +123390,7 @@
     ]
   },
   "Sensor:Rohm_RPR-0521RS": {
-    "area": -12.6984,
+    "area": 12.6984,
     "bbox": [
       -1.43,
       -2.22,
@@ -123444,7 +123444,7 @@
     ]
   },
   "Sensor:SPEC_110-xxx_SMD-10Pin_20x20mm_P4.0mm": {
-    "area": -461.25,
+    "area": 461.25,
     "bbox": [
       -10.25,
       -11.25,
@@ -124029,7 +124029,7 @@
     ]
   },
   "Sensor_Pressure:TE_MS5837-xxBA": {
-    "area": -15.21,
+    "area": 15.21,
     "bbox": [
       -1.95,
       -1.95,
@@ -132084,7 +132084,7 @@
     ]
   },
   "Transformer_THT:Transformer_Myrra_EI30-5_44000_Horizontal": {
-    "area": -1024.16,
+    "area": 1024.16,
     "bbox": [
       -7.3,
       -4.8,
@@ -138042,7 +138042,7 @@
     ]
   },
   "Seeed Studio XIAO Series Library:XIAO-ESP32-C3-SMD": {
-    "area": -373.8,
+    "area": 373.8,
     "bbox": [
       0.0,
       -22.547,
@@ -138060,7 +138060,7 @@
     ]
   },
   "Seeed Studio XIAO Series Library:XIAO-ESP32-C5-SMD": {
-    "area": -373.8,
+    "area": 373.8,
     "bbox": [
       0.0,
       -22.547,
@@ -138078,7 +138078,7 @@
     ]
   },
   "Seeed Studio XIAO Series Library:XIAO-ESP32-C6-SMD": {
-    "area": -373.8,
+    "area": 373.8,
     "bbox": [
       0.0,
       -22.547,
@@ -138231,7 +138231,7 @@
     ]
   },
   "Seeed Studio XIAO Series Library:XIAO-RP2040-SMD": {
-    "area": -373.8,
+    "area": 373.8,
     "bbox": [
       0.0,
       -22.447,
@@ -138267,7 +138267,7 @@
     ]
   },
   "Seeed Studio XIAO Series Library:XIAO-SAMD21-SMD": {
-    "area": -373.8,
+    "area": 373.8,
     "bbox": [
       -0.009,
       -22.5473,
