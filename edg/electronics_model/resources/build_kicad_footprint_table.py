@@ -117,7 +117,7 @@ def calculate_area(fp_contents: str) -> Optional[float]:
             return None  # invalid geometry with both lines and rects
         fp_rect = fp_rects[0]
         area = round(
-            (fp_rect[1][0] - fp_rect[0][0]) * (fp_rect[1][1] - fp_rect[0][1]), 6
+            abs(fp_rect[1][0] - fp_rect[0][0]) * (fp_rect[1][1] - fp_rect[0][1]), 6
         )  # round to remove excess precision
         return area
     elif len(fp_lines) > 0:
