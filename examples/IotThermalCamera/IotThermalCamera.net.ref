@@ -1434,7 +1434,7 @@
   (node (ref TJ1) (pin A12))
   (node (ref TJ1) (pin B1))
   (node (ref TJ1) (pin B12))
-  (node (ref TJ1) (pin S1))
+  (node (ref TJ1) (pin SH))
   (node (ref TU1) (pin 3))
   (node (ref TC1) (pin 2))
   (node (ref TU2) (pin 5))

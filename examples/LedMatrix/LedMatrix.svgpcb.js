@@ -32,12 +32,12 @@ const R2 = board.add(R_0603_1608Metric, {
   id: 'R2'
 })
 // tp_vusb.tp
-const TP1 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP1 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.539, 1.571), rotate: 0,
   id: 'TP1'
 })
 // tp_gnd.tp
-const TP2 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP2 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.826, 1.571), rotate: 0,
   id: 'TP2'
 })
@@ -57,7 +57,7 @@ const C2 = board.add(C_0805_2012Metric, {
   id: 'C2'
 })
 // tp_3v3.tp
-const TP3 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP3 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(2.114, 1.571), rotate: 0,
   id: 'TP3'
 })
@@ -68,12 +68,12 @@ const D1 = board.add(D_SOD_323, {
 })
 // mcu.prog.conn
 const J2 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(2.350, 0.370), rotate: 0,
+  translate: pt(2.349, 0.370), rotate: 0,
   id: 'J2'
 })
 // mcu.boot.package
 const SW1 = board.add(SW_SPST_SKQG_WithoutStem, {
-  translate: pt(2.447, 0.593), rotate: 0,
+  translate: pt(2.447, 0.591), rotate: 0,
   id: 'SW1'
 })
 // mcu.ic.device
@@ -83,22 +83,22 @@ const U2 = board.add(ESP_WROOM_02, {
 })
 // mcu.vcc_cap0.cap
 const C3 = board.add(C_0805_2012Metric, {
-  translate: pt(2.346, 0.783), rotate: 0,
+  translate: pt(2.346, 0.781), rotate: 0,
   id: 'C3'
 })
 // mcu.vcc_cap1.cap
 const C4 = board.add(C_0603_1608Metric, {
-  translate: pt(2.511, 0.773), rotate: 0,
+  translate: pt(2.511, 0.771), rotate: 0,
   id: 'C4'
 })
 // mcu.en_pull.rc.r
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(2.338, 0.889), rotate: 0,
+  translate: pt(2.338, 0.888), rotate: 0,
   id: 'R3'
 })
 // mcu.en_pull.rc.c
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(2.494, 0.889), rotate: 0,
+  translate: pt(2.494, 0.888), rotate: 0,
   id: 'C5'
 })
 // sw1.package
@@ -109,7 +109,7 @@ const SW2 = board.add(SW_SPST_SKQG_WithoutStem, {
 
 board.setNetlist([
   {name: "vusb", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["TP1", "1"], ["U1", "3"], ["C1", "1"]]},
-  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["R1", "1"], ["R2", "1"], ["TP2", "1"], ["U1", "1"], ["C1", "2"], ["C2", "2"], ["D1", "2"], ["J2", "4"], ["SW1", "2"], ["U2", "19"], ["U2", "9"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["SW2", "2"]]},
+  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["R1", "1"], ["R2", "1"], ["TP2", "1"], ["U1", "1"], ["C1", "2"], ["C2", "2"], ["D1", "2"], ["J2", "4"], ["SW1", "2"], ["U2", "19"], ["U2", "9"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["SW2", "2"]]},
   {name: "v3v3", pads: [["U1", "2"], ["C2", "1"], ["TP3", "1"], ["D1", "1"], ["J2", "1"], ["U2", "1"], ["U2", "16"], ["U2", "7"], ["C3", "1"], ["C4", "1"], ["R3", "1"]]},
   {name: "usb.usb.dp", pads: [["J1", "A6"], ["J1", "B6"]]},
   {name: "usb.usb.dm", pads: [["J1", "A7"], ["J1", "B7"]]},

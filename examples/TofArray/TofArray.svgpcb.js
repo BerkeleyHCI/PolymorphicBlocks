@@ -2,17 +2,17 @@ const board = new PCB();
 
 // jlc_th.th1
 const H1 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(0.352, 1.780), rotate: 0,
+  translate: pt(0.353, 1.780), rotate: 0,
   id: 'H1'
 })
 // jlc_th.th2
 const H2 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(0.391, 1.780), rotate: 0,
+  translate: pt(0.392, 1.780), rotate: 0,
   id: 'H2'
 })
 // jlc_th.th3
 const H3 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(0.352, 1.819), rotate: 0,
+  translate: pt(0.353, 1.819), rotate: 0,
   id: 'H3'
 })
 // usb.conn
@@ -41,12 +41,12 @@ const J2 = board.add(Molex_SL_171971_0005_1x05_P2_54mm_Vertical, {
   id: 'J2'
 })
 // tp_vusb.tp
-const TP1 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP1 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(0.755, 1.561), rotate: 0,
   id: 'TP1'
 })
 // tp_gnd.tp
-const TP2 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP2 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.042, 1.561), rotate: 0,
   id: 'TP2'
 })
@@ -66,7 +66,7 @@ const C2 = board.add(C_0805_2012Metric, {
   id: 'C2'
 })
 // tp_3v3.tp
-const TP3 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP3 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.330, 1.561), rotate: 0,
   id: 'TP3'
 })
@@ -82,22 +82,22 @@ const U3 = board.add(LQFP_48_7x7mm_P0_5mm, {
 })
 // mcu.pwr_cap[0].cap
 const C3 = board.add(C_0805_2012Metric, {
-  translate: pt(0.512, 0.212), rotate: 0,
+  translate: pt(0.512, 0.216), rotate: 0,
   id: 'C3'
 })
 // mcu.pwr_cap[1].cap
 const C4 = board.add(C_0603_1608Metric, {
-  translate: pt(0.676, 0.202), rotate: 0,
+  translate: pt(0.676, 0.206), rotate: 0,
   id: 'C4'
 })
 // mcu.pwr_cap[2].cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(0.503, 0.319), rotate: 0,
+  translate: pt(0.503, 0.322), rotate: 0,
   id: 'C5'
 })
 // mcu.pwr_cap[3].cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(0.659, 0.319), rotate: 0,
+  translate: pt(0.659, 0.322), rotate: 0,
   id: 'C6'
 })
 // mcu.vdda_cap_0.cap
@@ -112,7 +112,7 @@ const C8 = board.add(C_0603_1608Metric, {
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(0.528, 0.067), rotate: 0,
+  translate: pt(0.528, 0.069), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
@@ -132,7 +132,7 @@ const R3 = board.add(R_0603_1608Metric, {
 })
 // swd.conn
 const J3 = board.add(Tag_Connect_TC2030_IDC_FP_2x03_P1_27mm_Vertical, {
-  translate: pt(0.895, 0.788), rotate: 0,
+  translate: pt(0.896, 0.788), rotate: 0,
   id: 'J3'
 })
 // sw1.package
@@ -251,33 +251,33 @@ const R5 = board.add(R_0603_1608Metric, {
   id: 'R5'
 })
 // i2c_tp.tp_scl.tp
-const TP4 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP4 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.230, 1.143), rotate: 0,
   id: 'TP4'
 })
 // i2c_tp.tp_sda.tp
-const TP5 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP5 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.230, 1.289), rotate: 0,
   id: 'TP5'
 })
 // tp_can.tp_txd.tp
-const TP6 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP6 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.517, 1.143), rotate: 0,
   id: 'TP6'
 })
 // tp_can.tp_rxd.tp
-const TP7 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP7 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.517, 1.289), rotate: 0,
   id: 'TP7'
 })
 // xcvr.ic
 const U9 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(1.853, 0.727), rotate: 0,
+  translate: pt(1.854, 0.727), rotate: 0,
   id: 'U9'
 })
 // xcvr.vdd_cap.cap
 const C21 = board.add(C_0603_1608Metric, {
-  translate: pt(1.765, 0.901), rotate: 0,
+  translate: pt(1.766, 0.901), rotate: 0,
   id: 'C21'
 })
 // can_esd
@@ -286,7 +286,7 @@ const U10 = board.add(SOT_23, {
   id: 'U10'
 })
 // tp_spk.tp
-const TP8 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP8 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.617, 1.561), rotate: 0,
   id: 'TP8'
 })
@@ -301,28 +301,28 @@ const C22 = board.add(C_0603_1608Metric, {
   id: 'C22'
 })
 // tp_spk_in.tp
-const TP9 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP9 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.904, 1.561), rotate: 0,
   id: 'TP9'
 })
 // spk_drv.ic
 const U11 = board.add(MSOP_8_1EP_3x3mm_P0_65mm_EP1_68x1_88mm_ThermalVias, {
-  translate: pt(1.283, 0.689), rotate: 0,
+  translate: pt(1.285, 0.689), rotate: 0,
   id: 'U11'
 })
 // spk_drv.pwr_cap.cap
 const C23 = board.add(C_0603_1608Metric, {
-  translate: pt(1.219, 0.826), rotate: 0,
+  translate: pt(1.220, 0.826), rotate: 0,
   id: 'C23'
 })
 // spk_drv.bulk_cap.cap
 const C24 = board.add(C_0805_2012Metric, {
-  translate: pt(1.513, 0.659), rotate: 0,
+  translate: pt(1.514, 0.659), rotate: 0,
   id: 'C24'
 })
 // spk_drv.inp_res.res
 const R7 = board.add(R_0603_1608Metric, {
-  translate: pt(1.375, 0.826), rotate: 0,
+  translate: pt(1.376, 0.826), rotate: 0,
   id: 'R7'
 })
 // spk_drv.inp_cap.cap
@@ -332,12 +332,12 @@ const C25 = board.add(C_0603_1608Metric, {
 })
 // spk_drv.inn_res.res
 const R8 = board.add(R_0603_1608Metric, {
-  translate: pt(1.219, 0.923), rotate: 0,
+  translate: pt(1.220, 0.923), rotate: 0,
   id: 'R8'
 })
 // spk_drv.inn_cap.cap
 const C26 = board.add(C_0603_1608Metric, {
-  translate: pt(1.375, 0.923), rotate: 0,
+  translate: pt(1.376, 0.923), rotate: 0,
   id: 'C26'
 })
 // spk.conn
@@ -363,7 +363,7 @@ const D7 = board.add(LED_LiteOn_LTST_C19HE1WT, {
 
 board.setNetlist([
   {name: "vusb", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["TP1", "1"], ["U2", "3"], ["C1", "1"], ["U11", "1"], ["U11", "6"], ["C23", "1"], ["C24", "1"]]},
-  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["J2", "3"], ["TP2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["D1", "2"], ["U3", "23"], ["U3", "35"], ["U3", "44"], ["U3", "47"], ["U3", "8"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["X1", "2"], ["X1", "4"], ["C9", "2"], ["C10", "2"], ["J3", "5"], ["SW1", "2"], ["U4", "12"], ["U4", "2"], ["U4", "3"], ["U4", "4"], ["U4", "6"], ["C11", "2"], ["C12", "2"], ["U5", "12"], ["U5", "2"], ["U5", "3"], ["U5", "4"], ["U5", "6"], ["C13", "2"], ["C14", "2"], ["U6", "12"], ["U6", "2"], ["U6", "3"], ["U6", "4"], ["U6", "6"], ["C15", "2"], ["C16", "2"], ["U7", "12"], ["U7", "2"], ["U7", "3"], ["U7", "4"], ["U7", "6"], ["C17", "2"], ["C18", "2"], ["U8", "12"], ["U8", "2"], ["U8", "3"], ["U8", "4"], ["U8", "6"], ["C19", "2"], ["C20", "2"], ["U9", "2"], ["U9", "8"], ["C21", "2"], ["U10", "3"], ["C22", "2"], ["U11", "7"], ["U11", "9"], ["C23", "2"], ["C24", "2"], ["C26", "2"]]},
+  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["J2", "3"], ["TP2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["D1", "2"], ["U3", "23"], ["U3", "35"], ["U3", "44"], ["U3", "47"], ["U3", "8"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["X1", "2"], ["X1", "4"], ["C9", "2"], ["C10", "2"], ["J3", "5"], ["SW1", "2"], ["U4", "12"], ["U4", "2"], ["U4", "3"], ["U4", "4"], ["U4", "6"], ["C11", "2"], ["C12", "2"], ["U5", "12"], ["U5", "2"], ["U5", "3"], ["U5", "4"], ["U5", "6"], ["C13", "2"], ["C14", "2"], ["U6", "12"], ["U6", "2"], ["U6", "3"], ["U6", "4"], ["U6", "6"], ["C15", "2"], ["C16", "2"], ["U7", "12"], ["U7", "2"], ["U7", "3"], ["U7", "4"], ["U7", "6"], ["C17", "2"], ["C18", "2"], ["U8", "12"], ["U8", "2"], ["U8", "3"], ["U8", "4"], ["U8", "6"], ["C19", "2"], ["C20", "2"], ["U9", "2"], ["U9", "8"], ["C21", "2"], ["U10", "3"], ["C22", "2"], ["U11", "7"], ["U11", "9"], ["C23", "2"], ["C24", "2"], ["C26", "2"]]},
   {name: "v3v3", pads: [["U2", "2"], ["C2", "1"], ["TP3", "1"], ["D1", "1"], ["U3", "1"], ["U3", "24"], ["U3", "36"], ["U3", "48"], ["U3", "9"], ["C3", "1"], ["C4", "1"], ["C5", "1"], ["C6", "1"], ["C7", "1"], ["C8", "1"], ["R3", "1"], ["J3", "1"], ["D2", "2"], ["D3", "2"], ["D4", "2"], ["D5", "2"], ["D6", "2"], ["U4", "1"], ["U4", "11"], ["C11", "1"], ["C12", "1"], ["U5", "1"], ["U5", "11"], ["C13", "1"], ["C14", "1"], ["U6", "1"], ["U6", "11"], ["C15", "1"], ["C16", "1"], ["U7", "1"], ["U7", "11"], ["C17", "1"], ["C18", "1"], ["U8", "1"], ["U8", "11"], ["C19", "1"], ["C20", "1"], ["R4", "1"], ["R5", "1"], ["U9", "3"], ["C21", "1"], ["D7", "2"]]},
   {name: "sw1_chain_0", pads: [["U3", "19"], ["SW1", "1"]]},
   {name: "leds_chain_0.0", pads: [["U3", "20"], ["RN1", "8"]]},

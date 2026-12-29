@@ -86,7 +86,7 @@ class Dm3btDsfPejs(MicroSdSocket, Connector, FootprintBlock):
                 "6": self.gnd,
                 "7": self.spi.miso,
                 # '8': ,  # unused in SPI mode
-                "11": self.gnd,  # shell
+                "SH": self.gnd,  # shell
             },
             mfr="Mirose",
             part="DM3BT-DSF-PEJS",
@@ -112,7 +112,7 @@ class Molex1040310811(MicroSdSocket, Connector, JlcPart, FootprintBlock):
                 "7": self.spi.miso,
                 # '8': ,  # unused in SPI mode
                 # '9', '10',  card detect switch, unused
-                "11": self.gnd,  # shell
+                "SH": self.gnd,  # shell
             },
             mfr="Molex",
             part="104031-0811",

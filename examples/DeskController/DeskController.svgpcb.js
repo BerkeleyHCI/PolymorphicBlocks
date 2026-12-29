@@ -18,7 +18,7 @@ const DH3 = board.add(JlcToolingHole_1_152mm, {
 })
 // conn.conn
 const DJ1 = board.add(JST_PH_B6B_PH_K_1x06_P2_00mm_Vertical, {
-  translate: pt(2.395, 2.931), rotate: 0,
+  translate: pt(2.397, 2.931), rotate: 0,
   id: 'DJ1'
 })
 // conn_shift.hv_tx_shift.fet
@@ -33,7 +33,7 @@ const DR1 = board.add(R_0603_1608Metric, {
 })
 // conn_shift.lv_tx_shift.fet
 const DQ2 = board.add(SOT_23, {
-  translate: pt(1.835, 2.869), rotate: 0,
+  translate: pt(1.837, 2.869), rotate: 0,
   id: 'DQ2'
 })
 // conn_shift.lv_tx_shift.lv_pu.res
@@ -113,12 +113,12 @@ const DC5 = board.add(C_0603_1608Metric, {
 })
 // ledr.package
 const DD8 = board.add(LED_0603_1608Metric, {
-  translate: pt(3.451, 2.831), rotate: 0,
+  translate: pt(3.454, 2.831), rotate: 0,
   id: 'DD8'
 })
 // ledr.res
 const DR4 = board.add(R_0603_1608Metric, {
-  translate: pt(3.451, 2.928), rotate: 0,
+  translate: pt(3.454, 2.928), rotate: 0,
   id: 'DR4'
 })
 // oled.device.conn.conn
@@ -168,12 +168,12 @@ const DC11 = board.add(C_0805_2012Metric, {
 })
 // i2c_pull.scl_res.res
 const DR6 = board.add(R_0603_1608Metric, {
-  translate: pt(3.686, 2.830), rotate: 0,
+  translate: pt(3.688, 2.830), rotate: 0,
   id: 'DR6'
 })
 // i2c_pull.sda_res.res
 const DR7 = board.add(R_0603_1608Metric, {
-  translate: pt(3.686, 2.927), rotate: 0,
+  translate: pt(3.688, 2.927), rotate: 0,
   id: 'DR7'
 })
 // io8_pu.res
@@ -208,7 +208,7 @@ const DC13 = board.add(C_0603_1608Metric, {
 })
 // spk_drv.bulk_cap.cap
 const DC14 = board.add(C_0805_2012Metric, {
-  translate: pt(3.274, 2.157), rotate: 0,
+  translate: pt(3.275, 2.157), rotate: 0,
   id: 'DC14'
 })
 // spk_drv.inp_res.res
@@ -233,17 +233,17 @@ const DC16 = board.add(C_0603_1608Metric, {
 })
 // spk.conn
 const DJ4 = board.add(JST_PH_B2B_PH_K_1x02_P2_00mm_Vertical, {
-  translate: pt(3.100, 2.931), rotate: 0,
+  translate: pt(3.102, 2.931), rotate: 0,
   id: 'DJ4'
 })
 // npx_shift.fet
 const DQ3 = board.add(SOT_23, {
-  translate: pt(2.105, 2.869), rotate: 0,
+  translate: pt(2.107, 2.869), rotate: 0,
   id: 'DQ3'
 })
 // npx_shift.hv_pu.res
 const DR12 = board.add(R_0603_1608Metric, {
-  translate: pt(2.087, 3.004), rotate: 0,
+  translate: pt(2.089, 3.004), rotate: 0,
   id: 'DR12'
 })
 // npx_tp.tp
@@ -366,7 +366,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(3.86240157480315, 3.5125984251968507);
+const limit1 = pt(3.8647637795275593, 3.5125984251968507);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

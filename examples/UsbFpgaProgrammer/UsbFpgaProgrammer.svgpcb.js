@@ -47,32 +47,32 @@ const FU2 = board.add(LQFP_48_7x7mm_P0_5mm, {
 })
 // ft232.vbus_fb.fb
 const FFB1 = board.add(L_0603_1608Metric, {
-  translate: pt(0.676, 0.202), rotate: 0,
+  translate: pt(0.676, 0.206), rotate: 0,
   id: 'FFB1'
 })
 // ft232.vregin_cap0.cap
 const FC1 = board.add(C_0805_2012Metric, {
-  translate: pt(0.512, 0.212), rotate: 0,
+  translate: pt(0.512, 0.216), rotate: 0,
   id: 'FC1'
 })
 // ft232.vregin_cap1.cap
 const FC2 = board.add(C_0603_1608Metric, {
-  translate: pt(0.832, 0.202), rotate: 0,
+  translate: pt(0.832, 0.206), rotate: 0,
   id: 'FC2'
 })
 // ft232.vphy_fb.fb
 const FFB2 = board.add(L_0603_1608Metric, {
-  translate: pt(0.503, 0.319), rotate: 0,
+  translate: pt(0.503, 0.322), rotate: 0,
   id: 'FFB2'
 })
 // ft232.vphy_cap.cap
 const FC3 = board.add(C_0603_1608Metric, {
-  translate: pt(0.659, 0.319), rotate: 0,
+  translate: pt(0.659, 0.322), rotate: 0,
   id: 'FC3'
 })
 // ft232.vpll_fb.fb
 const FFB3 = board.add(L_0603_1608Metric, {
-  translate: pt(0.815, 0.319), rotate: 0,
+  translate: pt(0.815, 0.322), rotate: 0,
   id: 'FFB3'
 })
 // ft232.vpll_cap.cap
@@ -117,7 +117,7 @@ const FR3 = board.add(R_0603_1608Metric, {
 })
 // ft232.crystal.package
 const FX1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(0.528, 0.067), rotate: 0,
+  translate: pt(0.528, 0.069), rotate: 0,
   id: 'FX1'
 })
 // ft232.crystal.cap_a
@@ -182,13 +182,13 @@ const FR8 = board.add(R_0603_1608Metric, {
 })
 // out.conn
 const FJ2 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
-  translate: pt(0.897, 0.960), rotate: 0,
+  translate: pt(0.897, 0.959), rotate: 0,
   id: 'FJ2'
 })
 
 board.setNetlist([
   {name: "vusb", pads: [["FJ1", "A4"], ["FJ1", "A9"], ["FJ1", "B4"], ["FJ1", "B9"], ["FD1", "1"], ["FFB1", "1"]]},
-  {name: "gnd", pads: [["FJ1", "A1"], ["FJ1", "A12"], ["FJ1", "B1"], ["FJ1", "B12"], ["FJ1", "S1"], ["FU1", "3"], ["FR1", "1"], ["FR2", "1"], ["FD1", "2"], ["FU2", "10"], ["FU2", "11"], ["FU2", "22"], ["FU2", "23"], ["FU2", "35"], ["FU2", "36"], ["FU2", "4"], ["FU2", "41"], ["FU2", "42"], ["FU2", "47"], ["FU2", "48"], ["FU2", "9"], ["FC1", "2"], ["FC2", "2"], ["FC3", "2"], ["FC4", "2"], ["FC5", "2"], ["FC6", "2"], ["FC7", "2"], ["FC8", "2"], ["FC9", "2"], ["FC10", "2"], ["FR3", "1"], ["FX1", "2"], ["FX1", "4"], ["FC11", "2"], ["FC12", "2"], ["FU3", "2"], ["FC13", "2"], ["FR6", "2"], ["FR7", "2"], ["FR8", "2"], ["FJ2", "3"], ["FJ2", "5"], ["FJ2", "9"]]},
+  {name: "gnd", pads: [["FJ1", "A1"], ["FJ1", "A12"], ["FJ1", "B1"], ["FJ1", "B12"], ["FJ1", "SH"], ["FU1", "3"], ["FR1", "1"], ["FR2", "1"], ["FD1", "2"], ["FU2", "10"], ["FU2", "11"], ["FU2", "22"], ["FU2", "23"], ["FU2", "35"], ["FU2", "36"], ["FU2", "4"], ["FU2", "41"], ["FU2", "42"], ["FU2", "47"], ["FU2", "48"], ["FU2", "9"], ["FC1", "2"], ["FC2", "2"], ["FC3", "2"], ["FC4", "2"], ["FC5", "2"], ["FC6", "2"], ["FC7", "2"], ["FC8", "2"], ["FC9", "2"], ["FC10", "2"], ["FR3", "1"], ["FX1", "2"], ["FX1", "4"], ["FC11", "2"], ["FC12", "2"], ["FU3", "2"], ["FC13", "2"], ["FR6", "2"], ["FR7", "2"], ["FR8", "2"], ["FJ2", "3"], ["FJ2", "5"], ["FJ2", "9"]]},
   {name: "usb.usb.dp", pads: [["FJ1", "A6"], ["FJ1", "B6"], ["FU1", "2"], ["FU2", "7"]]},
   {name: "usb.usb.dm", pads: [["FJ1", "A7"], ["FJ1", "B7"], ["FU1", "1"], ["FU2", "6"]]},
   {name: "usb.conn.cc.cc1", pads: [["FJ1", "A5"], ["FR1", "2"]]},

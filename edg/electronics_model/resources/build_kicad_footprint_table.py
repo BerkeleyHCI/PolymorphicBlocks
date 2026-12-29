@@ -9,19 +9,26 @@ import sexpdata  # type: ignore
 from pydantic import RootModel, BaseModel
 
 KICAD_FP_DIRECTORIES = [
-    # "C:/Program Files/KiCad/8.0/share/kicad/footprints",
-    # for net-weaver-compiler
     os.path.join(os.path.dirname(__file__), "..", "..", "..", "examples"),
-    os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "footprints", "kicad-footprints"),
-    os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "footprints", "kiswitch", "library", "footprints"),
+    "C:/Program Files/KiCad/10.0/share/kicad/footprints",
+    os.path.join(
+        os.path.expanduser("~"),
+        "Documents",
+        "KiCad",
+        "10.0",
+        "3rdparty",
+        "footprints",
+        "com_github_perigoso_keyswitch-kicad-library",
+    ),
     # note, requires Seeed Studio XIAO Series Library folder to be renamed w/ .pretty extension
-    os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "footprints", "OPL_Kicad_Library"),
+    os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "OPL_Kicad_Library"),
 ]
-OUTPUT_FILE = "kicad_footprints.json"
+OUTPUT_FILE = os.path.join(os.path.dirname(__file__), "kicad_footprints.json")
 
 
 Point = Tuple[float, float]
 Line = Tuple[Point, Point]  # start, end
+Rect = Tuple[Point, Point]  # start, end
 
 
 def lines_to_closed_path(lines: List[Line]) -> Optional[List[Line]]:
@@ -76,25 +83,50 @@ def calculate_area(fp_contents: str) -> Optional[float]:
     fp_top: List[Any] = sexpdata.loads(fp_contents)
     assert isinstance(fp_top[0], sexpdata.Symbol) and fp_top[0].value() in ("footprint", "module")
 
-    # gather all expressions with type fp_line and layer F.CrtYd, and parse XYs
-    fp_lines: List[Line] = []
-    for fp_line_elt in sexp_list_find_all(fp_top, "fp_line"):
-        layers = sexp_list_find_all(fp_line_elt, "layer")
+    # gather all expressions with layer F.CrtYd, and parse XYs
+    fp_rects: List[Rect] = []
+    for fp_elt in sexp_list_find_all(fp_top, "fp_rect"):
+        layers = sexp_list_find_all(fp_elt, "layer")
         assert len(layers) == 1
         if not (
             layers[0][1] == "F.CrtYd"
             or (isinstance(layers[0][1], sexpdata.Symbol) and layers[0][1].value() == "F.CrtYd")
         ):
             continue
-        start = sexp_list_find_all(fp_line_elt, "start")
-        end = sexp_list_find_all(fp_line_elt, "end")
+        start = sexp_list_find_all(fp_elt, "start")
+        end = sexp_list_find_all(fp_elt, "end")
+        assert len(start) == 1 and len(end) == 1 and len(start[0]) == 3 and len(end[0]) == 3
+        fp_rects.append(((float(start[0][1]), float(start[0][2])), (float(end[0][1]), float(end[0][2]))))
+
+    fp_lines: List[Line] = []
+    for fp_elt in sexp_list_find_all(fp_top, "fp_line"):
+        layers = sexp_list_find_all(fp_elt, "layer")
+        assert len(layers) == 1
+        if not (
+            layers[0][1] == "F.CrtYd"
+            or (isinstance(layers[0][1], sexpdata.Symbol) and layers[0][1].value() == "F.CrtYd")
+        ):
+            continue
+        start = sexp_list_find_all(fp_elt, "start")
+        end = sexp_list_find_all(fp_elt, "end")
         assert len(start) == 1 and len(end) == 1 and len(start[0]) == 3 and len(end[0]) == 3
         fp_lines.append(((float(start[0][1]), float(start[0][2])), (float(end[0][1]), float(end[0][2]))))
 
-    area_opt = polygon_lines_area(fp_lines)
-    if area_opt is not None:
-        area_opt = round(area_opt, 6)  # round to remove excess precision
-    return area_opt
+    if len(fp_rects) > 0:
+        if len(fp_lines) > 0 or len(fp_rects) > 1:
+            return None  # invalid geometry with both lines and rects
+        fp_rect = fp_rects[0]
+        area = round(
+            abs((fp_rect[1][0] - fp_rect[0][0]) * (fp_rect[1][1] - fp_rect[0][1])), 6
+        )  # round to remove excess precision
+        return area
+    elif len(fp_lines) > 0:
+        area_opt = polygon_lines_area(fp_lines)
+        if area_opt is not None:
+            area_opt = round(area_opt, 6)  # round to remove excess precision
+        return area_opt
+    else:
+        return None
 
 
 def calculate_bbox(fp_contents: str) -> Optional[Tuple[float, float, float, float]]:  # x_min, y_min, x_max, y_max
@@ -106,6 +138,15 @@ def calculate_bbox(fp_contents: str) -> Optional[Tuple[float, float, float, floa
 
     # gather all expressions with type fp_line and layer F.CrtYd, and parse XYs
     for fp_line_elt in sexp_list_find_all(fp_top, "fp_line"):
+        start = sexp_list_find_all(fp_line_elt, "start")
+        end = sexp_list_find_all(fp_line_elt, "end")
+        assert len(start) == 1 and len(end) == 1 and len(start[0]) == 3 and len(end[0]) == 3
+        min_x = min(min_x, float(start[0][1]), float(end[0][1]))
+        max_x = max(max_x, float(start[0][1]), float(end[0][1]))
+        min_y = min(min_y, float(start[0][2]), float(end[0][2]))
+        max_y = max(max_y, float(start[0][2]), float(end[0][2]))
+
+    for fp_line_elt in sexp_list_find_all(fp_top, "fp_rect"):
         start = sexp_list_find_all(fp_line_elt, "start")
         end = sexp_list_find_all(fp_line_elt, "end")
         assert len(start) == 1 and len(end) == 1 and len(start[0]) == 3 and len(end[0]) == 3
@@ -140,7 +181,7 @@ if __name__ == "__main__":
                     continue
                 fp_filename = file.split(".kicad_mod")[0]
 
-                with open(os.path.join(kicad_dir, subdir, file)) as f:
+                with open(os.path.join(kicad_dir, subdir, file), encoding="utf-8") as f:
                     fp_data = f.read()
                 fp_area = calculate_area(fp_data)
                 fp_bbox = calculate_bbox(fp_data)

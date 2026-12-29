@@ -302,6 +302,7 @@ If using the IDE: the compiled block diagram should look like:
 ## To KiCad Layout
 
 If you have KiCad installed, you can import the design into the layout editor. _KiCad 6.0+ is required, the netlist format is not compatible with 5.x or lower!_
+Footprints track latest KiCad, so some parts may not import correctly on older versions.
 
 The example-so-far needs the Seeed Studio KiCad footprint library: https://github.com/Seeed-Studio/OPL_Kicad_Library
 Don't worry about installing it, in a few sections this will be replaced with a standard STM32.

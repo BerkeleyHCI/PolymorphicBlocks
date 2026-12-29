@@ -1155,7 +1155,7 @@
   (node (ref IJ1) (pin A12))
   (node (ref IJ1) (pin B1))
   (node (ref IJ1) (pin B12))
-  (node (ref IJ1) (pin S1))
+  (node (ref IJ1) (pin SH))
   (node (ref IU1) (pin 3))
   (node (ref ITP2) (pin 1))
   (node (ref IU2) (pin 1))

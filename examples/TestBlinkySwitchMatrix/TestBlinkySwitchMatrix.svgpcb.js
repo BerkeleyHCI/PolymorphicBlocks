@@ -3,7 +3,7 @@ const board = new PCB();
 const sw = SwitchDiodeMatrix_2_3_sw(pt(0.039, 0.039))
 // mcu.device
 const U1 = board.add(XIAO_RP2040_SMD, {
-  translate: pt(1.466, 0.410), rotate: 0,
+  translate: pt(1.118, 0.000), rotate: 0,
   id: 'U1'
 })
 // led.package
@@ -13,7 +13,7 @@ const D1 = board.add(LED_0603_1608Metric, {
 })
 // led.res
 const R1 = board.add(R_0603_1608Metric, {
-  translate: pt(1.994, 0.126), rotate: 0,
+  translate: pt(1.995, 0.126), rotate: 0,
   id: 'R1'
 })
 
@@ -37,7 +37,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(2.171062992125984, 2.1181102362204722);
+const limit1 = pt(2.1718503937007876, 2.1181102362204722);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

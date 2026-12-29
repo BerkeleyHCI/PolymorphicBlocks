@@ -14,7 +14,7 @@ class Keystone5015(TestPoint, FootprintBlock, JlcPart):
         self.assign(self.actual_basic_part, False)
         self.footprint(
             "TP",
-            "TestPoint:TestPoint_Keystone_5015_Micro-Minature",
+            "TestPoint:TestPoint_Keystone_5015_Micro_Mini",
             {
                 "1": self.io,
             },

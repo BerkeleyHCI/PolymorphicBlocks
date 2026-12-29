@@ -9,7 +9,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 8,"SC2,SC4",Capacitor_SMD:C_0805_2012Metric,2,25V 4.7uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C1779,Samsung Electro-Mechanics,CL21A475KAQNNNE,,,
 9,SU4,Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,1,,,C2040,Raspberry Pi,RP2040,,,
 10,"SC5,SC6,SC7,SC8,SC9,SC10,SC11,SC13,SC14,SC15",Capacitor_SMD:C_0402_1005Metric,10,16V 100nF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C1525,Samsung Electro-Mechanics,CL05B104KO5NNNC,,,
-11,SU5,Package_SO:SOIC-8_5.23x5.23mm_P1.27mm,1,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
+11,SU5,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,1,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
 12,SU6,Crystal:Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm,1,,,C2650803,Murata Electronics,CSTNE12M0GH5L000R0,,,
 13,"SR3,SR4",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±200ppm/℃ -55℃~+155℃ 27Ω 0603 Chip Resistor - Surface Mount ROHS,,C25190,UNI-ROYAL(Uniroyal Elec),0603WAF270JT5E,,,
 14,SJ2,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,1,,,,,,,,

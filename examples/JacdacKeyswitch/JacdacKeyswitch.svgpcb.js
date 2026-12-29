@@ -86,12 +86,12 @@ const D6 = board.add(D_0402_1005Metric, {
   id: 'D6'
 })
 // tp_gnd.tp
-const TP1 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP1 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(1.213, 0.672), rotate: 0,
   id: 'TP1'
 })
 // tp_jd_pwr.tp
-const TP2 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP2 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(0.085, 1.021), rotate: 0,
   id: 'TP2'
 })
@@ -111,7 +111,7 @@ const C2 = board.add(C_0603_1608Metric, {
   id: 'C2'
 })
 // tp_3v3.tp
-const TP3 = board.add(TestPoint_Keystone_5015_Micro_Minature, {
+const TP3 = board.add(TestPoint_Keystone_5015_Micro_Mini, {
   translate: pt(0.372, 1.021), rotate: 0,
   id: 'TP3'
 })

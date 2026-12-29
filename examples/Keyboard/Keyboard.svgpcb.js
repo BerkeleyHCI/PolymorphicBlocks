@@ -3,97 +3,97 @@ const board = new PCB();
 const sw = SwitchDiodeMatrixNeopixels_3_4_sw(pt(0.039, 0.039))
 // usb.conn
 const J1 = board.add(USB_C_Receptacle_XKB_U262_16XN_4BVC11, {
-  translate: pt(0.674, 2.783), rotate: 0,
+  translate: pt(2.292, 2.242), rotate: 0,
   id: 'J1'
 })
 // usb.esd
 const U1 = board.add(SOT_23, {
-  translate: pt(0.998, 2.685), rotate: 0,
+  translate: pt(2.617, 2.144), rotate: 0,
   id: 'U1'
 })
 // usb.cc_pull.cc1
 const R1 = board.add(R_0603_1608Metric, {
-  translate: pt(0.981, 2.820), rotate: 0,
+  translate: pt(2.599, 2.279), rotate: 0,
   id: 'R1'
 })
 // usb.cc_pull.cc2
 const R2 = board.add(R_0603_1608Metric, {
-  translate: pt(0.981, 2.917), rotate: 0,
+  translate: pt(2.599, 2.376), rotate: 0,
   id: 'R2'
 })
 // reg.ic
 const U2 = board.add(SOT_223_3_TabPin2, {
-  translate: pt(0.173, 2.760), rotate: 0,
+  translate: pt(1.791, 2.219), rotate: 0,
   id: 'U2'
 })
 // reg.in_cap.cap
 const C1 = board.add(C_0603_1608Metric, {
-  translate: pt(0.279, 2.970), rotate: 0,
+  translate: pt(1.897, 2.429), rotate: 0,
   id: 'C1'
 })
 // reg.out_cap.cap
 const C2 = board.add(C_1206_3216Metric, {
-  translate: pt(0.091, 2.986), rotate: 0,
+  translate: pt(1.709, 2.445), rotate: 0,
   id: 'C2'
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(3.235, 1.357), rotate: 0,
+  translate: pt(3.213, 1.359), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
 const C3 = board.add(C_0603_1608Metric, {
-  translate: pt(3.210, 1.492), rotate: 0,
+  translate: pt(3.188, 1.496), rotate: 0,
   id: 'C3'
 })
 // mcu.crystal.cap_b
 const C4 = board.add(C_0603_1608Metric, {
-  translate: pt(3.210, 1.589), rotate: 0,
+  translate: pt(3.188, 1.593), rotate: 0,
   id: 'C4'
 })
 // mcu.ic
 const U3 = board.add(LQFP_32_7x7mm_P0_8mm, {
-  translate: pt(2.909, 1.494), rotate: 0,
+  translate: pt(2.887, 1.494), rotate: 0,
   id: 'U3'
 })
 // mcu.sdi.conn
 const J2 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(2.594, 1.660), rotate: 0,
+  translate: pt(2.574, 1.659), rotate: 0,
   id: 'J2'
 })
 // mcu.vdd_cap[0].cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(2.582, 1.799), rotate: 0,
+  translate: pt(2.562, 1.797), rotate: 0,
   id: 'C5'
 })
 // mcu.vdd_cap[1].cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(2.738, 1.799), rotate: 0,
+  translate: pt(2.718, 1.797), rotate: 0,
   id: 'C6'
 })
 // mcu.vdda_cap.cap
 const C7 = board.add(C_0603_1608Metric, {
-  translate: pt(2.894, 1.799), rotate: 0,
+  translate: pt(2.874, 1.797), rotate: 0,
   id: 'C7'
 })
 // mcu.reset_cap.cap
 const C8 = board.add(C_0603_1608Metric, {
-  translate: pt(3.050, 1.799), rotate: 0,
+  translate: pt(3.030, 1.797), rotate: 0,
   id: 'C8'
 })
 // ledr.package
 const D1 = board.add(LED_0603_1608Metric, {
-  translate: pt(1.530, 2.647), rotate: 0,
+  translate: pt(3.149, 2.106), rotate: 0,
   id: 'D1'
 })
 // ledr.res
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(1.530, 2.744), rotate: 0,
+  translate: pt(3.149, 2.203), rotate: 0,
   id: 'R3'
 })
 // enc.package
 const SW13 = board.add(RotaryEncoder_Bourns_PEC11S, {
-  translate: pt(2.012, 1.634), rotate: 0,
+  translate: pt(2.002, 1.624), rotate: 0,
   id: 'SW13'
 })
 // oled.device.conn
@@ -143,28 +143,28 @@ const C26 = board.add(C_0805_2012Metric, {
 })
 // i2c_pull.scl_res.res
 const R5 = board.add(R_0603_1608Metric, {
-  translate: pt(1.765, 2.647), rotate: 0,
+  translate: pt(3.384, 2.106), rotate: 0,
   id: 'R5'
 })
 // i2c_pull.sda_res.res
 const R6 = board.add(R_0603_1608Metric, {
-  translate: pt(1.765, 2.744), rotate: 0,
+  translate: pt(3.384, 2.203), rotate: 0,
   id: 'R6'
 })
 // npx_shift.ic
 const U5 = board.add(SOT_23_5, {
-  translate: pt(1.273, 2.685), rotate: 0,
+  translate: pt(2.892, 2.144), rotate: 0,
   id: 'U5'
 })
 // npx_shift.vdd_cap.cap
 const C27 = board.add(C_0603_1608Metric, {
-  translate: pt(1.250, 2.820), rotate: 0,
+  translate: pt(2.869, 2.279), rotate: 0,
   id: 'C27'
 })
 
 board.setNetlist([
   {name: "usb.pwr", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["U2", "3"], ["C1", "1"], ["D3", "1"], ["C9", "1"], ["D5", "1"], ["C10", "1"], ["D7", "1"], ["C11", "1"], ["D9", "1"], ["C12", "1"], ["D11", "1"], ["C13", "1"], ["D13", "1"], ["C14", "1"], ["D15", "1"], ["C15", "1"], ["D17", "1"], ["C16", "1"], ["D19", "1"], ["C17", "1"], ["D21", "1"], ["C18", "1"], ["D23", "1"], ["C19", "1"], ["D25", "1"], ["C20", "1"], ["U5", "5"], ["C27", "1"]]},
-  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["X1", "2"], ["X1", "4"], ["C3", "2"], ["C4", "2"], ["U3", "16"], ["U3", "31"], ["U3", "32"], ["J2", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["D3", "3"], ["C9", "2"], ["D5", "3"], ["C10", "2"], ["D7", "3"], ["C11", "2"], ["D9", "3"], ["C12", "2"], ["D11", "3"], ["C13", "2"], ["D13", "3"], ["C14", "2"], ["D15", "3"], ["C15", "2"], ["D17", "3"], ["C16", "2"], ["D19", "3"], ["C17", "2"], ["D21", "3"], ["C18", "2"], ["D23", "3"], ["C19", "2"], ["D25", "3"], ["C20", "2"], ["SW13", "C"], ["SW13", "S2"], ["J3", "1"], ["J3", "10"], ["J3", "12"], ["J3", "13"], ["J3", "15"], ["J3", "16"], ["J3", "17"], ["J3", "21"], ["J3", "22"], ["J3", "23"], ["J3", "24"], ["J3", "25"], ["J3", "29"], ["J3", "30"], ["J3", "8"], ["R4", "1"], ["C23", "2"], ["C24", "2"], ["C25", "2"], ["C26", "2"], ["U5", "1"], ["U5", "3"], ["C27", "2"]]},
+  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["X1", "2"], ["X1", "4"], ["C3", "2"], ["C4", "2"], ["U3", "16"], ["U3", "31"], ["U3", "32"], ["J2", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["D3", "3"], ["C9", "2"], ["D5", "3"], ["C10", "2"], ["D7", "3"], ["C11", "2"], ["D9", "3"], ["C12", "2"], ["D11", "3"], ["C13", "2"], ["D13", "3"], ["C14", "2"], ["D15", "3"], ["C15", "2"], ["D17", "3"], ["C16", "2"], ["D19", "3"], ["C17", "2"], ["D21", "3"], ["C18", "2"], ["D23", "3"], ["C19", "2"], ["D25", "3"], ["C20", "2"], ["SW13", "C"], ["SW13", "S2"], ["J3", "1"], ["J3", "10"], ["J3", "12"], ["J3", "13"], ["J3", "15"], ["J3", "16"], ["J3", "17"], ["J3", "21"], ["J3", "22"], ["J3", "23"], ["J3", "24"], ["J3", "25"], ["J3", "29"], ["J3", "30"], ["J3", "8"], ["R4", "1"], ["C23", "2"], ["C24", "2"], ["C25", "2"], ["C26", "2"], ["U5", "1"], ["U5", "3"], ["C27", "2"]]},
   {name: "usb.usb.dp", pads: [["J1", "A6"], ["J1", "B6"], ["U1", "2"], ["U3", "22"]]},
   {name: "usb.usb.dm", pads: [["J1", "A7"], ["J1", "B7"], ["U1", "1"], ["U3", "21"]]},
   {name: "usb.conn.cc.cc1", pads: [["J1", "A5"], ["R1", "2"]]},
@@ -226,7 +226,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(3.4354330708661416, 3.1496062992125986);
+const limit1 = pt(3.56003937007874, 2.6181102362204727);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

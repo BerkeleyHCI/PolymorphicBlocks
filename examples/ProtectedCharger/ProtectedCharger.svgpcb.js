@@ -57,12 +57,12 @@ const R4 = board.add(R_0603_1608Metric, {
 })
 // pmos.mp1
 const Q1 = board.add(SOT_23, {
-  translate: pt(0.528, 0.633), rotate: 0,
+  translate: pt(0.529, 0.633), rotate: 0,
   id: 'Q1'
 })
 // pmos.mp2
 const Q2 = board.add(SOT_23, {
-  translate: pt(0.719, 0.633), rotate: 0,
+  translate: pt(0.720, 0.633), rotate: 0,
   id: 'Q2'
 })
 // charger.ic
@@ -87,17 +87,17 @@ const R5 = board.add(R_0603_1608Metric, {
 })
 // charge_led.package
 const D1 = board.add(LED_0603_1608Metric, {
-  translate: pt(0.971, 0.595), rotate: 0,
+  translate: pt(0.973, 0.595), rotate: 0,
   id: 'D1'
 })
 // charge_led.res
 const R6 = board.add(R_0603_1608Metric, {
-  translate: pt(0.971, 0.693), rotate: 0,
+  translate: pt(0.972, 0.693), rotate: 0,
   id: 'R6'
 })
 // pmos_load.fet
 const Q3 = board.add(SOT_23, {
-  translate: pt(1.223, 0.633), rotate: 0,
+  translate: pt(1.225, 0.633), rotate: 0,
   id: 'Q3'
 })
 // pwr_pins
@@ -108,7 +108,7 @@ const J3 = board.add(JST_PH_S3B_PH_K_1x03_P2_00mm_Horizontal, {
 
 board.setNetlist([
   {name: "vusb", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["U1", "4"], ["C1", "1"], ["D1", "2"]]},
-  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["R1", "1"], ["R2", "1"], ["J2", "1"], ["TP1", "1"], ["R3", "2"], ["U1", "2"], ["C1", "2"], ["C2", "2"], ["R5", "1"], ["Q3", "1"], ["J3", "1"], ["J3", "3"]]},
+  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["R1", "1"], ["R2", "1"], ["J2", "1"], ["TP1", "1"], ["R3", "2"], ["U1", "2"], ["C1", "2"], ["C2", "2"], ["R5", "1"], ["Q3", "1"], ["J3", "1"], ["J3", "3"]]},
   {name: "usb.usb.dp", pads: [["J1", "A6"], ["J1", "B6"]]},
   {name: "usb.usb.dm", pads: [["J1", "A7"], ["J1", "B7"]]},
   {name: "usb.conn.cc.cc1", pads: [["J1", "A5"], ["R1", "2"]]},
@@ -123,7 +123,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(1.416732283464567, 1.1279527559055118);
+const limit1 = pt(1.4190944881889764, 1.1279527559055118);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);
