@@ -9,9 +9,8 @@ import sexpdata  # type: ignore
 from pydantic import RootModel, BaseModel
 
 KICAD_FP_DIRECTORIES = [
-    "C:/Program Files/KiCad/10.0/share/kicad/footprints",
-    # for net-weaver-compiler
     os.path.join(os.path.dirname(__file__), "..", "..", "..", "examples"),
+    "C:/Program Files/KiCad/10.0/share/kicad/footprints",
     os.path.join(
         os.path.expanduser("~"),
         "Documents",
@@ -24,7 +23,7 @@ KICAD_FP_DIRECTORIES = [
     # note, requires Seeed Studio XIAO Series Library folder to be renamed w/ .pretty extension
     os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "OPL_Kicad_Library"),
 ]
-OUTPUT_FILE = "kicad_footprints.json"
+OUTPUT_FILE = os.path.join(os.path.dirname(__file__), "kicad_footprints.json")
 
 
 Point = Tuple[float, float]
