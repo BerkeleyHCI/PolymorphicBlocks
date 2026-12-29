@@ -822,7 +822,7 @@ const CTP7 = board.add(TestPoint_TE_RCT_0805, {
 })
 // spk_drv.ic
 const CU6 = board.add(MSOP_8_1EP_3x3mm_P0_65mm_EP1_68x1_88mm_ThermalVias, {
-  translate: pt(2.398, 1.809), rotate: 0,
+  translate: pt(2.399, 1.809), rotate: 0,
   id: 'CU6'
 })
 // spk_drv.pwr_cap.cap

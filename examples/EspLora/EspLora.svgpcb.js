@@ -22,7 +22,7 @@ const LJ1 = board.add(USB_C_Receptacle_XKB_U262_16XN_4BVC11, {
 })
 // usb.esd
 const LU1 = board.add(SOT_23, {
-  translate: pt(3.688, 1.807), rotate: 0,
+  translate: pt(3.689, 1.807), rotate: 0,
   id: 'LU1'
 })
 // usb.cc_pull.cc1
@@ -37,17 +37,17 @@ const LR2 = board.add(R_0603_1608Metric, {
 })
 // tp_gnd.tp
 const LTP1 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.525, 2.634), rotate: 0,
+  translate: pt(1.526, 2.634), rotate: 0,
   id: 'LTP1'
 })
 // choke.fb
 const LFB1 = board.add(L_0603_1608Metric, {
-  translate: pt(3.514, 2.626), rotate: 0,
+  translate: pt(3.515, 2.626), rotate: 0,
   id: 'LFB1'
 })
 // tp_pwr.tp
 const LTP2 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.775, 2.634), rotate: 0,
+  translate: pt(1.776, 2.634), rotate: 0,
   id: 'LTP2'
 })
 // reg_3v3.ic
@@ -67,12 +67,12 @@ const LC2 = board.add(C_0805_2012Metric, {
 })
 // tp_3v3.tp
 const LTP3 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.026, 2.634), rotate: 0,
+  translate: pt(2.027, 2.634), rotate: 0,
   id: 'LTP3'
 })
 // prot_3v3.diode
 const LD1 = board.add(D_SOD_323, {
-  translate: pt(2.273, 2.634), rotate: 0,
+  translate: pt(2.274, 2.634), rotate: 0,
   id: 'LD1'
 })
 // mcu.prog.conn
@@ -147,7 +147,7 @@ const LU4 = board.add(QFN_24_1EP_4x4mm_P0_5mm_EP2_6x2_6mm, {
 })
 // lora.xtal.package
 const LX1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(0.705, 1.807), rotate: 0,
+  translate: pt(0.705, 1.809), rotate: 0,
   id: 'LX1'
 })
 // lora.vreg_cap.cap
@@ -182,7 +182,7 @@ const LL1 = board.add(L_0603_1608Metric, {
 })
 // lora.rf_sw.ic
 const LU5 = board.add(SOT_363_SC_70_6, {
-  translate: pt(0.890, 1.795), rotate: 0,
+  translate: pt(0.884, 1.784), rotate: 0,
   id: 'LU5'
 })
 // lora.rf_sw.vdd_res.res
@@ -267,17 +267,17 @@ const LJ3 = board.add(SMA_Amphenol_901_143_Horizontal, {
 })
 // tp_lora_spi.tp_sck.tp
 const LTP4 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.948, 1.778), rotate: 0,
+  translate: pt(3.949, 1.778), rotate: 0,
   id: 'LTP4'
 })
 // tp_lora_spi.tp_mosi.tp
 const LTP5 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.948, 1.892), rotate: 0,
+  translate: pt(3.949, 1.892), rotate: 0,
   id: 'LTP5'
 })
 // tp_lora_spi.tp_miso.tp
 const LTP6 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.948, 2.006), rotate: 0,
+  translate: pt(3.949, 2.006), rotate: 0,
   id: 'LTP6'
 })
 // tp_lora_cs.tp
@@ -287,17 +287,17 @@ const LTP7 = board.add(TestPoint_TE_RCT_0805, {
 })
 // tp_lora_rst.tp
 const LTP8 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.771, 2.634), rotate: 0,
+  translate: pt(2.772, 2.634), rotate: 0,
   id: 'LTP8'
 })
 // tp_lora_dio.tp
 const LTP9 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.021, 2.634), rotate: 0,
+  translate: pt(3.022, 2.634), rotate: 0,
   id: 'LTP9'
 })
 // tp_lora_busy.tp
 const LTP10 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.272, 2.634), rotate: 0,
+  translate: pt(3.273, 2.634), rotate: 0,
   id: 'LTP10'
 })
 // i2c_pull.scl_res.res
@@ -367,12 +367,12 @@ const LC24 = board.add(C_0805_2012Metric, {
 })
 // oled_rst.ic
 const LU7 = board.add(SOT_23, {
-  translate: pt(1.265, 2.664), rotate: 0,
+  translate: pt(1.266, 2.664), rotate: 0,
   id: 'LU7'
 })
 // oled_pull.res
 const LR12 = board.add(R_0603_1608Metric, {
-  translate: pt(3.749, 2.626), rotate: 0,
+  translate: pt(3.750, 2.626), rotate: 0,
   id: 'LR12'
 })
 // sd
@@ -402,17 +402,17 @@ const LC27 = board.add(C_0603_1608Metric, {
 })
 // nfc.cvdd1.cap
 const LC28 = board.add(C_0805_2012Metric, {
-  translate: pt(1.472, 1.952), rotate: 0,
+  translate: pt(1.472, 1.956), rotate: 0,
   id: 'LC28'
 })
 // nfc.cvdd2.cap
 const LC29 = board.add(C_0805_2012Metric, {
-  translate: pt(1.646, 1.952), rotate: 0,
+  translate: pt(1.646, 1.956), rotate: 0,
   id: 'LC29'
 })
 // nfc.ctvdd1.cap
 const LC30 = board.add(C_0805_2012Metric, {
-  translate: pt(1.819, 1.952), rotate: 0,
+  translate: pt(1.819, 1.956), rotate: 0,
   id: 'LC30'
 })
 // nfc.ctvdd2.cap
@@ -432,7 +432,7 @@ const LC33 = board.add(C_0603_1608Metric, {
 })
 // nfc.xtal.package
 const LX2 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(1.488, 1.807), rotate: 0,
+  translate: pt(1.488, 1.809), rotate: 0,
   id: 'LX2'
 })
 // nfc.xtal.cap_a
@@ -527,7 +527,7 @@ const LC44 = board.add(C_0603_1608Metric, {
 })
 
 board.setNetlist([
-  {name: "gnd", pads: [["LJ1", "A1"], ["LJ1", "A12"], ["LJ1", "B1"], ["LJ1", "B12"], ["LJ1", "S1"], ["LU1", "3"], ["LR1", "1"], ["LR2", "1"], ["LTP1", "1"], ["LU2", "1"], ["LC1", "2"], ["LC2", "2"], ["LD1", "2"], ["LJ2", "5"], ["LSW1", "2"], ["LU3", "1"], ["LU3", "40"], ["LU3", "41"], ["LC3", "2"], ["LC4", "2"], ["LC5", "2"], ["LR4", "2"], ["LR5", "2"], ["LR6", "2"], ["LU4", "2"], ["LU4", "20"], ["LU4", "25"], ["LU4", "5"], ["LU4", "8"], ["LX1", "2"], ["LX1", "4"], ["LC6", "2"], ["LC7", "2"], ["LC8", "2"], ["LC9", "2"], ["LC10", "2"], ["LU5", "2"], ["LC14", "2"], ["LC16", "2"], ["LC17", "2"], ["LC18", "2"], ["LJ3", "2"], ["LJ4", "1"], ["LJ4", "10"], ["LJ4", "12"], ["LJ4", "13"], ["LJ4", "15"], ["LJ4", "16"], ["LJ4", "17"], ["LJ4", "21"], ["LJ4", "22"], ["LJ4", "23"], ["LJ4", "24"], ["LJ4", "25"], ["LJ4", "29"], ["LJ4", "30"], ["LJ4", "8"], ["LR11", "1"], ["LC21", "2"], ["LC22", "2"], ["LC23", "2"], ["LC24", "2"], ["LU7", "1"], ["LJ5", "11"], ["LJ5", "6"], ["LU8", "1"], ["LU8", "20"], ["LU8", "3"], ["LU8", "4"], ["LU8", "41"], ["LU8", "9"], ["LC25", "2"], ["LC26", "2"], ["LC27", "2"], ["LC28", "2"], ["LC29", "2"], ["LC30", "2"], ["LC31", "2"], ["LC32", "2"], ["LC33", "2"], ["LX2", "2"], ["LX2", "4"], ["LC34", "2"], ["LC35", "2"], ["LC38", "2"], ["LC39", "2"], ["LC42", "2"], ["LC43", "2"], ["LC44", "2"]]},
+  {name: "gnd", pads: [["LJ1", "A1"], ["LJ1", "A12"], ["LJ1", "B1"], ["LJ1", "B12"], ["LJ1", "SH"], ["LU1", "3"], ["LR1", "1"], ["LR2", "1"], ["LTP1", "1"], ["LU2", "1"], ["LC1", "2"], ["LC2", "2"], ["LD1", "2"], ["LJ2", "5"], ["LSW1", "2"], ["LU3", "1"], ["LU3", "40"], ["LU3", "41"], ["LC3", "2"], ["LC4", "2"], ["LC5", "2"], ["LR4", "2"], ["LR5", "2"], ["LR6", "2"], ["LU4", "2"], ["LU4", "20"], ["LU4", "25"], ["LU4", "5"], ["LU4", "8"], ["LX1", "2"], ["LX1", "4"], ["LC6", "2"], ["LC7", "2"], ["LC8", "2"], ["LC9", "2"], ["LC10", "2"], ["LU5", "2"], ["LC14", "2"], ["LC16", "2"], ["LC17", "2"], ["LC18", "2"], ["LJ3", "2"], ["LJ4", "1"], ["LJ4", "10"], ["LJ4", "12"], ["LJ4", "13"], ["LJ4", "15"], ["LJ4", "16"], ["LJ4", "17"], ["LJ4", "21"], ["LJ4", "22"], ["LJ4", "23"], ["LJ4", "24"], ["LJ4", "25"], ["LJ4", "29"], ["LJ4", "30"], ["LJ4", "8"], ["LR11", "1"], ["LC21", "2"], ["LC22", "2"], ["LC23", "2"], ["LC24", "2"], ["LU7", "1"], ["LJ5", "6"], ["LJ5", "SH"], ["LU8", "1"], ["LU8", "20"], ["LU8", "3"], ["LU8", "4"], ["LU8", "41"], ["LU8", "9"], ["LC25", "2"], ["LC26", "2"], ["LC27", "2"], ["LC28", "2"], ["LC29", "2"], ["LC30", "2"], ["LC31", "2"], ["LC32", "2"], ["LC33", "2"], ["LX2", "2"], ["LX2", "4"], ["LC34", "2"], ["LC35", "2"], ["LC38", "2"], ["LC39", "2"], ["LC42", "2"], ["LC43", "2"], ["LC44", "2"]]},
   {name: "pwr", pads: [["LFB1", "2"], ["LTP2", "1"], ["LU2", "3"], ["LC1", "1"], ["LU8", "12"], ["LU8", "13"], ["LU8", "28"], ["LC25", "1"], ["LC26", "1"], ["LC27", "1"]]},
   {name: "v3v3", pads: [["LU2", "2"], ["LC2", "1"], ["LTP3", "1"], ["LD1", "1"], ["LJ2", "1"], ["LU3", "2"], ["LC3", "1"], ["LC4", "1"], ["LR3", "1"], ["LU4", "1"], ["LU4", "10"], ["LU4", "11"], ["LC7", "1"], ["LC8", "1"], ["LR7", "1"], ["LR9", "1"], ["LR10", "1"], ["LJ4", "11"], ["LJ4", "6"], ["LJ4", "9"], ["LC22", "1"], ["LC23", "1"], ["LU7", "3"], ["LR12", "1"], ["LJ5", "4"], ["LU8", "6"], ["LC32", "1"]]},
   {name: "usb.pwr", pads: [["LJ1", "A4"], ["LJ1", "A9"], ["LJ1", "B4"], ["LJ1", "B9"], ["LFB1", "1"]]},
@@ -607,7 +607,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(4.1600393700787395, 3.061417322834646);
+const limit1 = pt(4.160826771653542, 3.061417322834646);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

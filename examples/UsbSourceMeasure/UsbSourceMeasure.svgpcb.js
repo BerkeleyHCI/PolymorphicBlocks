@@ -2,267 +2,267 @@ const board = new PCB();
 
 // jlc_th.th1
 const H1 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(6.555, 4.958), rotate: 0,
+  translate: pt(4.131, 4.727), rotate: 0,
   id: 'H1'
 })
 // jlc_th.th2
 const H2 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(6.594, 4.958), rotate: 0,
+  translate: pt(4.170, 4.727), rotate: 0,
   id: 'H2'
 })
 // jlc_th.th3
 const H3 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(6.555, 4.997), rotate: 0,
+  translate: pt(4.131, 4.766), rotate: 0,
   id: 'H3'
 })
 // usb.conn
 const J1 = board.add(USB_C_Receptacle_XKB_U262_16XN_4BVC11, {
-  translate: pt(6.041, 1.929), rotate: 0,
+  translate: pt(6.022, 1.929), rotate: 0,
   id: 'J1'
 })
 // usb.esd
 const U1 = board.add(SOT_23, {
-  translate: pt(5.907, 2.222), rotate: 0,
+  translate: pt(5.888, 2.222), rotate: 0,
   id: 'U1'
 })
 // tp_gnd.tp
 const TP1 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.490, 4.995), rotate: 0,
+  translate: pt(0.066, 4.764), rotate: 0,
   id: 'TP1'
 })
 // vusb_sense.ic
 const U2 = board.add(SOT_23_8, {
-  translate: pt(0.679, 4.166), rotate: 0,
+  translate: pt(5.195, 3.452), rotate: 0,
   id: 'U2'
 })
 // vusb_sense.Rs.res.res
 const R1 = board.add(R_1206_3216Metric, {
-  translate: pt(0.688, 4.316), rotate: 0,
+  translate: pt(5.204, 3.603), rotate: 0,
   id: 'R1'
 })
 // vusb_sense.vs_cap.cap
 const C1 = board.add(C_0603_1608Metric, {
-  translate: pt(0.657, 4.428), rotate: 0,
+  translate: pt(5.172, 3.715), rotate: 0,
   id: 'C1'
 })
 // fuse_vusb.fuse
 const F1 = board.add(Fuseholder_Littelfuse_Nano2_154x, {
-  translate: pt(0.879, 4.706), rotate: 0,
+  translate: pt(5.498, 4.081), rotate: 0,
   id: 'F1'
 })
 // filt_vusb.fb
 const FB1 = board.add(L_1206_3216Metric, {
-  translate: pt(2.213, 5.005), rotate: 0,
+  translate: pt(6.584, 4.467), rotate: 0,
   id: 'FB1'
 })
 // prot_vusb.diode
 const D1 = board.add(D_SMA, {
-  translate: pt(1.077, 5.027), rotate: 0,
+  translate: pt(4.198, 4.489), rotate: 0,
   id: 'D1'
 })
 // ramp.drv
 const Q1 = board.add(PQFN_8_EP_6x5mm_P1_27mm_Generic, {
-  translate: pt(5.258, 3.597), rotate: 0,
+  translate: pt(2.884, 3.499), rotate: 0,
   id: 'Q1'
 })
 // ramp.cap_gd
 const C2 = board.add(C_0603_1608Metric, {
-  translate: pt(5.360, 3.773), rotate: 0,
+  translate: pt(2.976, 3.681), rotate: 0,
   id: 'C2'
 })
 // ramp.cap_gs
 const C3 = board.add(C_0805_2012Metric, {
-  translate: pt(5.195, 3.783), rotate: 0,
+  translate: pt(2.811, 3.691), rotate: 0,
   id: 'C3'
 })
 // ramp.div.top_res
 const R2 = board.add(R_0603_1608Metric, {
-  translate: pt(5.516, 3.773), rotate: 0,
+  translate: pt(3.131, 3.681), rotate: 0,
   id: 'R2'
 })
 // ramp.div.bottom_res
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(5.187, 3.890), rotate: 0,
+  translate: pt(2.802, 3.798), rotate: 0,
   id: 'R3'
 })
 // ramp.ctl_fet
 const Q2 = board.add(SOT_23, {
-  translate: pt(5.519, 3.556), rotate: 0,
+  translate: pt(3.147, 3.452), rotate: 0,
   id: 'Q2'
 })
 // cap_conv.cap
 const C4 = board.add(CP_Elec_6_3x7_7, {
-  translate: pt(6.243, 4.239), rotate: 0,
+  translate: pt(3.890, 4.112), rotate: 0,
   id: 'C4'
 })
 // tp_vusb.tp
 const TP2 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.741, 4.995), rotate: 0,
+  translate: pt(0.317, 4.764), rotate: 0,
   id: 'TP2'
 })
 // reg_v5.ic
 const U3 = board.add(SOT_23_6, {
-  translate: pt(4.767, 3.556), rotate: 0,
+  translate: pt(2.382, 3.452), rotate: 0,
   id: 'U3'
 })
 // reg_v5.fb.div.top_res
 const R4 = board.add(R_0603_1608Metric, {
-  translate: pt(4.878, 3.774), rotate: 0,
+  translate: pt(2.494, 3.670), rotate: 0,
   id: 'R4'
 })
 // reg_v5.fb.div.bottom_res
 const R5 = board.add(R_0603_1608Metric, {
-  translate: pt(4.484, 3.904), rotate: 0,
+  translate: pt(2.100, 3.800), rotate: 0,
   id: 'R5'
 })
 // reg_v5.hf_in_cap.cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(4.640, 3.904), rotate: 0,
+  translate: pt(2.256, 3.800), rotate: 0,
   id: 'C5'
 })
 // reg_v5.boot_cap.cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(4.796, 3.904), rotate: 0,
+  translate: pt(2.412, 3.800), rotate: 0,
   id: 'C6'
 })
 // reg_v5.power_path.inductor
 const L1 = board.add(L_Sunlord_SWPA5040S, {
-  translate: pt(4.536, 3.597), rotate: 0,
+  translate: pt(2.152, 3.493), rotate: 0,
   id: 'L1'
 })
 // reg_v5.power_path.in_cap.cap
 const C7 = board.add(C_0805_2012Metric, {
-  translate: pt(4.713, 3.784), rotate: 0,
+  translate: pt(2.329, 3.680), rotate: 0,
   id: 'C7'
 })
 // reg_v5.power_path.out_cap.cap
 const C8 = board.add(C_1206_3216Metric, {
-  translate: pt(4.517, 3.791), rotate: 0,
+  translate: pt(2.132, 3.686), rotate: 0,
   id: 'C8'
 })
 // reg_v5.en_res.res
 const R6 = board.add(R_0603_1608Metric, {
-  translate: pt(4.952, 3.904), rotate: 0,
+  translate: pt(2.568, 3.800), rotate: 0,
   id: 'R6'
 })
 // tp_v5.tp
 const TP3 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(2.991, 4.995), rotate: 0,
+  translate: pt(0.567, 4.764), rotate: 0,
   id: 'TP3'
 })
 // reg_3v3.ic
 const U4 = board.add(SOT_23_6, {
-  translate: pt(5.470, 1.831), rotate: 0,
+  translate: pt(5.450, 1.831), rotate: 0,
   id: 'U4'
 })
 // reg_3v3.fb.div.top_res
 const R7 = board.add(R_0603_1608Metric, {
-  translate: pt(5.188, 2.180), rotate: 0,
+  translate: pt(5.168, 2.179), rotate: 0,
   id: 'R7'
 })
 // reg_3v3.fb.div.bottom_res
 const R8 = board.add(R_0603_1608Metric, {
-  translate: pt(5.344, 2.180), rotate: 0,
+  translate: pt(5.324, 2.179), rotate: 0,
   id: 'R8'
 })
 // reg_3v3.hf_in_cap.cap
 const C9 = board.add(C_0603_1608Metric, {
-  translate: pt(5.500, 2.180), rotate: 0,
+  translate: pt(5.480, 2.179), rotate: 0,
   id: 'C9'
 })
 // reg_3v3.boot_cap.cap
 const C10 = board.add(C_0603_1608Metric, {
-  translate: pt(5.656, 2.180), rotate: 0,
+  translate: pt(5.636, 2.179), rotate: 0,
   id: 'C10'
 })
 // reg_3v3.power_path.inductor
 const L2 = board.add(L_Sunlord_SWPA5040S, {
-  translate: pt(5.240, 1.873), rotate: 0,
+  translate: pt(5.220, 1.873), rotate: 0,
   id: 'L2'
 })
 // reg_3v3.power_path.in_cap.cap.c[0]
 const C11 = board.add(C_1206_3216Metric, {
-  translate: pt(5.220, 2.066), rotate: 0,
+  translate: pt(5.200, 2.066), rotate: 0,
   id: 'C11'
 })
 // reg_3v3.power_path.in_cap.cap.c[1]
 const C12 = board.add(C_1206_3216Metric, {
-  translate: pt(5.441, 2.066), rotate: 0,
+  translate: pt(5.421, 2.066), rotate: 0,
   id: 'C12'
 })
 // reg_3v3.power_path.out_cap.cap
 const C13 = board.add(C_0805_2012Metric, {
-  translate: pt(5.637, 2.059), rotate: 0,
+  translate: pt(5.618, 2.059), rotate: 0,
   id: 'C13'
 })
 // reg_3v3.en_res.res
 const R9 = board.add(R_0603_1608Metric, {
-  translate: pt(5.188, 2.276), rotate: 0,
+  translate: pt(5.168, 2.276), rotate: 0,
   id: 'R9'
 })
 // prot_3v3.diode
 const D2 = board.add(D_SMA, {
-  translate: pt(1.471, 5.027), rotate: 0,
+  translate: pt(4.592, 4.489), rotate: 0,
   id: 'D2'
 })
 // tp_3v3.tp
 const TP4 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.241, 4.995), rotate: 0,
+  translate: pt(0.817, 4.764), rotate: 0,
   id: 'TP4'
 })
 // reg_v12.ic
 const U5 = board.add(SOT_23_5, {
-  translate: pt(3.485, 3.556), rotate: 0,
+  translate: pt(1.101, 3.452), rotate: 0,
   id: 'U5'
 })
 // reg_v12.fb.div.top_res
 const R10 = board.add(R_0603_1608Metric, {
-  translate: pt(3.214, 3.820), rotate: 0,
+  translate: pt(0.830, 3.717), rotate: 0,
   id: 'R10'
 })
 // reg_v12.fb.div.bottom_res
 const R11 = board.add(R_0603_1608Metric, {
-  translate: pt(3.370, 3.820), rotate: 0,
+  translate: pt(0.986, 3.717), rotate: 0,
   id: 'R11'
 })
 // reg_v12.power_path.inductor
 const L3 = board.add(L_0805_2012Metric, {
-  translate: pt(3.048, 3.825), rotate: 0,
+  translate: pt(0.663, 3.722), rotate: 0,
   id: 'L3'
 })
 // reg_v12.power_path.in_cap.cap
 const C14 = board.add(C_0805_2012Metric, {
-  translate: pt(3.471, 3.700), rotate: 0,
+  translate: pt(1.087, 3.597), rotate: 0,
   id: 'C14'
 })
 // reg_v12.power_path.out_cap.cap
 const C15 = board.add(C_0603_1608Metric, {
-  translate: pt(3.526, 3.820), rotate: 0,
+  translate: pt(1.142, 3.717), rotate: 0,
   id: 'C15'
 })
 // reg_v12.cf.cap
 const C16 = board.add(C_0603_1608Metric, {
-  translate: pt(3.037, 3.927), rotate: 0,
+  translate: pt(0.653, 3.823), rotate: 0,
   id: 'C16'
 })
 // reg_v12.rect
 const D3 = board.add(D_SMC, {
-  translate: pt(3.172, 3.620), rotate: 0,
+  translate: pt(0.788, 3.517), rotate: 0,
   id: 'D3'
 })
 // convin_sense.ic
 const U6 = board.add(SOT_23_8, {
-  translate: pt(0.977, 4.166), rotate: 0,
+  translate: pt(5.493, 3.452), rotate: 0,
   id: 'U6'
 })
 // convin_sense.Rs.res.res
 const R12 = board.add(R_1206_3216Metric, {
-  translate: pt(0.986, 4.316), rotate: 0,
+  translate: pt(5.502, 3.603), rotate: 0,
   id: 'R12'
 })
 // convin_sense.vs_cap.cap
 const C17 = board.add(C_0603_1608Metric, {
-  translate: pt(0.954, 4.428), rotate: 0,
+  translate: pt(5.470, 3.715), rotate: 0,
   id: 'C17'
 })
 // conv.power_path.inductor
@@ -272,92 +272,92 @@ const L4 = board.add(L_Bourns_SRP1245A, {
 })
 // conv.power_path.in_cap.cap.c[0]
 const C18 = board.add(C_1206_3216Metric, {
-  translate: pt(2.878, 2.617), rotate: 0,
+  translate: pt(2.878, 2.629), rotate: 0,
   id: 'C18'
 })
 // conv.power_path.in_cap.cap.c[1]
 const C19 = board.add(C_1206_3216Metric, {
-  translate: pt(3.099, 2.617), rotate: 0,
+  translate: pt(3.099, 2.629), rotate: 0,
   id: 'C19'
 })
 // conv.power_path.in_cap.cap.c[2]
 const C20 = board.add(C_1206_3216Metric, {
-  translate: pt(3.319, 2.617), rotate: 0,
+  translate: pt(3.319, 2.629), rotate: 0,
   id: 'C20'
 })
 // conv.power_path.in_cap.cap.c[3]
 const C21 = board.add(C_1206_3216Metric, {
-  translate: pt(3.540, 2.617), rotate: 0,
+  translate: pt(3.540, 2.629), rotate: 0,
   id: 'C21'
 })
 // conv.power_path.in_cap.cap.c[4]
 const C22 = board.add(C_1206_3216Metric, {
-  translate: pt(3.760, 2.617), rotate: 0,
+  translate: pt(3.760, 2.629), rotate: 0,
   id: 'C22'
 })
 // conv.power_path.in_cap.cap.c[5]
 const C23 = board.add(C_1206_3216Metric, {
-  translate: pt(3.981, 2.617), rotate: 0,
+  translate: pt(3.981, 2.629), rotate: 0,
   id: 'C23'
 })
 // conv.power_path.in_cap.cap.c[6]
 const C24 = board.add(C_1206_3216Metric, {
-  translate: pt(2.548, 2.869), rotate: 0,
+  translate: pt(2.548, 2.881), rotate: 0,
   id: 'C24'
 })
 // conv.power_path.out_cap.cap.c[0]
 const C25 = board.add(C_1206_3216Metric, {
-  translate: pt(2.768, 2.869), rotate: 0,
+  translate: pt(2.768, 2.881), rotate: 0,
   id: 'C25'
 })
 // conv.power_path.out_cap.cap.c[1]
 const C26 = board.add(C_1206_3216Metric, {
-  translate: pt(2.989, 2.869), rotate: 0,
+  translate: pt(2.989, 2.881), rotate: 0,
   id: 'C26'
 })
 // conv.power_path.out_cap.cap.c[2]
 const C27 = board.add(C_1206_3216Metric, {
-  translate: pt(3.209, 2.869), rotate: 0,
+  translate: pt(3.209, 2.881), rotate: 0,
   id: 'C27'
 })
 // conv.power_path.out_cap.cap.c[3]
 const C28 = board.add(C_1206_3216Metric, {
-  translate: pt(3.430, 2.869), rotate: 0,
+  translate: pt(3.430, 2.881), rotate: 0,
   id: 'C28'
 })
 // conv.power_path.out_cap.cap.c[4]
 const C29 = board.add(C_1206_3216Metric, {
-  translate: pt(3.650, 2.869), rotate: 0,
+  translate: pt(3.650, 2.881), rotate: 0,
   id: 'C29'
 })
 // conv.power_path.out_cap.cap.c[5]
 const C30 = board.add(C_1206_3216Metric, {
-  translate: pt(3.870, 2.869), rotate: 0,
+  translate: pt(3.870, 2.881), rotate: 0,
   id: 'C30'
 })
 // conv.power_path.out_cap.cap.c[6]
 const C31 = board.add(C_1206_3216Metric, {
-  translate: pt(2.548, 2.998), rotate: 0,
+  translate: pt(2.548, 3.011), rotate: 0,
   id: 'C31'
 })
 // conv.power_path.out_cap.cap.c[7]
 const C32 = board.add(C_1206_3216Metric, {
-  translate: pt(2.768, 2.998), rotate: 0,
+  translate: pt(2.768, 3.011), rotate: 0,
   id: 'C32'
 })
 // conv.buck_sw.driver.ic
 const U7 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(3.863, 2.422), rotate: 0,
+  translate: pt(3.910, 2.422), rotate: 0,
   id: 'U7'
 })
 // conv.buck_sw.driver.cap.cap
 const C33 = board.add(C_0603_1608Metric, {
-  translate: pt(2.956, 2.982), rotate: 0,
+  translate: pt(2.956, 2.994), rotate: 0,
   id: 'C33'
 })
 // conv.buck_sw.driver.high_cap.cap
 const C34 = board.add(C_0603_1608Metric, {
-  translate: pt(3.112, 2.982), rotate: 0,
+  translate: pt(3.112, 2.994), rotate: 0,
   id: 'C34'
 })
 // conv.buck_sw.driver.boot
@@ -367,37 +367,37 @@ const D4 = board.add(D_SMC, {
 })
 // conv.buck_sw.low_fet
 const Q3 = board.add(PQFN_8_EP_6x5mm_P1_27mm_Generic, {
-  translate: pt(2.587, 2.424), rotate: 0,
+  translate: pt(2.597, 2.430), rotate: 0,
   id: 'Q3'
 })
 // conv.buck_sw.low_gate_res
 const R13 = board.add(R_0603_1608Metric, {
-  translate: pt(3.268, 2.982), rotate: 0,
+  translate: pt(3.268, 2.994), rotate: 0,
   id: 'R13'
 })
 // conv.buck_sw.high_fet
 const Q4 = board.add(PQFN_8_EP_6x5mm_P1_27mm_Generic, {
-  translate: pt(2.902, 2.424), rotate: 0,
+  translate: pt(2.924, 2.430), rotate: 0,
   id: 'Q4'
 })
 // conv.buck_sw.high_gate_res
 const R14 = board.add(R_0603_1608Metric, {
-  translate: pt(3.424, 2.982), rotate: 0,
+  translate: pt(3.424, 2.994), rotate: 0,
   id: 'R14'
 })
 // conv.boost_sw.driver.ic
 const U8 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(2.603, 2.678), rotate: 0,
+  translate: pt(2.603, 2.690), rotate: 0,
   id: 'U8'
 })
 // conv.boost_sw.driver.cap.cap
 const C35 = board.add(C_0603_1608Metric, {
-  translate: pt(3.580, 2.982), rotate: 0,
+  translate: pt(3.580, 2.994), rotate: 0,
   id: 'C35'
 })
 // conv.boost_sw.driver.high_cap.cap
 const C36 = board.add(C_0603_1608Metric, {
-  translate: pt(3.736, 2.982), rotate: 0,
+  translate: pt(3.736, 2.994), rotate: 0,
   id: 'C36'
 })
 // conv.boost_sw.driver.boot
@@ -407,632 +407,632 @@ const D5 = board.add(D_SMC, {
 })
 // conv.boost_sw.low_fet
 const Q5 = board.add(PQFN_8_EP_6x5mm_P1_27mm_Generic, {
-  translate: pt(3.217, 2.424), rotate: 0,
+  translate: pt(3.250, 2.430), rotate: 0,
   id: 'Q5'
 })
 // conv.boost_sw.low_gate_res
 const R15 = board.add(R_0603_1608Metric, {
-  translate: pt(3.892, 2.982), rotate: 0,
+  translate: pt(3.892, 2.994), rotate: 0,
   id: 'R15'
 })
 // conv.boost_sw.high_fet
 const Q6 = board.add(PQFN_8_EP_6x5mm_P1_27mm_Generic, {
-  translate: pt(3.532, 2.424), rotate: 0,
+  translate: pt(3.577, 2.430), rotate: 0,
   id: 'Q6'
 })
 // conv.boost_sw.high_gate_res
 const R16 = board.add(R_0603_1608Metric, {
-  translate: pt(4.048, 2.982), rotate: 0,
+  translate: pt(4.048, 2.994), rotate: 0,
   id: 'R16'
 })
 // prot_conv.diode
 const D6 = board.add(D_SMA, {
-  translate: pt(1.865, 5.027), rotate: 0,
+  translate: pt(4.986, 4.489), rotate: 0,
   id: 'D6'
 })
 // tp_conv.tp
 const TP5 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.492, 4.995), rotate: 0,
+  translate: pt(1.068, 4.764), rotate: 0,
   id: 'TP5'
 })
 // reg_analog.ic
 const U9 = board.add(SOT_23_5, {
-  translate: pt(0.380, 4.166), rotate: 0,
+  translate: pt(4.896, 3.452), rotate: 0,
   id: 'U9'
 })
 // reg_analog.in_cap.cap
 const C37 = board.add(C_0603_1608Metric, {
-  translate: pt(0.357, 4.431), rotate: 0,
+  translate: pt(4.873, 3.717), rotate: 0,
   id: 'C37'
 })
 // reg_analog.out_cap.cap
 const C38 = board.add(C_1206_3216Metric, {
-  translate: pt(0.390, 4.317), rotate: 0,
+  translate: pt(4.906, 3.604), rotate: 0,
   id: 'C38'
 })
 // tp_analog.tp
 const TP6 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.742, 4.995), rotate: 0,
+  translate: pt(1.318, 4.764), rotate: 0,
   id: 'TP6'
 })
 // reg_vref.ic
 const U10 = board.add(SOT_23, {
-  translate: pt(0.466, 4.664), rotate: 0,
+  translate: pt(5.085, 4.039), rotate: 0,
   id: 'U10'
 })
 // reg_vref.in_cap.cap
 const C39 = board.add(C_0603_1608Metric, {
-  translate: pt(0.449, 4.799), rotate: 0,
+  translate: pt(5.067, 4.174), rotate: 0,
   id: 'C39'
 })
 // tp_vref.tp
 const TP7 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.993, 4.995), rotate: 0,
+  translate: pt(1.569, 4.764), rotate: 0,
   id: 'TP7'
 })
 // ref_div.div.top_res
 const R17 = board.add(R_0603_1608Metric, {
-  translate: pt(5.266, 4.626), rotate: 0,
+  translate: pt(1.537, 4.448), rotate: 0,
   id: 'R17'
 })
 // ref_div.div.bottom_res
 const R18 = board.add(R_0603_1608Metric, {
-  translate: pt(5.266, 4.723), rotate: 0,
+  translate: pt(1.537, 4.545), rotate: 0,
   id: 'R18'
 })
 // ref_rc.rc.r
 const R19 = board.add(R_0603_1608Metric, {
-  translate: pt(5.501, 4.626), rotate: 0,
+  translate: pt(1.771, 4.448), rotate: 0,
   id: 'R19'
 })
 // ref_rc.rc.c
 const C40 = board.add(C_0603_1608Metric, {
-  translate: pt(5.501, 4.723), rotate: 0,
+  translate: pt(1.771, 4.545), rotate: 0,
   id: 'C40'
 })
 // reg_vcontrol.ic
 const U11 = board.add(SOT_23_5, {
-  translate: pt(4.209, 3.556), rotate: 0,
+  translate: pt(1.824, 3.452), rotate: 0,
   id: 'U11'
 })
 // reg_vcontrol.fb.div.top_res
 const R20 = board.add(R_0603_1608Metric, {
-  translate: pt(3.938, 3.820), rotate: 0,
+  translate: pt(1.554, 3.717), rotate: 0,
   id: 'R20'
 })
 // reg_vcontrol.fb.div.bottom_res
 const R21 = board.add(R_0603_1608Metric, {
-  translate: pt(4.094, 3.820), rotate: 0,
+  translate: pt(1.709, 3.717), rotate: 0,
   id: 'R21'
 })
 // reg_vcontrol.power_path.inductor
 const L5 = board.add(L_0805_2012Metric, {
-  translate: pt(3.771, 3.825), rotate: 0,
+  translate: pt(1.387, 3.722), rotate: 0,
   id: 'L5'
 })
 // reg_vcontrol.power_path.in_cap.cap
 const C41 = board.add(C_0603_1608Metric, {
-  translate: pt(4.250, 3.820), rotate: 0,
+  translate: pt(1.865, 3.717), rotate: 0,
   id: 'C41'
 })
 // reg_vcontrol.power_path.out_cap.cap
 const C42 = board.add(C_0805_2012Metric, {
-  translate: pt(4.195, 3.700), rotate: 0,
+  translate: pt(1.811, 3.597), rotate: 0,
   id: 'C42'
 })
 // reg_vcontrol.cf.cap
 const C43 = board.add(C_0603_1608Metric, {
-  translate: pt(3.761, 3.927), rotate: 0,
+  translate: pt(1.376, 3.823), rotate: 0,
   id: 'C43'
 })
 // reg_vcontrol.rect
 const D7 = board.add(D_SMC, {
-  translate: pt(3.896, 3.620), rotate: 0,
+  translate: pt(1.511, 3.517), rotate: 0,
   id: 'D7'
 })
 // tp_vcontrol.tp
 const TP8 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(4.243, 4.995), rotate: 0,
+  translate: pt(1.819, 4.764), rotate: 0,
   id: 'TP8'
 })
 // filt_vcontroln.fb
 const FB2 = board.add(L_0603_1608Metric, {
-  translate: pt(4.736, 4.987), rotate: 0,
+  translate: pt(2.312, 4.756), rotate: 0,
   id: 'FB2'
 })
 // reg_vcontroln.ic
 const U12 = board.add(SOT_23_6, {
-  translate: pt(0.081, 4.166), rotate: 0,
+  translate: pt(4.596, 3.452), rotate: 0,
   id: 'U12'
 })
 // reg_vcontroln.cf
 const C44 = board.add(C_0805_2012Metric, {
-  translate: pt(0.067, 4.441), rotate: 0,
+  translate: pt(4.583, 3.727), rotate: 0,
   id: 'C44'
 })
 // reg_vcontroln.cout.cap
 const C45 = board.add(C_1206_3216Metric, {
-  translate: pt(0.091, 4.317), rotate: 0,
+  translate: pt(4.606, 3.604), rotate: 0,
   id: 'C45'
 })
 // tp_vcontroln.tp
 const TP9 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(4.493, 4.995), rotate: 0,
+  translate: pt(2.069, 4.764), rotate: 0,
   id: 'TP9'
 })
 // control.dmeas.r1
 const R22 = board.add(R_0603_1608Metric, {
-  translate: pt(0.736, 3.031), rotate: 0,
+  translate: pt(1.602, 2.831), rotate: 0,
   id: 'R22'
 })
 // control.dmeas.r2
 const R23 = board.add(R_0603_1608Metric, {
-  translate: pt(0.892, 3.031), rotate: 0,
+  translate: pt(1.758, 2.831), rotate: 0,
   id: 'R23'
 })
 // control.dmeas.rf
 const R24 = board.add(R_0603_1608Metric, {
-  translate: pt(1.048, 3.031), rotate: 0,
+  translate: pt(1.914, 2.831), rotate: 0,
   id: 'R24'
 })
 // control.dmeas.rg
 const R25 = board.add(R_0603_1608Metric, {
-  translate: pt(1.204, 3.031), rotate: 0,
+  translate: pt(2.070, 2.831), rotate: 0,
   id: 'R25'
 })
 // control.err_volt.rtop
 const R26 = board.add(R_0603_1608Metric, {
-  translate: pt(1.360, 3.031), rotate: 0,
+  translate: pt(2.226, 2.831), rotate: 0,
   id: 'R26'
 })
 // control.err_volt.rbot
 const R27 = board.add(R_0603_1608Metric, {
-  translate: pt(1.516, 3.031), rotate: 0,
+  translate: pt(0.058, 2.948), rotate: 0,
   id: 'R27'
 })
 // control.err_volt.rout
 const R28 = board.add(R_0603_1608Metric, {
-  translate: pt(1.672, 3.031), rotate: 0,
+  translate: pt(0.214, 2.948), rotate: 0,
   id: 'R28'
 })
 // control.err_volt.cin.cap
 const C46 = board.add(C_0603_1608Metric, {
-  translate: pt(1.828, 3.031), rotate: 0,
+  translate: pt(0.370, 2.948), rotate: 0,
   id: 'C46'
 })
 // control.err_volt.rfine
 const R29 = board.add(R_0603_1608Metric, {
-  translate: pt(1.983, 3.031), rotate: 0,
+  translate: pt(0.526, 2.948), rotate: 0,
   id: 'R29'
 })
 // control.err_source.rtop
 const R30 = board.add(R_0603_1608Metric, {
-  translate: pt(2.139, 3.031), rotate: 0,
+  translate: pt(0.682, 2.948), rotate: 0,
   id: 'R30'
 })
 // control.err_source.rbot
 const R31 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 3.148), rotate: 0,
+  translate: pt(0.838, 2.948), rotate: 0,
   id: 'R31'
 })
 // control.err_source.diode
 const D8 = board.add(D_SMC, {
-  translate: pt(1.949, 1.896), rotate: 0,
+  translate: pt(1.947, 1.896), rotate: 0,
   id: 'D8'
 })
 // control.err_source.cin.cap
 const C47 = board.add(C_0603_1608Metric, {
-  translate: pt(0.214, 3.148), rotate: 0,
+  translate: pt(0.994, 2.948), rotate: 0,
   id: 'C47'
 })
 // control.err_sink.rtop
 const R32 = board.add(R_0603_1608Metric, {
-  translate: pt(0.370, 3.148), rotate: 0,
+  translate: pt(1.150, 2.948), rotate: 0,
   id: 'R32'
 })
 // control.err_sink.rbot
 const R33 = board.add(R_0603_1608Metric, {
-  translate: pt(0.526, 3.148), rotate: 0,
+  translate: pt(1.306, 2.948), rotate: 0,
   id: 'R33'
 })
 // control.err_sink.diode
 const D9 = board.add(D_SMC, {
-  translate: pt(1.099, 2.258), rotate: 0,
+  translate: pt(1.099, 2.256), rotate: 0,
   id: 'D9'
 })
 // control.err_sink.cin.cap
 const C48 = board.add(C_0603_1608Metric, {
-  translate: pt(0.682, 3.148), rotate: 0,
+  translate: pt(1.461, 2.948), rotate: 0,
   id: 'C48'
 })
 // control.comp_source.ic
 const U13 = board.add(SOT_353_SC_70_5, {
-  translate: pt(0.635, 2.885), rotate: 0,
+  translate: pt(1.644, 2.673), rotate: 0,
   id: 'U13'
 })
 // control.comp_source.vdd_cap.cap
 const C49 = board.add(C_0603_1608Metric, {
-  translate: pt(0.838, 3.148), rotate: 0,
+  translate: pt(1.617, 2.948), rotate: 0,
   id: 'C49'
 })
 // control.comp_sink.ic
 const U14 = board.add(SOT_353_SC_70_5, {
-  translate: pt(0.800, 2.885), rotate: 0,
+  translate: pt(1.797, 2.673), rotate: 0,
   id: 'U14'
 })
 // control.comp_sink.vdd_cap.cap
 const C50 = board.add(C_0603_1608Metric, {
-  translate: pt(0.994, 3.148), rotate: 0,
+  translate: pt(1.773, 2.948), rotate: 0,
   id: 'C50'
 })
 // control.off_sw.device.ic
 const U15 = board.add(SOT_363_SC_70_6, {
-  translate: pt(0.965, 2.885), rotate: 0,
+  translate: pt(1.951, 2.673), rotate: 0,
   id: 'U15'
 })
 // control.off_sw.device.vdd_cap.cap
 const C51 = board.add(C_0603_1608Metric, {
-  translate: pt(1.150, 3.148), rotate: 0,
+  translate: pt(1.929, 2.948), rotate: 0,
   id: 'C51'
 })
 // control.int.r1
 const R34 = board.add(R_0603_1608Metric, {
-  translate: pt(1.306, 3.148), rotate: 0,
+  translate: pt(2.085, 2.948), rotate: 0,
   id: 'R34'
 })
 // control.int.c2
 const C52 = board.add(C_0603_1608Metric, {
-  translate: pt(1.461, 3.148), rotate: 0,
+  translate: pt(2.241, 2.948), rotate: 0,
   id: 'C52'
 })
 // control.int.c1
 const C53 = board.add(C_0603_1608Metric, {
-  translate: pt(1.617, 3.148), rotate: 0,
+  translate: pt(0.058, 3.044), rotate: 0,
   id: 'C53'
 })
 // control.int.r2
 const R35 = board.add(R_0603_1608Metric, {
-  translate: pt(1.773, 3.148), rotate: 0,
+  translate: pt(0.214, 3.044), rotate: 0,
   id: 'R35'
 })
 // control.hvclamp.res
 const R36 = board.add(R_0603_1608Metric, {
-  translate: pt(1.929, 3.148), rotate: 0,
+  translate: pt(0.370, 3.044), rotate: 0,
   id: 'R36'
 })
 // control.amp.r1
 const R37 = board.add(R_0603_1608Metric, {
-  translate: pt(2.085, 3.148), rotate: 0,
+  translate: pt(0.526, 3.044), rotate: 0,
   id: 'R37'
 })
 // control.amp.r2
 const R38 = board.add(R_0603_1608Metric, {
-  translate: pt(2.241, 3.148), rotate: 0,
+  translate: pt(0.682, 3.044), rotate: 0,
   id: 'R38'
 })
 // control.driver.clamp1
 const D10 = board.add(D_SOD_323, {
-  translate: pt(0.410, 3.040), rotate: 0,
+  translate: pt(1.276, 2.840), rotate: 0,
   id: 'D10'
 })
 // control.driver.clamp2
 const D11 = board.add(D_SOD_323, {
-  translate: pt(0.576, 3.040), rotate: 0,
+  translate: pt(1.442, 2.840), rotate: 0,
   id: 'D11'
 })
 // control.driver.high_fet
 const Q7 = board.add(TO_220_3_Horizontal_TabUp, {
-  translate: pt(0.107, 2.540), rotate: 0,
+  translate: pt(0.107, 2.541), rotate: 0,
   id: 'Q7'
 })
 // control.driver.low_fet
 const Q8 = board.add(TO_220_3_Horizontal_TabUp, {
-  translate: pt(0.559, 2.540), rotate: 0,
+  translate: pt(0.559, 2.541), rotate: 0,
   id: 'Q8'
 })
 // control.driver.res.res[0]
 const R39 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 3.245), rotate: 0,
+  translate: pt(0.838, 3.044), rotate: 0,
   id: 'R39'
 })
 // control.driver.res.res[1]
 const R40 = board.add(R_0603_1608Metric, {
-  translate: pt(0.214, 3.245), rotate: 0,
+  translate: pt(0.994, 3.044), rotate: 0,
   id: 'R40'
 })
 // control.driver.res.res[2]
 const R41 = board.add(R_0603_1608Metric, {
-  translate: pt(0.370, 3.245), rotate: 0,
+  translate: pt(1.150, 3.044), rotate: 0,
   id: 'R41'
 })
 // control.driver.res.res[3]
 const R42 = board.add(R_0603_1608Metric, {
-  translate: pt(0.526, 3.245), rotate: 0,
+  translate: pt(1.306, 3.044), rotate: 0,
   id: 'R42'
 })
 // control.driver.res.res[4]
 const R43 = board.add(R_0603_1608Metric, {
-  translate: pt(0.682, 3.245), rotate: 0,
+  translate: pt(1.461, 3.044), rotate: 0,
   id: 'R43'
 })
 // control.driver.res.res[5]
 const R44 = board.add(R_0603_1608Metric, {
-  translate: pt(0.838, 3.245), rotate: 0,
+  translate: pt(1.617, 3.044), rotate: 0,
   id: 'R44'
 })
 // control.driver.res.res[6]
 const R45 = board.add(R_0603_1608Metric, {
-  translate: pt(0.994, 3.245), rotate: 0,
+  translate: pt(1.773, 3.044), rotate: 0,
   id: 'R45'
 })
 // control.driver.res.res[7]
 const R46 = board.add(R_0603_1608Metric, {
-  translate: pt(1.150, 3.245), rotate: 0,
+  translate: pt(1.929, 3.044), rotate: 0,
   id: 'R46'
 })
 // control.driver.res.res[8]
 const R47 = board.add(R_0603_1608Metric, {
-  translate: pt(1.306, 3.245), rotate: 0,
+  translate: pt(2.085, 3.044), rotate: 0,
   id: 'R47'
 })
 // control.driver.res.res[9]
 const R48 = board.add(R_0603_1608Metric, {
-  translate: pt(1.461, 3.245), rotate: 0,
+  translate: pt(2.241, 3.044), rotate: 0,
   id: 'R48'
 })
 // control.driver.high_gate.device.ic
 const U16 = board.add(SOT_23_6, {
-  translate: pt(1.097, 2.696), rotate: 0,
+  translate: pt(2.003, 2.494), rotate: 0,
   id: 'U16'
 })
 // control.driver.high_gate.device.vdd_cap.cap
 const C54 = board.add(C_0805_2012Metric, {
-  translate: pt(1.354, 2.868), rotate: 0,
+  translate: pt(2.114, 2.668), rotate: 0,
   id: 'C54'
 })
 // control.driver.low_gate.device.ic
 const U17 = board.add(SOT_23_6, {
-  translate: pt(1.298, 2.696), rotate: 0,
+  translate: pt(2.204, 2.494), rotate: 0,
   id: 'U17'
 })
 // control.driver.low_gate.device.vdd_cap.cap
 const C55 = board.add(C_0805_2012Metric, {
-  translate: pt(1.527, 2.868), rotate: 0,
+  translate: pt(0.067, 2.841), rotate: 0,
   id: 'C55'
 })
 // control.driver.high_res
 const R49 = board.add(R_0603_1608Metric, {
-  translate: pt(1.617, 3.245), rotate: 0,
+  translate: pt(0.058, 3.141), rotate: 0,
   id: 'R49'
 })
 // control.driver.low_res
 const R50 = board.add(R_0603_1608Metric, {
-  translate: pt(1.773, 3.245), rotate: 0,
+  translate: pt(0.214, 3.141), rotate: 0,
   id: 'R50'
 })
 // control.driver.cap_in1.cap
 const C56 = board.add(CP_Elec_6_3x7_7, {
-  translate: pt(1.531, 1.904), rotate: 0,
+  translate: pt(1.529, 1.904), rotate: 0,
   id: 'C56'
 })
 // control.driver.cap_in2.cap
 const C57 = board.add(C_0805_2012Metric, {
-  translate: pt(1.700, 2.868), rotate: 0,
+  translate: pt(0.240, 2.841), rotate: 0,
   id: 'C57'
 })
 // control.driver.cap_in3.cap
 const C58 = board.add(C_0603_1608Metric, {
-  translate: pt(1.929, 3.245), rotate: 0,
+  translate: pt(0.370, 3.141), rotate: 0,
   id: 'C58'
 })
 // control.vdiv.div.top_res
 const R51 = board.add(R_0603_1608Metric, {
-  translate: pt(2.085, 3.245), rotate: 0,
+  translate: pt(0.526, 3.141), rotate: 0,
   id: 'R51'
 })
 // control.vdiv.div.bottom_res
 const R52 = board.add(R_0603_1608Metric, {
-  translate: pt(2.241, 3.245), rotate: 0,
+  translate: pt(0.682, 3.141), rotate: 0,
   id: 'R52'
 })
 // control.cdiv.cap
 const C59 = board.add(C_0603_1608Metric, {
-  translate: pt(0.058, 3.342), rotate: 0,
+  translate: pt(0.838, 3.141), rotate: 0,
   id: 'C59'
 })
 // control.isense.ranges[0].isense.res.res
 const R53 = board.add(R_1206_3216Metric, {
-  translate: pt(1.157, 2.874), rotate: 0,
+  translate: pt(1.457, 2.674), rotate: 0,
   id: 'R53'
 })
 // control.isense.ranges[0].sense_sw.device.ic
 const U18 = board.add(SOT_23_6, {
-  translate: pt(1.499, 2.696), rotate: 0,
+  translate: pt(0.081, 2.696), rotate: 0,
   id: 'U18'
 })
 // control.isense.ranges[0].sense_sw.device.vdd_cap.cap
 const C60 = board.add(C_0805_2012Metric, {
-  translate: pt(1.873, 2.868), rotate: 0,
+  translate: pt(0.413, 2.841), rotate: 0,
   id: 'C60'
 })
 // control.isense.ranges[0].pwr_sw.ic
 const U19 = board.add(SMDIP_6_W7_62mm, {
-  translate: pt(1.106, 1.926), rotate: 0,
+  translate: pt(1.105, 1.924), rotate: 0,
   id: 'U19'
 })
 // control.isense.ranges[0].pwr_sw.res
 const R54 = board.add(R_0603_1608Metric, {
-  translate: pt(0.214, 3.342), rotate: 0,
+  translate: pt(0.994, 3.141), rotate: 0,
   id: 'R54'
 })
 // control.isense.ranges[1].isense.res.res
 const R55 = board.add(R_0603_1608Metric, {
-  translate: pt(0.370, 3.342), rotate: 0,
+  translate: pt(1.150, 3.141), rotate: 0,
   id: 'R55'
 })
 // control.isense.ranges[1].sense_sw.device.ic
 const U20 = board.add(SOT_23_6, {
-  translate: pt(1.700, 2.696), rotate: 0,
+  translate: pt(0.281, 2.696), rotate: 0,
   id: 'U20'
 })
 // control.isense.ranges[1].sense_sw.device.vdd_cap.cap
 const C61 = board.add(C_0805_2012Metric, {
-  translate: pt(2.046, 2.868), rotate: 0,
+  translate: pt(0.587, 2.841), rotate: 0,
   id: 'C61'
 })
 // control.isense.ranges[1].pwr_sw.ic
 const U21 = board.add(SO_4_4_4x3_6mm_P2_54mm, {
-  translate: pt(2.166, 2.207), rotate: 0,
+  translate: pt(2.166, 2.204), rotate: 0,
   id: 'U21'
 })
 // control.isense.ranges[1].pwr_sw.res
 const R56 = board.add(R_0603_1608Metric, {
-  translate: pt(0.526, 3.342), rotate: 0,
+  translate: pt(1.306, 3.141), rotate: 0,
   id: 'R56'
 })
 // control.isense.ranges[2].isense.res.res
 const R57 = board.add(R_0603_1608Metric, {
-  translate: pt(0.682, 3.342), rotate: 0,
+  translate: pt(1.461, 3.141), rotate: 0,
   id: 'R57'
 })
 // control.isense.ranges[2].sense_sw.device.ic
 const U22 = board.add(SOT_23_6, {
-  translate: pt(1.900, 2.696), rotate: 0,
+  translate: pt(0.482, 2.696), rotate: 0,
   id: 'U22'
 })
 // control.isense.ranges[2].sense_sw.device.vdd_cap.cap
 const C62 = board.add(C_0805_2012Metric, {
-  translate: pt(2.220, 2.868), rotate: 0,
+  translate: pt(0.760, 2.841), rotate: 0,
   id: 'C62'
 })
 // control.isense.ranges[2].pwr_sw.ic
 const U23 = board.add(SO_4_4_4x3_6mm_P2_54mm, {
-  translate: pt(0.173, 2.709), rotate: 0,
+  translate: pt(1.079, 2.507), rotate: 0,
   id: 'U23'
 })
 // control.isense.ranges[2].pwr_sw.res
 const R58 = board.add(R_0603_1608Metric, {
-  translate: pt(0.838, 3.342), rotate: 0,
+  translate: pt(1.617, 3.141), rotate: 0,
   id: 'R58'
 })
 // control.ifilt.rp
 const R59 = board.add(R_0603_1608Metric, {
-  translate: pt(0.994, 3.342), rotate: 0,
+  translate: pt(1.773, 3.141), rotate: 0,
   id: 'R59'
 })
 // control.ifilt.rn
 const R60 = board.add(R_0603_1608Metric, {
-  translate: pt(1.150, 3.342), rotate: 0,
+  translate: pt(1.929, 3.141), rotate: 0,
   id: 'R60'
 })
 // control.ifilt.c
 const C63 = board.add(C_0603_1608Metric, {
-  translate: pt(1.306, 3.342), rotate: 0,
+  translate: pt(2.085, 3.141), rotate: 0,
   id: 'C63'
 })
 // control.vmeas.ic
 const U24 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(1.477, 2.233), rotate: 0,
+  translate: pt(1.477, 2.230), rotate: 0,
   id: 'U24'
 })
 // control.vmeas.vdd_cap.cap
 const C64 = board.add(C_0805_2012Metric, {
-  translate: pt(0.067, 3.041), rotate: 0,
+  translate: pt(0.933, 2.841), rotate: 0,
   id: 'C64'
 })
 // control.vmeas.rg
 const R61 = board.add(R_0603_1608Metric, {
-  translate: pt(1.461, 3.342), rotate: 0,
+  translate: pt(2.241, 3.141), rotate: 0,
   id: 'R61'
 })
 // control.imeas.ic
 const U25 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(1.807, 2.233), rotate: 0,
+  translate: pt(1.807, 2.230), rotate: 0,
   id: 'U25'
 })
 // control.imeas.vdd_cap.cap
 const C65 = board.add(C_0805_2012Metric, {
-  translate: pt(0.240, 3.041), rotate: 0,
+  translate: pt(1.106, 2.841), rotate: 0,
   id: 'C65'
 })
 // control.imeas.rg
 const R62 = board.add(R_0603_1608Metric, {
-  translate: pt(1.617, 3.342), rotate: 0,
+  translate: pt(0.058, 3.238), rotate: 0,
   id: 'R62'
 })
 // control.vclamp.Q1
 const Q9 = board.add(SOT_23, {
-  translate: pt(2.096, 2.696), rotate: 0,
+  translate: pt(0.678, 2.696), rotate: 0,
   id: 'Q9'
 })
 // control.vclamp.r
 const R63 = board.add(R_0603_1608Metric, {
-  translate: pt(1.773, 3.342), rotate: 0,
+  translate: pt(0.214, 3.238), rotate: 0,
   id: 'R63'
 })
 // control.vclamp.Q2
 const Q10 = board.add(SOT_23, {
-  translate: pt(0.076, 2.896), rotate: 0,
+  translate: pt(0.870, 2.696), rotate: 0,
   id: 'Q10'
 })
 // control.snub_r.res
 const R64 = board.add(R_0603_1608Metric, {
-  translate: pt(1.929, 3.342), rotate: 0,
+  translate: pt(0.370, 3.238), rotate: 0,
   id: 'R64'
 })
 // control.snub_c.cap
 const C66 = board.add(C_0603_1608Metric, {
-  translate: pt(2.085, 3.342), rotate: 0,
+  translate: pt(0.526, 3.238), rotate: 0,
   id: 'C66'
 })
 // control.iclamp.Q1
 const Q11 = board.add(SOT_23, {
-  translate: pt(0.266, 2.896), rotate: 0,
+  translate: pt(1.061, 2.696), rotate: 0,
   id: 'Q11'
 })
 // control.iclamp.r
 const R65 = board.add(R_0603_1608Metric, {
-  translate: pt(2.241, 3.342), rotate: 0,
+  translate: pt(0.682, 3.238), rotate: 0,
   id: 'R65'
 })
 // control.iclamp.Q2
 const Q12 = board.add(SOT_23, {
-  translate: pt(0.457, 2.896), rotate: 0,
+  translate: pt(1.252, 2.696), rotate: 0,
   id: 'Q12'
 })
 // control.tvs_p
 const D12 = board.add(D_SMA, {
-  translate: pt(0.524, 2.698), rotate: 0,
+  translate: pt(1.430, 2.496), rotate: 0,
   id: 'D12'
 })
 // control.tvs_n
 const D13 = board.add(D_SMA, {
-  translate: pt(0.839, 2.698), rotate: 0,
+  translate: pt(1.745, 2.496), rotate: 0,
   id: 'D13'
 })
 // tp_err.conn
 const J2 = board.add(U_FL_Hirose_U_FL_R_SMT_1_Vertical, {
-  translate: pt(2.075, 4.696), rotate: 0,
+  translate: pt(5.320, 4.479), rotate: 0,
   id: 'J2'
 })
 // tp_int.conn
 const J3 = board.add(U_FL_Hirose_U_FL_R_SMT_1_Vertical, {
-  translate: pt(2.362, 4.696), rotate: 0,
+  translate: pt(5.570, 4.479), rotate: 0,
   id: 'J3'
 })
 // pd.ic
 const U26 = board.add(WQFN_14_1EP_2_5x2_5mm_P0_5mm_EP1_45x1_45mm, {
-  translate: pt(0.073, 4.670), rotate: 0,
+  translate: pt(4.691, 4.045), rotate: 0,
   id: 'U26'
 })
 // pd.vdd_cap[0].cap
 const C67 = board.add(C_0603_1608Metric, {
-  translate: pt(0.058, 4.811), rotate: 0,
+  translate: pt(4.676, 4.186), rotate: 0,
   id: 'C67'
 })
 // pd.vdd_cap[1].cap
 const C68 = board.add(C_0603_1608Metric, {
-  translate: pt(0.214, 4.811), rotate: 0,
+  translate: pt(4.832, 4.186), rotate: 0,
   id: 'C68'
 })
 // mcu.prog.conn
@@ -1067,32 +1067,32 @@ const C71 = board.add(C_0603_1608Metric, {
 })
 // led.package
 const D14 = board.add(LED_0603_1608Metric, {
-  translate: pt(5.031, 4.626), rotate: 0,
+  translate: pt(1.302, 4.449), rotate: 0,
   id: 'D14'
 })
 // led.res
 const R67 = board.add(R_0603_1608Metric, {
-  translate: pt(5.031, 4.723), rotate: 0,
+  translate: pt(1.302, 4.546), rotate: 0,
   id: 'R67'
 })
 // i2c_tp.tp_scl.tp
 const TP10 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.794, 4.635), rotate: 0,
+  translate: pt(0.066, 4.457), rotate: 0,
   id: 'TP10'
 })
 // i2c_tp.tp_sda.tp
 const TP11 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.794, 4.749), rotate: 0,
+  translate: pt(0.066, 4.571), rotate: 0,
   id: 'TP11'
 })
 // i2c_pull.scl_res.res
 const R68 = board.add(R_0603_1608Metric, {
-  translate: pt(5.735, 4.626), rotate: 0,
+  translate: pt(2.006, 4.448), rotate: 0,
   id: 'R68'
 })
 // i2c_pull.sda_res.res
 const R69 = board.add(R_0603_1608Metric, {
-  translate: pt(5.735, 4.723), rotate: 0,
+  translate: pt(2.006, 4.545), rotate: 0,
   id: 'R69'
 })
 // oled.device.conn.conn
@@ -1137,472 +1137,472 @@ const C76 = board.add(C_0805_2012Metric, {
 })
 // oled_rc.rc.r
 const R71 = board.add(R_0603_1608Metric, {
-  translate: pt(5.970, 4.626), rotate: 0,
+  translate: pt(2.241, 4.448), rotate: 0,
   id: 'R71'
 })
 // oled_rc.rc.c
 const C77 = board.add(C_0603_1608Metric, {
-  translate: pt(5.970, 4.723), rotate: 0,
+  translate: pt(2.241, 4.545), rotate: 0,
   id: 'C77'
 })
 // ioe_ctl.ic
 const U29 = board.add(TSSOP_16_4_4x5mm_P0_65mm, {
-  translate: pt(2.906, 4.207), rotate: 0,
+  translate: pt(0.561, 4.081), rotate: 0,
   id: 'U29'
 })
 // ioe_ctl.vdd_cap.cap
 const C78 = board.add(C_0603_1608Metric, {
-  translate: pt(2.812, 4.383), rotate: 0,
+  translate: pt(0.468, 4.257), rotate: 0,
   id: 'C78'
 })
 // ramp_pull.res
 const R72 = board.add(R_0603_1608Metric, {
-  translate: pt(4.970, 4.987), rotate: 0,
+  translate: pt(2.546, 4.756), rotate: 0,
   id: 'R72'
 })
 // buck_rc.rc.r
 const R73 = board.add(R_0603_1608Metric, {
-  translate: pt(6.205, 4.626), rotate: 0,
+  translate: pt(2.475, 4.448), rotate: 0,
   id: 'R73'
 })
 // buck_rc.rc.c
 const C79 = board.add(C_0603_1608Metric, {
-  translate: pt(6.205, 4.723), rotate: 0,
+  translate: pt(2.475, 4.545), rotate: 0,
   id: 'C79'
 })
 // boost_rc.rc.r
 const R74 = board.add(R_0603_1608Metric, {
-  translate: pt(6.439, 4.626), rotate: 0,
+  translate: pt(2.710, 4.448), rotate: 0,
   id: 'R74'
 })
 // boost_rc.rc.c
 const C80 = board.add(C_0603_1608Metric, {
-  translate: pt(6.439, 4.723), rotate: 0,
+  translate: pt(2.710, 4.545), rotate: 0,
   id: 'C80'
 })
 // conv_ovp.comp.ic
 const U30 = board.add(SOT_353_SC_70_5, {
-  translate: pt(5.313, 4.154), rotate: 0,
+  translate: pt(3.371, 4.016), rotate: 0,
   id: 'U30'
 })
 // conv_ovp.comp.vdd_cap.cap
 const C81 = board.add(C_0603_1608Metric, {
-  translate: pt(5.474, 4.128), rotate: 0,
+  translate: pt(3.526, 4.001), rotate: 0,
   id: 'C81'
 })
 // conv_ovp.ref_div.div.top_res
 const R75 = board.add(R_0603_1608Metric, {
-  translate: pt(5.308, 4.277), rotate: 0,
+  translate: pt(3.372, 4.128), rotate: 0,
   id: 'R75'
 })
 // conv_ovp.ref_div.div.bottom_res
 const R76 = board.add(R_0603_1608Metric, {
-  translate: pt(5.464, 4.277), rotate: 0,
+  translate: pt(3.528, 4.128), rotate: 0,
   id: 'R76'
 })
 // conv_ovp.comp_div.div.top_res
 const R77 = board.add(R_0603_1608Metric, {
-  translate: pt(5.308, 4.374), rotate: 0,
+  translate: pt(3.372, 4.225), rotate: 0,
   id: 'R77'
 })
 // conv_ovp.comp_div.div.bottom_res
 const R78 = board.add(R_0603_1608Metric, {
-  translate: pt(5.464, 4.374), rotate: 0,
+  translate: pt(3.528, 4.225), rotate: 0,
   id: 'R78'
 })
 // conv_latch.ic.ic
 const U31 = board.add(VSSOP_8_2_3x2mm_P0_5mm, {
-  translate: pt(3.521, 4.646), rotate: 0,
+  translate: pt(6.704, 4.022), rotate: 0,
   id: 'U31'
 })
 // conv_latch.ic.vdd_cap.cap
 const C82 = board.add(C_0603_1608Metric, {
-  translate: pt(3.491, 4.764), rotate: 0,
+  translate: pt(6.672, 4.139), rotate: 0,
   id: 'C82'
 })
 // conv_en_pull.res
 const R79 = board.add(R_0603_1608Metric, {
-  translate: pt(5.205, 4.987), rotate: 0,
+  translate: pt(2.781, 4.756), rotate: 0,
   id: 'R79'
 })
 // comp_pull.res
 const R80 = board.add(R_0603_1608Metric, {
-  translate: pt(5.440, 4.987), rotate: 0,
+  translate: pt(3.016, 4.756), rotate: 0,
   id: 'R80'
 })
 // pass_temp.ic
 const U32 = board.add(SOT_563, {
-  translate: pt(4.031, 4.641), rotate: 0,
+  translate: pt(0.298, 4.457), rotate: 0,
   id: 'U32'
 })
 // pass_temp.vdd_cap.cap
 const C83 = board.add(C_0603_1608Metric, {
-  translate: pt(4.036, 4.752), rotate: 0,
+  translate: pt(0.309, 4.563), rotate: 0,
   id: 'C83'
 })
 // conv_temp.ic
 const U33 = board.add(SOT_563, {
-  translate: pt(4.266, 4.641), rotate: 0,
+  translate: pt(0.532, 4.457), rotate: 0,
   id: 'U33'
 })
 // conv_temp.vdd_cap.cap
 const C84 = board.add(C_0603_1608Metric, {
-  translate: pt(4.271, 4.752), rotate: 0,
+  translate: pt(0.543, 4.563), rotate: 0,
   id: 'C84'
 })
 // conv_sense.div.top_res
 const R81 = board.add(R_0603_1608Metric, {
-  translate: pt(6.674, 4.626), rotate: 0,
+  translate: pt(2.945, 4.448), rotate: 0,
   id: 'R81'
 })
 // conv_sense.div.bottom_res
 const R82 = board.add(R_0603_1608Metric, {
-  translate: pt(6.674, 4.723), rotate: 0,
+  translate: pt(2.945, 4.545), rotate: 0,
   id: 'R82'
 })
 // ioe_ui.ic
 const U34 = board.add(TSSOP_16_4_4x5mm_P0_65mm, {
-  translate: pt(3.327, 4.207), rotate: 0,
+  translate: pt(0.982, 4.081), rotate: 0,
   id: 'U34'
 })
 // ioe_ui.vdd_cap.cap
 const C85 = board.add(C_0603_1608Metric, {
-  translate: pt(3.233, 4.383), rotate: 0,
+  translate: pt(0.889, 4.257), rotate: 0,
   id: 'C85'
 })
 // enc.package
 const SW1 = board.add(RotaryEncoder_Bourns_PEC11S, {
-  translate: pt(4.618, 2.109), rotate: 0,
+  translate: pt(4.608, 2.099), rotate: 0,
   id: 'SW1'
 })
 // dir.package
 const SW2 = board.add(DirectionSwitch_Alps_SKRH, {
-  translate: pt(6.602, 3.703), rotate: 0,
+  translate: pt(4.220, 3.590), rotate: 0,
   id: 'SW2'
 })
 // qwiic_pull.scl_res.res
 const R83 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 4.987), rotate: 0,
+  translate: pt(3.179, 4.448), rotate: 0,
   id: 'R83'
 })
 // qwiic_pull.sda_res.res
 const R84 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 5.083), rotate: 0,
+  translate: pt(3.179, 4.545), rotate: 0,
   id: 'R84'
 })
 // qwiic.conn
 const J6 = board.add(JST_SH_SM04B_SRSS_TB_1x04_1MP_P1_00mm_Horizontal, {
-  translate: pt(6.700, 4.228), rotate: 0,
+  translate: pt(4.346, 4.102), rotate: 0,
   id: 'J6'
 })
 // dutio.conn
 const J7 = board.add(PinHeader_1x03_P2_54mm_Horizontal, {
-  translate: pt(1.265, 4.369), rotate: 0,
+  translate: pt(5.779, 3.655), rotate: 0,
   id: 'J7'
 })
 // dut0_clamp.res
 const R85 = board.add(R_0603_1608Metric, {
-  translate: pt(5.674, 4.987), rotate: 0,
+  translate: pt(3.250, 4.756), rotate: 0,
   id: 'R85'
 })
 // dut1_clamp.res
 const R86 = board.add(R_0603_1608Metric, {
-  translate: pt(5.909, 4.987), rotate: 0,
+  translate: pt(3.485, 4.756), rotate: 0,
   id: 'R86'
 })
 // touch_duck
 const U35 = board.add(Symbol_DucklingSolid, {
-  translate: pt(6.712, 4.958), rotate: 0,
+  translate: pt(4.288, 4.727), rotate: 0,
   id: 'U35'
 })
 // rgbs.led[0].device
 const D15 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(5.772, 3.538), rotate: 0,
+  translate: pt(3.404, 3.434), rotate: 0,
   id: 'D15'
 })
 // rgbs.led[0].cap.cap
 const C86 = board.add(C_0603_1608Metric, {
-  translate: pt(5.771, 3.793), rotate: 0,
+  translate: pt(3.399, 3.689), rotate: 0,
   id: 'C86'
 })
 // rgbs.led[1].device
 const D16 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(5.931, 3.538), rotate: 0,
+  translate: pt(3.569, 3.434), rotate: 0,
   id: 'D16'
 })
 // rgbs.led[1].cap.cap
 const C87 = board.add(C_0603_1608Metric, {
-  translate: pt(5.927, 3.793), rotate: 0,
+  translate: pt(3.555, 3.689), rotate: 0,
   id: 'C87'
 })
 // rgbs.led[2].device
 const D17 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(6.091, 3.538), rotate: 0,
+  translate: pt(3.735, 3.434), rotate: 0,
   id: 'D17'
 })
 // rgbs.led[2].cap.cap
 const C88 = board.add(C_0603_1608Metric, {
-  translate: pt(6.083, 3.793), rotate: 0,
+  translate: pt(3.711, 3.689), rotate: 0,
   id: 'C88'
 })
 // rgbs.led[3].device
 const D18 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(5.772, 3.676), rotate: 0,
+  translate: pt(3.404, 3.572), rotate: 0,
   id: 'D18'
 })
 // rgbs.led[3].cap.cap
 const C89 = board.add(C_0603_1608Metric, {
-  translate: pt(6.239, 3.793), rotate: 0,
+  translate: pt(3.867, 3.689), rotate: 0,
   id: 'C89'
 })
 // rgbs.led[4].device
 const D19 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(5.931, 3.676), rotate: 0,
+  translate: pt(3.569, 3.572), rotate: 0,
   id: 'D19'
 })
 // rgbs.led[4].cap.cap
 const C90 = board.add(C_0603_1608Metric, {
-  translate: pt(5.771, 3.890), rotate: 0,
+  translate: pt(3.399, 3.786), rotate: 0,
   id: 'C90'
 })
 // rgbs.led[5].device
 const D20 = board.add(LED_WS2812B_2020_PLCC4_2_0x2_0mm, {
-  translate: pt(6.091, 3.676), rotate: 0,
+  translate: pt(3.735, 3.572), rotate: 0,
   id: 'D20'
 })
 // rgbs.led[5].cap.cap
 const C91 = board.add(C_0603_1608Metric, {
-  translate: pt(5.927, 3.890), rotate: 0,
+  translate: pt(3.555, 3.786), rotate: 0,
   id: 'C91'
 })
 // fan_cap.cap
 const C92 = board.add(C_0603_1608Metric, {
-  translate: pt(6.144, 4.987), rotate: 0,
+  translate: pt(3.720, 4.756), rotate: 0,
   id: 'C92'
 })
 // fan_drv.pre
 const Q13 = board.add(SOT_23, {
-  translate: pt(4.900, 4.166), rotate: 0,
+  translate: pt(2.556, 4.039), rotate: 0,
   id: 'Q13'
 })
 // fan_drv.pull
 const R87 = board.add(R_0603_1608Metric, {
-  translate: pt(5.074, 4.301), rotate: 0,
+  translate: pt(2.730, 4.174), rotate: 0,
   id: 'R87'
 })
 // fan_drv.drv
 const Q14 = board.add(SOT_23, {
-  translate: pt(4.900, 4.339), rotate: 0,
+  translate: pt(2.556, 4.213), rotate: 0,
   id: 'Q14'
 })
 // fan.conn
 const J8 = board.add(JST_PH_B2B_PH_K_1x02_P2_00mm_Vertical, {
-  translate: pt(1.312, 4.727), rotate: 0,
+  translate: pt(5.931, 4.102), rotate: 0,
   id: 'J8'
 })
 // spk_drv.ic
 const U36 = board.add(QFN_16_1EP_3x3mm_P0_5mm_EP1_45x1_45mm, {
-  translate: pt(5.734, 4.183), rotate: 0,
+  translate: pt(2.990, 4.056), rotate: 0,
   id: 'U36'
 })
 // spk_drv.pwr_cap0.cap
 const C93 = board.add(C_0603_1608Metric, {
-  translate: pt(5.881, 4.335), rotate: 0,
+  translate: pt(3.138, 4.208), rotate: 0,
   id: 'C93'
 })
 // spk_drv.pwr_cap1.cap
 const C94 = board.add(C_0805_2012Metric, {
-  translate: pt(5.717, 4.344), rotate: 0,
+  translate: pt(2.973, 4.218), rotate: 0,
   id: 'C94'
 })
 // spk.conn
 const J9 = board.add(JST_PH_B2B_PH_K_1x02_P2_00mm_Vertical, {
-  translate: pt(1.702, 4.727), rotate: 0,
+  translate: pt(6.321, 4.102), rotate: 0,
   id: 'J9'
 })
 // dac.ic
 const U37 = board.add(MSOP_10_3x3mm_P0_5mm, {
-  translate: pt(1.923, 4.168), rotate: 0,
+  translate: pt(6.434, 3.454), rotate: 0,
   id: 'U37'
 })
 // dac.vdd_cap[0].cap
 const C95 = board.add(C_0603_1608Metric, {
-  translate: pt(1.856, 4.305), rotate: 0,
+  translate: pt(6.370, 3.591), rotate: 0,
   id: 'C95'
 })
 // dac.vdd_cap[1].cap
 const C96 = board.add(C_0805_2012Metric, {
-  translate: pt(2.155, 4.137), rotate: 0,
+  translate: pt(6.663, 3.424), rotate: 0,
   id: 'C96'
 })
 // dac.out_cap[0].cap
 const C97 = board.add(C_0603_1608Metric, {
-  translate: pt(2.012, 4.305), rotate: 0,
+  translate: pt(6.526, 3.591), rotate: 0,
   id: 'C97'
 })
 // dac.out_cap[1].cap
 const C98 = board.add(C_0603_1608Metric, {
-  translate: pt(2.168, 4.305), rotate: 0,
+  translate: pt(6.682, 3.591), rotate: 0,
   id: 'C98'
 })
 // dac.out_cap[2].cap
 const C99 = board.add(C_0603_1608Metric, {
-  translate: pt(1.856, 4.402), rotate: 0,
+  translate: pt(6.370, 3.688), rotate: 0,
   id: 'C99'
 })
 // dac.out_cap[3].cap
 const C100 = board.add(C_0603_1608Metric, {
-  translate: pt(2.012, 4.402), rotate: 0,
+  translate: pt(6.526, 3.688), rotate: 0,
   id: 'C100'
 })
 // dac_ferrite.fb
 const FB3 = board.add(L_0603_1608Metric, {
-  translate: pt(6.378, 4.987), rotate: 0,
+  translate: pt(3.954, 4.756), rotate: 0,
   id: 'FB3'
 })
 // adc.ic
 const U38 = board.add(TSSOP_20_4_4x6_5mm_P0_65mm, {
-  translate: pt(2.536, 3.626), rotate: 0,
+  translate: pt(0.152, 3.523), rotate: 0,
   id: 'U38'
 })
 // adc.avdd_res.res
 const R88 = board.add(R_0603_1608Metric, {
-  translate: pt(2.785, 3.634), rotate: 0,
+  translate: pt(0.401, 3.530), rotate: 0,
   id: 'R88'
 })
 // adc.dvdd_res.res
 const R89 = board.add(R_0603_1608Metric, {
-  translate: pt(2.785, 3.731), rotate: 0,
+  translate: pt(0.401, 3.627), rotate: 0,
   id: 'R89'
 })
 // adc.avdd_cap_0.cap
 const C101 = board.add(C_0603_1608Metric, {
-  translate: pt(2.443, 3.832), rotate: 0,
+  translate: pt(0.058, 3.729), rotate: 0,
   id: 'C101'
 })
 // adc.avdd_cap_1.cap
 const C102 = board.add(C_0603_1608Metric, {
-  translate: pt(2.598, 3.832), rotate: 0,
+  translate: pt(0.214, 3.729), rotate: 0,
   id: 'C102'
 })
 // adc.dvdd_cap_0.cap
 const C103 = board.add(C_0603_1608Metric, {
-  translate: pt(2.754, 3.832), rotate: 0,
+  translate: pt(0.370, 3.729), rotate: 0,
   id: 'C103'
 })
 // adc.dvdd_cap_1.cap
 const C104 = board.add(C_0603_1608Metric, {
-  translate: pt(2.443, 3.929), rotate: 0,
+  translate: pt(0.058, 3.826), rotate: 0,
   id: 'C104'
 })
 // adc.vref_cap.cap
 const C105 = board.add(C_0805_2012Metric, {
-  translate: pt(2.794, 3.527), rotate: 0,
+  translate: pt(0.409, 3.424), rotate: 0,
   id: 'C105'
 })
 // tp_vcen.conn
 const J10 = board.add(U_FL_Hirose_U_FL_R_SMT_1_Vertical, {
-  translate: pt(2.650, 4.696), rotate: 0,
+  translate: pt(5.820, 4.479), rotate: 0,
   id: 'J10'
 })
 // vcen_rc.rc.r
 const R90 = board.add(R_0603_1608Metric, {
-  translate: pt(0.293, 4.987), rotate: 0,
+  translate: pt(3.414, 4.448), rotate: 0,
   id: 'R90'
 })
 // vcen_rc.rc.c
 const C106 = board.add(C_0603_1608Metric, {
-  translate: pt(0.293, 5.083), rotate: 0,
+  translate: pt(3.414, 4.545), rotate: 0,
   id: 'C106'
 })
 // tp_mv.conn
 const J11 = board.add(U_FL_Hirose_U_FL_R_SMT_1_Vertical, {
-  translate: pt(2.937, 4.696), rotate: 0,
+  translate: pt(6.070, 4.479), rotate: 0,
   id: 'J11'
 })
 // mv_rc.rc.r
 const R91 = board.add(R_0603_1608Metric, {
-  translate: pt(0.528, 4.987), rotate: 0,
+  translate: pt(3.649, 4.448), rotate: 0,
   id: 'R91'
 })
 // mv_rc.rc.c
 const C107 = board.add(C_0603_1608Metric, {
-  translate: pt(0.528, 5.083), rotate: 0,
+  translate: pt(3.649, 4.545), rotate: 0,
   id: 'C107'
 })
 // tp_mi.conn
 const J12 = board.add(U_FL_Hirose_U_FL_R_SMT_1_Vertical, {
-  translate: pt(3.224, 4.696), rotate: 0,
+  translate: pt(6.320, 4.479), rotate: 0,
   id: 'J12'
 })
 // mi_rc.rc.r
 const R92 = board.add(R_0603_1608Metric, {
-  translate: pt(0.762, 4.987), rotate: 0,
+  translate: pt(3.883, 4.448), rotate: 0,
   id: 'R92'
 })
 // mi_rc.rc.c
 const C108 = board.add(C_0603_1608Metric, {
-  translate: pt(0.762, 5.083), rotate: 0,
+  translate: pt(3.883, 4.545), rotate: 0,
   id: 'C108'
 })
 // outn
 const J13 = board.add(CalTest_CT3151, {
-  translate: pt(0.882, 3.874), rotate: 0,
+  translate: pt(5.106, 2.937), rotate: 0,
   id: 'J13'
 })
 // outp
 const J14 = board.add(CalTest_CT3151, {
-  translate: pt(2.074, 3.874), rotate: 0,
+  translate: pt(6.298, 2.937), rotate: 0,
   id: 'J14'
 })
 // outd
 const J15 = board.add(PinHeader_1x02_P2_54mm_Horizontal, {
-  translate: pt(4.518, 4.769), rotate: 0,
+  translate: pt(0.789, 4.590), rotate: 0,
   id: 'J15'
 })
 // vimeas_amps.ic
 const U39 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(2.490, 4.205), rotate: 0,
+  translate: pt(0.146, 4.079), rotate: 0,
   id: 'U39'
 })
 // vimeas_amps.vdd_cap.cap
 const C109 = board.add(C_0805_2012Metric, {
-  translate: pt(2.411, 4.389), rotate: 0,
+  translate: pt(0.067, 4.263), rotate: 0,
   id: 'C109'
 })
 // cv_amps.ic
 const U40 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(3.742, 4.205), rotate: 0,
+  translate: pt(1.398, 4.079), rotate: 0,
   id: 'U40'
 })
 // cv_amps.vdd_cap.cap
 const C110 = board.add(C_0603_1608Metric, {
-  translate: pt(3.655, 4.380), rotate: 0,
+  translate: pt(1.310, 4.253), rotate: 0,
   id: 'C110'
 })
 // ci_amps.ic
 const U41 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(4.152, 4.205), rotate: 0,
+  translate: pt(1.807, 4.079), rotate: 0,
   id: 'U41'
 })
 // ci_amps.vdd_cap.cap
 const C111 = board.add(C_0603_1608Metric, {
-  translate: pt(4.064, 4.380), rotate: 0,
+  translate: pt(1.720, 4.253), rotate: 0,
   id: 'C111'
 })
 // cintref_amps.ic
 const U42 = board.add(SOIC_8_3_9x4_9mm_P1_27mm, {
-  translate: pt(4.561, 4.205), rotate: 0,
+  translate: pt(2.217, 4.079), rotate: 0,
   id: 'U42'
 })
 // cintref_amps.vdd_cap.cap
 const C112 = board.add(C_0603_1608Metric, {
-  translate: pt(4.474, 4.380), rotate: 0,
+  translate: pt(2.129, 4.253), rotate: 0,
   id: 'C112'
 })
 
 board.setNetlist([
-  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["U1", "3"], ["TP1", "1"], ["U2", "3"], ["U2", "7"], ["U2", "8"], ["C1", "2"], ["D1", "2"], ["Q2", "2"], ["C4", "2"], ["U3", "1"], ["R5", "2"], ["C5", "2"], ["C7", "2"], ["C8", "2"], ["U4", "1"], ["R8", "2"], ["C9", "2"], ["C11", "2"], ["C12", "2"], ["C13", "2"], ["D2", "2"], ["U5", "2"], ["R11", "2"], ["C14", "2"], ["C15", "2"], ["U6", "3"], ["U6", "7"], ["C17", "2"], ["C18", "2"], ["C19", "2"], ["C20", "2"], ["C21", "2"], ["C22", "2"], ["C23", "2"], ["C24", "2"], ["C25", "2"], ["C26", "2"], ["C27", "2"], ["C28", "2"], ["C29", "2"], ["C30", "2"], ["C31", "2"], ["C32", "2"], ["U7", "6"], ["C33", "2"], ["Q3", "1"], ["Q3", "2"], ["Q3", "3"], ["U8", "6"], ["C35", "2"], ["Q5", "1"], ["Q5", "2"], ["Q5", "3"], ["D6", "2"], ["U9", "2"], ["C37", "2"], ["C38", "2"], ["U10", "3"], ["C39", "2"], ["R18", "2"], ["C40", "2"], ["U11", "2"], ["R21", "2"], ["C41", "2"], ["C42", "2"], ["U12", "1"], ["C45", "2"], ["C46", "2"], ["C47", "2"], ["C48", "2"], ["U13", "2"], ["C49", "2"], ["U14", "2"], ["C50", "2"], ["U15", "2"], ["C51", "2"], ["Q8", "2"], ["U16", "4"], ["U17", "4"], ["C56", "2"], ["C57", "2"], ["C58", "2"], ["R52", "2"], ["C59", "2"], ["U18", "2"], ["U18", "4"], ["C60", "2"], ["R54", "2"], ["U20", "2"], ["U20", "4"], ["C61", "2"], ["R56", "2"], ["U22", "2"], ["U22", "4"], ["C62", "2"], ["R58", "2"], ["U24", "1"], ["C66", "2"], ["D13", "1"], ["J2", "2"], ["J3", "2"], ["U26", "15"], ["U26", "8"], ["U26", "9"], ["C67", "2"], ["C68", "2"], ["J4", "5"], ["U27", "1"], ["U27", "40"], ["U27", "41"], ["C69", "2"], ["C70", "2"], ["C71", "2"], ["J5", "1"], ["J5", "13"], ["J5", "14"], ["J5", "15"], ["J5", "17"], ["J5", "18"], ["J5", "22"], ["J5", "23"], ["J5", "24"], ["J5", "5"], ["J5", "6"], ["J5", "7"], ["J5", "8"], ["J5", "9"], ["R70", "1"], ["C72", "2"], ["C73", "2"], ["C74", "2"], ["C75", "2"], ["C76", "2"], ["C77", "2"], ["U29", "1"], ["U29", "2"], ["U29", "3"], ["U29", "8"], ["C78", "2"], ["R72", "1"], ["C79", "2"], ["C80", "2"], ["U30", "2"], ["C81", "2"], ["R76", "2"], ["R78", "2"], ["U31", "4"], ["C82", "2"], ["R79", "1"], ["U32", "2"], ["U32", "4"], ["C83", "2"], ["U33", "2"], ["C84", "2"], ["R82", "2"], ["U34", "1"], ["U34", "3"], ["U34", "8"], ["C85", "2"], ["SW1", "C"], ["SW1", "S2"], ["SW2", "5"], ["J6", "1"], ["J7", "1"], ["D15", "2"], ["C86", "2"], ["D16", "2"], ["C87", "2"], ["D17", "2"], ["C88", "2"], ["D18", "2"], ["C89", "2"], ["D19", "2"], ["C90", "2"], ["D20", "2"], ["C91", "2"], ["C92", "2"], ["Q13", "2"], ["J8", "1"], ["U36", "11"], ["U36", "15"], ["U36", "17"], ["U36", "3"], ["C93", "2"], ["C94", "2"], ["U37", "10"], ["C95", "2"], ["C96", "2"], ["C97", "2"], ["C98", "2"], ["C99", "2"], ["C100", "2"], ["U38", "19"], ["U38", "2"], ["U38", "3"], ["C101", "2"], ["C102", "2"], ["C103", "2"], ["C104", "2"], ["C105", "2"], ["J10", "2"], ["C106", "2"], ["J11", "2"], ["C107", "2"], ["J12", "2"], ["C108", "2"], ["J13", "1"], ["J15", "1"], ["U40", "4"], ["C110", "2"], ["U41", "4"], ["C111", "2"], ["U42", "4"], ["C112", "2"]]},
+  {name: "gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["U1", "3"], ["TP1", "1"], ["U2", "3"], ["U2", "7"], ["U2", "8"], ["C1", "2"], ["D1", "2"], ["Q2", "2"], ["C4", "2"], ["U3", "1"], ["R5", "2"], ["C5", "2"], ["C7", "2"], ["C8", "2"], ["U4", "1"], ["R8", "2"], ["C9", "2"], ["C11", "2"], ["C12", "2"], ["C13", "2"], ["D2", "2"], ["U5", "2"], ["R11", "2"], ["C14", "2"], ["C15", "2"], ["U6", "3"], ["U6", "7"], ["C17", "2"], ["C18", "2"], ["C19", "2"], ["C20", "2"], ["C21", "2"], ["C22", "2"], ["C23", "2"], ["C24", "2"], ["C25", "2"], ["C26", "2"], ["C27", "2"], ["C28", "2"], ["C29", "2"], ["C30", "2"], ["C31", "2"], ["C32", "2"], ["U7", "6"], ["C33", "2"], ["Q3", "1"], ["Q3", "2"], ["Q3", "3"], ["U8", "6"], ["C35", "2"], ["Q5", "1"], ["Q5", "2"], ["Q5", "3"], ["D6", "2"], ["U9", "2"], ["C37", "2"], ["C38", "2"], ["U10", "3"], ["C39", "2"], ["R18", "2"], ["C40", "2"], ["U11", "2"], ["R21", "2"], ["C41", "2"], ["C42", "2"], ["U12", "1"], ["C45", "2"], ["C46", "2"], ["C47", "2"], ["C48", "2"], ["U13", "2"], ["C49", "2"], ["U14", "2"], ["C50", "2"], ["U15", "2"], ["C51", "2"], ["Q8", "2"], ["U16", "4"], ["U17", "4"], ["C56", "2"], ["C57", "2"], ["C58", "2"], ["R52", "2"], ["C59", "2"], ["U18", "2"], ["U18", "4"], ["C60", "2"], ["R54", "2"], ["U20", "2"], ["U20", "4"], ["C61", "2"], ["R56", "2"], ["U22", "2"], ["U22", "4"], ["C62", "2"], ["R58", "2"], ["U24", "1"], ["C66", "2"], ["D13", "1"], ["J2", "2"], ["J3", "2"], ["U26", "15"], ["U26", "8"], ["U26", "9"], ["C67", "2"], ["C68", "2"], ["J4", "5"], ["U27", "1"], ["U27", "40"], ["U27", "41"], ["C69", "2"], ["C70", "2"], ["C71", "2"], ["J5", "1"], ["J5", "13"], ["J5", "14"], ["J5", "15"], ["J5", "17"], ["J5", "18"], ["J5", "22"], ["J5", "23"], ["J5", "24"], ["J5", "5"], ["J5", "6"], ["J5", "7"], ["J5", "8"], ["J5", "9"], ["R70", "1"], ["C72", "2"], ["C73", "2"], ["C74", "2"], ["C75", "2"], ["C76", "2"], ["C77", "2"], ["U29", "1"], ["U29", "2"], ["U29", "3"], ["U29", "8"], ["C78", "2"], ["R72", "1"], ["C79", "2"], ["C80", "2"], ["U30", "2"], ["C81", "2"], ["R76", "2"], ["R78", "2"], ["U31", "4"], ["C82", "2"], ["R79", "1"], ["U32", "2"], ["U32", "4"], ["C83", "2"], ["U33", "2"], ["C84", "2"], ["R82", "2"], ["U34", "1"], ["U34", "3"], ["U34", "8"], ["C85", "2"], ["SW1", "C"], ["SW1", "S2"], ["SW2", "5"], ["J6", "1"], ["J7", "1"], ["D15", "2"], ["C86", "2"], ["D16", "2"], ["C87", "2"], ["D17", "2"], ["C88", "2"], ["D18", "2"], ["C89", "2"], ["D19", "2"], ["C90", "2"], ["D20", "2"], ["C91", "2"], ["C92", "2"], ["Q13", "2"], ["J8", "1"], ["U36", "11"], ["U36", "15"], ["U36", "17"], ["U36", "3"], ["C93", "2"], ["C94", "2"], ["U37", "10"], ["C95", "2"], ["C96", "2"], ["C97", "2"], ["C98", "2"], ["C99", "2"], ["C100", "2"], ["U38", "19"], ["U38", "2"], ["U38", "3"], ["C101", "2"], ["C102", "2"], ["C103", "2"], ["C104", "2"], ["C105", "2"], ["J10", "2"], ["C106", "2"], ["J11", "2"], ["C107", "2"], ["J12", "2"], ["C108", "2"], ["J13", "1"], ["J15", "1"], ["U40", "4"], ["C110", "2"], ["U41", "4"], ["C111", "2"], ["U42", "4"], ["C112", "2"]]},
   {name: "vusb", pads: [["U2", "2"], ["R1", "2"], ["Q1", "1"], ["Q1", "2"], ["Q1", "3"], ["C3", "1"], ["R2", "1"], ["U4", "3"], ["C9", "1"], ["C11", "1"], ["C12", "1"], ["R9", "1"], ["U26", "2"]]},
   {name: "vusb_ramp", pads: [["Q1", "5"], ["C2", "1"], ["C4", "1"], ["TP2", "1"], ["U3", "3"], ["C5", "1"], ["C7", "1"], ["R6", "1"], ["U6", "1"], ["R12", "1"]]},
   {name: "v5", pads: [["R4", "1"], ["L1", "2"], ["C8", "1"], ["TP3", "1"], ["U5", "4"], ["U5", "5"], ["L3", "1"], ["C14", "1"], ["U7", "4"], ["C33", "1"], ["D4", "2"], ["U8", "4"], ["C35", "1"], ["D5", "2"], ["U9", "1"], ["U9", "3"], ["C37", "1"], ["U10", "1"], ["C39", "1"], ["U11", "4"], ["U11", "5"], ["L5", "1"], ["C41", "1"], ["D15", "4"], ["C86", "1"], ["D16", "4"], ["C87", "1"], ["D17", "4"], ["C88", "1"], ["D18", "4"], ["C89", "1"], ["D19", "4"], ["C90", "1"], ["D20", "4"], ["C91", "1"], ["C92", "1"], ["R87", "1"], ["Q14", "2"], ["U36", "4"], ["U36", "7"], ["U36", "8"], ["C93", "1"], ["C94", "1"]]},
@@ -1798,7 +1798,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(6.971259842519686, 5.230314960629921);
+const limit1 = pt(6.911811023622048, 4.919685039370079);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

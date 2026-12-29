@@ -3,22 +3,22 @@ const board = new PCB();
 const sw = SwitchDiodeMatrix_2_3_sw(pt(0.039, 0.039))
 // usb.conn
 const J1 = board.add(USB_C_Receptacle_XKB_U262_16XN_4BVC11, {
-  translate: pt(1.328, 0.958), rotate: 0,
+  translate: pt(1.328, 0.962), rotate: 0,
   id: 'J1'
 })
 // usb.esd
 const U1 = board.add(SOT_23, {
-  translate: pt(1.652, 0.861), rotate: 0,
+  translate: pt(1.652, 0.865), rotate: 0,
   id: 'U1'
 })
 // usb.cc_pull.cc1
 const R1 = board.add(R_0603_1608Metric, {
-  translate: pt(1.635, 0.996), rotate: 0,
+  translate: pt(1.635, 1.000), rotate: 0,
   id: 'R1'
 })
 // usb.cc_pull.cc2
 const R2 = board.add(R_0603_1608Metric, {
-  translate: pt(1.635, 1.093), rotate: 0,
+  translate: pt(1.635, 1.096), rotate: 0,
   id: 'R2'
 })
 // reg.ic
@@ -63,53 +63,53 @@ const C6 = board.add(C_0603_1608Metric, {
 })
 // mcu.vdda_cap_0.cap
 const C7 = board.add(C_0603_1608Metric, {
-  translate: pt(1.176, 0.647), rotate: 0,
+  translate: pt(1.176, 0.651), rotate: 0,
   id: 'C7'
 })
 // mcu.vdda_cap_1.cap
 const C8 = board.add(C_0603_1608Metric, {
-  translate: pt(1.332, 0.647), rotate: 0,
+  translate: pt(1.332, 0.651), rotate: 0,
   id: 'C8'
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(1.201, 0.512), rotate: 0,
+  translate: pt(1.201, 0.514), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
 const C9 = board.add(C_0603_1608Metric, {
-  translate: pt(1.488, 0.647), rotate: 0,
+  translate: pt(1.488, 0.651), rotate: 0,
   id: 'C9'
 })
 // mcu.crystal.cap_b
 const C10 = board.add(C_0603_1608Metric, {
-  translate: pt(1.644, 0.647), rotate: 0,
+  translate: pt(1.644, 0.651), rotate: 0,
   id: 'C10'
 })
 // mcu.swd.conn
 const J2 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
-  translate: pt(1.732, 0.146), rotate: 0,
+  translate: pt(1.732, 0.145), rotate: 0,
   id: 'J2'
 })
 // mcu.usb_pull.dp
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(1.800, 0.647), rotate: 0,
+  translate: pt(1.800, 0.651), rotate: 0,
   id: 'R3'
 })
 // led.package
 const D1 = board.add(LED_0603_1608Metric, {
-  translate: pt(1.904, 0.823), rotate: 0,
+  translate: pt(1.905, 0.827), rotate: 0,
   id: 'D1'
 })
 // led.res
 const R4 = board.add(R_0603_1608Metric, {
-  translate: pt(1.904, 0.920), rotate: 0,
+  translate: pt(1.905, 0.924), rotate: 0,
   id: 'R4'
 })
 
 board.setNetlist([
   {name: "usb.pwr", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["U2", "3"], ["C1", "1"]]},
-  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["U3", "23"], ["U3", "35"], ["U3", "44"], ["U3", "47"], ["U3", "8"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["X1", "2"], ["X1", "4"], ["C9", "2"], ["C10", "2"], ["J2", "3"], ["J2", "5"], ["J2", "9"], ["R4", "2"]]},
+  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "1"], ["C1", "2"], ["C2", "2"], ["U3", "23"], ["U3", "35"], ["U3", "44"], ["U3", "47"], ["U3", "8"], ["C3", "2"], ["C4", "2"], ["C5", "2"], ["C6", "2"], ["C7", "2"], ["C8", "2"], ["X1", "2"], ["X1", "4"], ["C9", "2"], ["C10", "2"], ["J2", "3"], ["J2", "5"], ["J2", "9"], ["R4", "2"]]},
   {name: "usb.usb.dp", pads: [["J1", "A6"], ["J1", "B6"], ["U1", "2"], ["U3", "33"], ["R3", "2"]]},
   {name: "usb.usb.dm", pads: [["J1", "A7"], ["J1", "B7"], ["U1", "1"], ["U3", "32"]]},
   {name: "usb.conn.cc.cc1", pads: [["J1", "A5"], ["R1", "2"]]},

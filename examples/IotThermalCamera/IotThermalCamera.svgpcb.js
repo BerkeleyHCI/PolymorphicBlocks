@@ -2,17 +2,17 @@ const board = new PCB();
 
 // jlc_th.th1
 const TH1 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(2.313, 3.103), rotate: 0,
+  translate: pt(2.547, 3.102), rotate: 0,
   id: 'TH1'
 })
 // jlc_th.th2
 const TH2 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(2.352, 3.103), rotate: 0,
+  translate: pt(2.587, 3.102), rotate: 0,
   id: 'TH2'
 })
 // jlc_th.th3
 const TH3 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(2.313, 3.143), rotate: 0,
+  translate: pt(2.547, 3.142), rotate: 0,
   id: 'TH3'
 })
 // usb.conn
@@ -72,22 +72,22 @@ const TD1 = board.add(D_SMA, {
 })
 // poe_jmp.pos
 const TJP1 = board.add(SolderJumper_2_P1_3mm_Open_TrianglePad1_0x1_5mm, {
-  translate: pt(2.501, 2.604), rotate: 0,
+  translate: pt(2.634, 2.604), rotate: 0,
   id: 'TJP1'
 })
 // poe_jmp.neg
 const TJP2 = board.add(SolderJumper_2_P1_3mm_Open_TrianglePad1_0x1_5mm, {
-  translate: pt(2.501, 2.741), rotate: 0,
+  translate: pt(2.634, 2.741), rotate: 0,
   id: 'TJP2'
 })
 // tp_gnd.tp
 const TTP1 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.143, 3.141), rotate: 0,
+  translate: pt(1.377, 3.140), rotate: 0,
   id: 'TTP1'
 })
 // tp_poe.tp
 const TTP2 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.393, 3.141), rotate: 0,
+  translate: pt(1.628, 3.140), rotate: 0,
   id: 'TTP2'
 })
 // reg_poe.ic
@@ -107,7 +107,7 @@ const TR6 = board.add(R_0603_1608Metric, {
 })
 // reg_poe.hf_cap.cap
 const TC3 = board.add(C_0805_2012Metric, {
-  translate: pt(0.067, 2.850), rotate: 0,
+  translate: pt(0.067, 2.849), rotate: 0,
   id: 'TC3'
 })
 // reg_poe.boot_cap.cap
@@ -127,32 +127,32 @@ const TL1 = board.add(L_Sunlord_SWPA5040S, {
 })
 // reg_poe.power_path.in_cap.cap.c[0]
 const TC5 = board.add(C_0805_2012Metric, {
-  translate: pt(0.240, 2.850), rotate: 0,
+  translate: pt(0.240, 2.849), rotate: 0,
   id: 'TC5'
 })
 // reg_poe.power_path.in_cap.cap.c[1]
 const TC6 = board.add(C_0805_2012Metric, {
-  translate: pt(0.413, 2.850), rotate: 0,
+  translate: pt(0.413, 2.849), rotate: 0,
   id: 'TC6'
 })
 // reg_poe.power_path.out_cap.cap
 const TC7 = board.add(C_0805_2012Metric, {
-  translate: pt(0.587, 2.850), rotate: 0,
+  translate: pt(0.587, 2.849), rotate: 0,
   id: 'TC7'
 })
 // prot_v5.diode
 const TD2 = board.add(D_SOD_123, {
-  translate: pt(0.562, 3.148), rotate: 0,
+  translate: pt(0.797, 3.148), rotate: 0,
   id: 'TD2'
 })
 // choke.fb
 const TFB1 = board.add(L_0603_1608Metric, {
-  translate: pt(2.136, 3.132), rotate: 0,
+  translate: pt(2.371, 3.131), rotate: 0,
   id: 'TFB1'
 })
 // tp_pwr.tp
 const TTP3 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.643, 3.141), rotate: 0,
+  translate: pt(1.878, 3.140), rotate: 0,
   id: 'TTP3'
 })
 // reg_3v3.ic
@@ -162,22 +162,22 @@ const TU4 = board.add(SOT_23_6, {
 })
 // reg_3v3.fb.div.top_res
 const TR8 = board.add(R_0603_1608Metric, {
-  translate: pt(2.994, 1.986), rotate: 0,
+  translate: pt(2.994, 1.985), rotate: 0,
   id: 'TR8'
 })
 // reg_3v3.fb.div.bottom_res
 const TR9 = board.add(R_0603_1608Metric, {
-  translate: pt(2.553, 2.116), rotate: 0,
+  translate: pt(2.553, 2.115), rotate: 0,
   id: 'TR9'
 })
 // reg_3v3.hf_in_cap.cap
 const TC8 = board.add(C_0603_1608Metric, {
-  translate: pt(2.709, 2.116), rotate: 0,
+  translate: pt(2.709, 2.115), rotate: 0,
   id: 'TC8'
 })
 // reg_3v3.boot_cap.cap
 const TC9 = board.add(C_0603_1608Metric, {
-  translate: pt(2.865, 2.116), rotate: 0,
+  translate: pt(2.865, 2.115), rotate: 0,
   id: 'TC9'
 })
 // reg_3v3.power_path.inductor
@@ -187,72 +187,72 @@ const TL2 = board.add(L_Sunlord_SWPA4030S, {
 })
 // reg_3v3.power_path.in_cap.cap
 const TC10 = board.add(C_1206_3216Metric, {
-  translate: pt(2.585, 2.003), rotate: 0,
+  translate: pt(2.585, 2.002), rotate: 0,
   id: 'TC10'
 })
 // reg_3v3.power_path.out_cap.cap
 const TC11 = board.add(C_1206_3216Metric, {
-  translate: pt(2.806, 2.003), rotate: 0,
+  translate: pt(2.806, 2.002), rotate: 0,
   id: 'TC11'
 })
 // reg_3v3.en_res.res
 const TR10 = board.add(R_0603_1608Metric, {
-  translate: pt(2.553, 2.213), rotate: 0,
+  translate: pt(2.553, 2.212), rotate: 0,
   id: 'TR10'
 })
 // tp_3v3.tp
 const TTP4 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.894, 3.141), rotate: 0,
+  translate: pt(2.129, 3.140), rotate: 0,
   id: 'TTP4'
 })
 // prot_3v3.diode
 const TD3 = board.add(D_SOD_123, {
-  translate: pt(0.866, 3.148), rotate: 0,
+  translate: pt(1.101, 3.148), rotate: 0,
   id: 'TD3'
 })
 // reg_3v0.ic
 const TU5 = board.add(SOT_23_5, {
-  translate: pt(2.765, 2.621), rotate: 0,
+  translate: pt(2.898, 2.621), rotate: 0,
   id: 'TU5'
 })
 // reg_3v0.in_cap.cap
 const TC12 = board.add(C_0603_1608Metric, {
-  translate: pt(2.743, 2.756), rotate: 0,
+  translate: pt(2.876, 2.756), rotate: 0,
   id: 'TC12'
 })
 // reg_3v0.out_cap.cap
 const TC13 = board.add(C_0603_1608Metric, {
-  translate: pt(2.898, 2.756), rotate: 0,
+  translate: pt(3.031, 2.756), rotate: 0,
   id: 'TC13'
 })
 // reg_2v8.ic
 const TU6 = board.add(SOT_23_5, {
-  translate: pt(3.156, 2.621), rotate: 0,
+  translate: pt(3.289, 2.621), rotate: 0,
   id: 'TU6'
 })
 // reg_2v8.in_cap.cap
 const TC14 = board.add(C_0603_1608Metric, {
-  translate: pt(3.133, 2.756), rotate: 0,
+  translate: pt(3.266, 2.756), rotate: 0,
   id: 'TC14'
 })
 // reg_2v8.out_cap.cap
 const TC15 = board.add(C_0603_1608Metric, {
-  translate: pt(3.289, 2.756), rotate: 0,
+  translate: pt(3.422, 2.756), rotate: 0,
   id: 'TC15'
 })
 // reg_1v2.ic
 const TU7 = board.add(SOT_23_5, {
-  translate: pt(3.546, 2.621), rotate: 0,
+  translate: pt(3.679, 2.621), rotate: 0,
   id: 'TU7'
 })
 // reg_1v2.in_cap.cap
 const TC16 = board.add(C_0603_1608Metric, {
-  translate: pt(3.524, 2.756), rotate: 0,
+  translate: pt(3.657, 2.756), rotate: 0,
   id: 'TC16'
 })
 // reg_1v2.out_cap.cap
 const TC17 = board.add(C_0603_1608Metric, {
-  translate: pt(3.680, 2.756), rotate: 0,
+  translate: pt(3.813, 2.756), rotate: 0,
   id: 'TC17'
 })
 // mcu.prog.conn
@@ -287,12 +287,12 @@ const TC20 = board.add(C_0603_1608Metric, {
 })
 // ledr.package
 const TD4 = board.add(LED_0603_1608Metric, {
-  translate: pt(4.165, 2.583), rotate: 0,
+  translate: pt(0.058, 3.131), rotate: 0,
   id: 'TD4'
 })
 // ledr.res
 const TR12 = board.add(R_0603_1608Metric, {
-  translate: pt(4.165, 2.680), rotate: 0,
+  translate: pt(0.058, 3.228), rotate: 0,
   id: 'TR12'
 })
 // phy.ic
@@ -302,32 +302,32 @@ const TU9 = board.add(LQFP_48_7x7mm_P0_5mm, {
 })
 // phy.l.fb
 const TFB2 = board.add(L_0603_1608Metric, {
-  translate: pt(0.676, 1.942), rotate: 0,
+  translate: pt(0.676, 1.946), rotate: 0,
   id: 'TFB2'
 })
 // phy.crystal.package
 const TX1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(0.528, 1.807), rotate: 0,
+  translate: pt(0.528, 1.809), rotate: 0,
   id: 'TX1'
 })
 // phy.crystal.cap_a
 const TC21 = board.add(C_0603_1608Metric, {
-  translate: pt(0.832, 1.942), rotate: 0,
+  translate: pt(0.832, 1.946), rotate: 0,
   id: 'TC21'
 })
 // phy.crystal.cap_b
 const TC22 = board.add(C_0603_1608Metric, {
-  translate: pt(0.988, 1.942), rotate: 0,
+  translate: pt(0.988, 1.946), rotate: 0,
   id: 'TC22'
 })
 // phy.exres1.res
 const TR13 = board.add(R_0603_1608Metric, {
-  translate: pt(0.503, 2.059), rotate: 0,
+  translate: pt(0.503, 2.063), rotate: 0,
   id: 'TR13'
 })
 // phy.c1v20.cap
 const TC23 = board.add(C_0603_1608Metric, {
-  translate: pt(0.659, 2.059), rotate: 0,
+  translate: pt(0.659, 2.063), rotate: 0,
   id: 'TC23'
 })
 // phy.tocap.cap
@@ -337,7 +337,7 @@ const TC24 = board.add(C_0805_2012Metric, {
 })
 // phy.vdd_cap0.cap
 const TC25 = board.add(C_0603_1608Metric, {
-  translate: pt(0.815, 2.059), rotate: 0,
+  translate: pt(0.815, 2.063), rotate: 0,
   id: 'TC25'
 })
 // phy.vdd_cap1.cap
@@ -347,7 +347,7 @@ const TC26 = board.add(C_0805_2012Metric, {
 })
 // phy.avdd_caps[0].cap
 const TC27 = board.add(C_0603_1608Metric, {
-  translate: pt(0.971, 2.059), rotate: 0,
+  translate: pt(0.971, 2.063), rotate: 0,
   id: 'TC27'
 })
 // phy.avdd_caps[1].cap
@@ -377,7 +377,7 @@ const TC32 = board.add(C_0603_1608Metric, {
 })
 // phy.avdd_caps[6].cap
 const TC33 = board.add(C_0805_2012Metric, {
-  translate: pt(0.512, 1.952), rotate: 0,
+  translate: pt(0.512, 1.956), rotate: 0,
   id: 'TC33'
 })
 // phy.txp_damp
@@ -447,72 +447,72 @@ const TC37 = board.add(C_0603_1608Metric, {
 })
 // i2c_pull.scl_res.res
 const TR23 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 3.132), rotate: 0,
+  translate: pt(0.293, 3.131), rotate: 0,
   id: 'TR23'
 })
 // i2c_pull.sda_res.res
 const TR24 = board.add(R_0603_1608Metric, {
-  translate: pt(0.058, 3.229), rotate: 0,
+  translate: pt(0.293, 3.228), rotate: 0,
   id: 'TR24'
 })
 // i2c_tp.tp_scl.tp
 const TTP5 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.922, 2.592), rotate: 0,
+  translate: pt(4.055, 2.592), rotate: 0,
   id: 'TTP5'
 })
 // i2c_tp.tp_sda.tp
 const TTP6 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(3.922, 2.706), rotate: 0,
+  translate: pt(4.055, 2.706), rotate: 0,
   id: 'TTP6'
 })
 // dist.ic
 const TU10 = board.add(ST_VL53L5x, {
-  translate: pt(1.928, 2.768), rotate: 0,
+  translate: pt(1.752, 2.624), rotate: 0,
   id: 'TU10'
 })
 // dist.avdd_cap.cap
 const TC38 = board.add(C_0805_2012Metric, {
-  translate: pt(1.683, 2.593), rotate: 0,
+  translate: pt(1.994, 2.593), rotate: 0,
   id: 'TC38'
 })
 // dist.iovdd_cap.cap
 const TC39 = board.add(C_0603_1608Metric, {
-  translate: pt(1.847, 2.583), rotate: 0,
+  translate: pt(1.674, 2.761), rotate: 0,
   id: 'TC39'
 })
 // dist.lpn_pull.res
 const TR25 = board.add(R_0603_1608Metric, {
-  translate: pt(1.674, 2.700), rotate: 0,
+  translate: pt(1.830, 2.761), rotate: 0,
   id: 'TR25'
 })
 // dist.rsvd6_pull.res
 const TR26 = board.add(R_0603_1608Metric, {
-  translate: pt(1.830, 2.700), rotate: 0,
+  translate: pt(1.986, 2.761), rotate: 0,
   id: 'TR26'
 })
 // dist.i2c_rst_pull.res
 const TR27 = board.add(R_0603_1608Metric, {
-  translate: pt(1.674, 2.796), rotate: 0,
+  translate: pt(1.674, 2.858), rotate: 0,
   id: 'TR27'
 })
 // dist.int_pull.res
 const TR28 = board.add(R_0603_1608Metric, {
-  translate: pt(1.830, 2.796), rotate: 0,
+  translate: pt(1.830, 2.858), rotate: 0,
   id: 'TR28'
 })
 // pd.ic
 const TU11 = board.add(WQFN_14_1EP_2_5x2_5mm_P0_5mm_EP1_45x1_45mm, {
-  translate: pt(2.119, 2.627), rotate: 0,
+  translate: pt(2.252, 2.627), rotate: 0,
   id: 'TU11'
 })
 // pd.vdd_cap[0].cap
 const TC40 = board.add(C_0603_1608Metric, {
-  translate: pt(2.104, 2.768), rotate: 0,
+  translate: pt(2.237, 2.768), rotate: 0,
   id: 'TC40'
 })
 // pd.vdd_cap[1].cap
 const TC41 = board.add(C_0603_1608Metric, {
-  translate: pt(2.260, 2.768), rotate: 0,
+  translate: pt(2.393, 2.768), rotate: 0,
   id: 'TC41'
 })
 // ioe.ic
@@ -537,12 +537,12 @@ const TC43 = board.add(C_0603_1608Metric, {
 })
 // poe_sense.div.top_res
 const TR29 = board.add(R_0603_1608Metric, {
-  translate: pt(0.293, 3.132), rotate: 0,
+  translate: pt(0.528, 3.131), rotate: 0,
   id: 'TR29'
 })
 // poe_sense.div.bottom_res
 const TR30 = board.add(R_0603_1608Metric, {
-  translate: pt(0.293, 3.229), rotate: 0,
+  translate: pt(0.528, 3.228), rotate: 0,
   id: 'TR30'
 })
 // cam.device.conn.conn
@@ -552,17 +552,17 @@ const TJ5 = board.add(TE_2_1734839_4_1x24_1MP_P0_5mm_Horizontal, {
 })
 // cam.dovdd_cap.cap
 const TC44 = board.add(C_0603_1608Metric, {
-  translate: pt(0.830, 2.884), rotate: 0,
+  translate: pt(0.830, 2.885), rotate: 0,
   id: 'TC44'
 })
 // cam.reset_cap.cap
 const TC45 = board.add(C_0603_1608Metric, {
-  translate: pt(0.986, 2.884), rotate: 0,
+  translate: pt(0.986, 2.885), rotate: 0,
   id: 'TC45'
 })
 // cam.pclk_cap.cap
 const TC46 = board.add(C_0603_1608Metric, {
-  translate: pt(1.142, 2.884), rotate: 0,
+  translate: pt(1.142, 2.885), rotate: 0,
   id: 'TC46'
 })
 // flir.ic
@@ -572,22 +572,22 @@ const TU13 = board.add(Molex_1050281001, {
 })
 // flir.vddc_cap.cap
 const TC47 = board.add(C_0603_1608Metric, {
-  translate: pt(1.732, 1.942), rotate: 0,
+  translate: pt(1.732, 1.946), rotate: 0,
   id: 'TC47'
 })
 // flir.vddio_cap.cap
 const TC48 = board.add(C_0603_1608Metric, {
-  translate: pt(1.732, 2.039), rotate: 0,
+  translate: pt(1.732, 2.043), rotate: 0,
   id: 'TC48'
 })
 // flir.vdd_cap.cap
 const TC49 = board.add(C_0603_1608Metric, {
-  translate: pt(1.732, 2.136), rotate: 0,
+  translate: pt(1.732, 2.140), rotate: 0,
   id: 'TC49'
 })
 // flir.mclk.device
 const TX2 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(1.757, 1.807), rotate: 0,
+  translate: pt(1.757, 1.809), rotate: 0,
   id: 'TX2'
 })
 // flir.mclk.cap.cap
@@ -597,7 +597,7 @@ const TC50 = board.add(C_0603_1608Metric, {
 })
 
 board.setNetlist([
-  {name: "gnd", pads: [["TJ1", "A1"], ["TJ1", "A12"], ["TJ1", "B1"], ["TJ1", "B12"], ["TJ1", "S1"], ["TU1", "3"], ["TC1", "2"], ["TU2", "5"], ["TU2", "8"], ["TTP1", "1"], ["TU3", "1"], ["TU3", "9"], ["TR6", "2"], ["TC3", "2"], ["TR7", "1"], ["TC5", "2"], ["TC6", "2"], ["TC7", "2"], ["TD2", "2"], ["TU4", "1"], ["TR9", "2"], ["TC8", "2"], ["TC10", "2"], ["TC11", "2"], ["TD3", "2"], ["TU5", "2"], ["TC12", "2"], ["TC13", "2"], ["TU6", "2"], ["TC14", "2"], ["TC15", "2"], ["TU7", "2"], ["TC16", "2"], ["TC17", "2"], ["TJ3", "5"], ["TU8", "1"], ["TU8", "40"], ["TU8", "41"], ["TC18", "2"], ["TC19", "2"], ["TC20", "2"], ["TR12", "2"], ["TU9", "14"], ["TU9", "16"], ["TU9", "19"], ["TU9", "23"], ["TU9", "29"], ["TU9", "3"], ["TU9", "48"], ["TU9", "9"], ["TX1", "2"], ["TX1", "4"], ["TC21", "2"], ["TC22", "2"], ["TR13", "1"], ["TC23", "2"], ["TC24", "2"], ["TC25", "2"], ["TC26", "2"], ["TC27", "2"], ["TC28", "2"], ["TC29", "2"], ["TC30", "2"], ["TC31", "2"], ["TC32", "2"], ["TC33", "2"], ["TC34", "2"], ["TC37", "2"], ["TU10", "A2"], ["TU10", "A6"], ["TU10", "A7"], ["TU10", "B4"], ["TU10", "C1"], ["TU10", "C6"], ["TU10", "C7"], ["TC38", "2"], ["TC39", "2"], ["TR27", "1"], ["TU11", "15"], ["TU11", "8"], ["TU11", "9"], ["TC40", "2"], ["TC41", "2"], ["TU12", "7"], ["TJ4", "5"], ["TC42", "2"], ["TC43", "2"], ["TR30", "2"], ["TJ5", "15"], ["TJ5", "2"], ["TJ5", "8"], ["TC44", "2"], ["TC45", "2"], ["TC46", "2"], ["TU13", "1"], ["TU13", "10"], ["TU13", "15"], ["TU13", "18"], ["TU13", "20"], ["TU13", "25"], ["TU13", "27"], ["TU13", "30"], ["TU13", "33"], ["TU13", "6"], ["TU13", "8"], ["TU13", "9"], ["TC47", "2"], ["TC48", "2"], ["TC49", "2"], ["TX2", "2"], ["TC50", "2"]]},
+  {name: "gnd", pads: [["TJ1", "A1"], ["TJ1", "A12"], ["TJ1", "B1"], ["TJ1", "B12"], ["TJ1", "SH"], ["TU1", "3"], ["TC1", "2"], ["TU2", "5"], ["TU2", "8"], ["TTP1", "1"], ["TU3", "1"], ["TU3", "9"], ["TR6", "2"], ["TC3", "2"], ["TR7", "1"], ["TC5", "2"], ["TC6", "2"], ["TC7", "2"], ["TD2", "2"], ["TU4", "1"], ["TR9", "2"], ["TC8", "2"], ["TC10", "2"], ["TC11", "2"], ["TD3", "2"], ["TU5", "2"], ["TC12", "2"], ["TC13", "2"], ["TU6", "2"], ["TC14", "2"], ["TC15", "2"], ["TU7", "2"], ["TC16", "2"], ["TC17", "2"], ["TJ3", "5"], ["TU8", "1"], ["TU8", "40"], ["TU8", "41"], ["TC18", "2"], ["TC19", "2"], ["TC20", "2"], ["TR12", "2"], ["TU9", "14"], ["TU9", "16"], ["TU9", "19"], ["TU9", "23"], ["TU9", "29"], ["TU9", "3"], ["TU9", "48"], ["TU9", "9"], ["TX1", "2"], ["TX1", "4"], ["TC21", "2"], ["TC22", "2"], ["TR13", "1"], ["TC23", "2"], ["TC24", "2"], ["TC25", "2"], ["TC26", "2"], ["TC27", "2"], ["TC28", "2"], ["TC29", "2"], ["TC30", "2"], ["TC31", "2"], ["TC32", "2"], ["TC33", "2"], ["TC34", "2"], ["TC37", "2"], ["TU10", "A2"], ["TU10", "A6"], ["TU10", "A7"], ["TU10", "B4"], ["TU10", "C1"], ["TU10", "C6"], ["TU10", "C7"], ["TC38", "2"], ["TC39", "2"], ["TR27", "1"], ["TU11", "15"], ["TU11", "8"], ["TU11", "9"], ["TC40", "2"], ["TC41", "2"], ["TU12", "7"], ["TJ4", "5"], ["TC42", "2"], ["TC43", "2"], ["TR30", "2"], ["TJ5", "15"], ["TJ5", "2"], ["TJ5", "8"], ["TC44", "2"], ["TC45", "2"], ["TC46", "2"], ["TU13", "1"], ["TU13", "10"], ["TU13", "15"], ["TU13", "18"], ["TU13", "20"], ["TU13", "25"], ["TU13", "27"], ["TU13", "30"], ["TU13", "33"], ["TU13", "6"], ["TU13", "8"], ["TU13", "9"], ["TC47", "2"], ["TC48", "2"], ["TC49", "2"], ["TX2", "2"], ["TC50", "2"]]},
   {name: "pwr", pads: [["TFB1", "2"], ["TTP3", "1"], ["TU4", "3"], ["TC8", "1"], ["TC10", "1"], ["TR10", "1"], ["TR29", "1"]]},
   {name: "v3v3", pads: [["TJ2", "11"], ["TJ2", "13"], ["TR8", "1"], ["TL2", "2"], ["TC11", "1"], ["TTP4", "1"], ["TD3", "1"], ["TU5", "1"], ["TU5", "3"], ["TC12", "1"], ["TU6", "1"], ["TU6", "3"], ["TC14", "1"], ["TU7", "1"], ["TU7", "3"], ["TC16", "1"], ["TJ3", "1"], ["TU8", "2"], ["TC18", "1"], ["TC19", "1"], ["TR11", "1"], ["TU9", "28"], ["TU9", "43"], ["TU9", "44"], ["TU9", "45"], ["TFB2", "1"], ["TC25", "1"], ["TC26", "1"], ["TR23", "1"], ["TR24", "1"], ["TU10", "A4"], ["TU10", "B1"], ["TU10", "B7"], ["TC38", "1"], ["TC39", "1"], ["TR25", "1"], ["TR26", "1"], ["TR28", "1"], ["TU11", "3"], ["TU11", "4"], ["TC40", "1"], ["TC41", "1"], ["TU12", "9"], ["TJ4", "1"], ["TC42", "1"]]},
   {name: "v3v0", pads: [["TU5", "5"], ["TC13", "1"], ["TJ5", "11"], ["TC44", "1"], ["TU13", "16"], ["TC48", "1"], ["TX2", "1"], ["TX2", "4"], ["TC50", "1"]]},
@@ -696,7 +696,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(4.341141732283465, 3.375590551181103);
+const limit1 = pt(4.287007874015748, 3.3751968503937015);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

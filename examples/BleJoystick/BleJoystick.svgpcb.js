@@ -2,22 +2,22 @@ const board = new PCB();
 
 // jlc_th.th1
 const JH1 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(1.593, 1.650), rotate: 0,
+  translate: pt(1.595, 1.650), rotate: 0,
   id: 'JH1'
 })
 // jlc_th.th2
 const JH2 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(1.633, 1.650), rotate: 0,
+  translate: pt(1.634, 1.650), rotate: 0,
   id: 'JH2'
 })
 // jlc_th.th3
 const JH3 = board.add(JlcToolingHole_1_152mm, {
-  translate: pt(1.593, 1.690), rotate: 0,
+  translate: pt(1.595, 1.690), rotate: 0,
   id: 'JH3'
 })
 // bat.conn
 const JJ1 = board.add(PinHeader_1x02_P2_00mm_Vertical, {
-  translate: pt(1.109, 1.439), rotate: 0,
+  translate: pt(1.110, 1.439), rotate: 0,
   id: 'JJ1'
 })
 // usb.conn
@@ -42,12 +42,12 @@ const JR2 = board.add(R_0603_1608Metric, {
 })
 // tp_usb.tp
 const JTP1 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(0.908, 1.688), rotate: 0,
+  translate: pt(0.910, 1.688), rotate: 0,
   id: 'JTP1'
 })
 // tp_gnd.tp
 const JTP2 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.159, 1.688), rotate: 0,
+  translate: pt(1.160, 1.688), rotate: 0,
   id: 'JTP2'
 })
 // vbat_sense.ic
@@ -57,7 +57,7 @@ const JU2 = board.add(SOT_23_8, {
 })
 // vbat_sense.Rs.res.res
 const JR3 = board.add(R_1206_3216Metric, {
-  translate: pt(1.115, 0.217), rotate: 0,
+  translate: pt(1.115, 0.218), rotate: 0,
   id: 'JR3'
 })
 // vbat_sense.vs_cap.cap
@@ -67,32 +67,32 @@ const JC1 = board.add(C_0603_1608Metric, {
 })
 // gate.pull_res
 const JR4 = board.add(R_0603_1608Metric, {
-  translate: pt(0.860, 1.038), rotate: 0,
+  translate: pt(0.861, 1.038), rotate: 0,
   id: 'JR4'
 })
 // gate.pwr_fet
 const JQ1 = board.add(SOT_23, {
-  translate: pt(0.546, 0.903), rotate: 0,
+  translate: pt(0.547, 0.903), rotate: 0,
   id: 'JQ1'
 })
 // gate.amp_res
 const JR5 = board.add(R_0603_1608Metric, {
-  translate: pt(0.528, 1.152), rotate: 0,
+  translate: pt(0.529, 1.152), rotate: 0,
   id: 'JR5'
 })
 // gate.amp_fet
 const JQ2 = board.add(SOT_23, {
-  translate: pt(0.736, 0.903), rotate: 0,
+  translate: pt(0.738, 0.903), rotate: 0,
   id: 'JQ2'
 })
 // gate.ctl_diode
 const JD1 = board.add(D_SOD_323, {
-  translate: pt(0.533, 1.047), rotate: 0,
+  translate: pt(0.534, 1.047), rotate: 0,
   id: 'JD1'
 })
 // gate.btn_diode
 const JD2 = board.add(D_SOD_323, {
-  translate: pt(0.699, 1.047), rotate: 0,
+  translate: pt(0.700, 1.047), rotate: 0,
   id: 'JD2'
 })
 // reg_3v3.ic
@@ -112,12 +112,12 @@ const JC3 = board.add(C_0603_1608Metric, {
 })
 // tp_3v3.tp
 const JTP3 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.409, 1.688), rotate: 0,
+  translate: pt(1.411, 1.688), rotate: 0,
   id: 'JTP3'
 })
 // prot_3v3.diode
 const JD3 = board.add(D_SOD_123, {
-  translate: pt(0.631, 1.696), rotate: 0,
+  translate: pt(0.633, 1.696), rotate: 0,
   id: 'JD3'
 })
 // chg.ic
@@ -142,7 +142,7 @@ const JR6 = board.add(R_0603_1608Metric, {
 })
 // chg.prog_sw
 const JQ3 = board.add(SOT_23, {
-  translate: pt(0.276, 0.903), rotate: 0,
+  translate: pt(0.277, 0.903), rotate: 0,
   id: 'JQ3'
 })
 // mcu.ic.device
@@ -177,37 +177,37 @@ const JR8 = board.add(R_0603_1608Metric, {
 })
 // ledr.package
 const JD4 = board.add(LED_0603_1608Metric, {
-  translate: pt(1.930, 1.331), rotate: 0,
+  translate: pt(1.931, 1.331), rotate: 0,
   id: 'JD4'
 })
 // ledr.res
 const JR9 = board.add(R_0603_1608Metric, {
-  translate: pt(1.930, 1.428), rotate: 0,
+  translate: pt(1.931, 1.428), rotate: 0,
   id: 'JR9'
 })
 // bumper_sw.package
 const JSW1 = board.add(SW_SPST_EVQP7C, {
-  translate: pt(1.645, 1.394), rotate: 0,
+  translate: pt(1.646, 1.394), rotate: 0,
   id: 'JSW1'
 })
 // i2c_pull.scl_res.res
 const JR10 = board.add(R_0603_1608Metric, {
-  translate: pt(2.165, 1.330), rotate: 0,
+  translate: pt(2.166, 1.330), rotate: 0,
   id: 'JR10'
 })
 // i2c_pull.sda_res.res
 const JR11 = board.add(R_0603_1608Metric, {
-  translate: pt(2.165, 1.427), rotate: 0,
+  translate: pt(2.166, 1.427), rotate: 0,
   id: 'JR11'
 })
 // tp_i2c.tp_scl.tp
 const JTP4 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.353, 1.339), rotate: 0,
+  translate: pt(1.354, 1.339), rotate: 0,
   id: 'JTP4'
 })
 // tp_i2c.tp_sda.tp
 const JTP5 = board.add(TestPoint_TE_RCT_0805, {
-  translate: pt(1.353, 1.453), rotate: 0,
+  translate: pt(1.354, 1.453), rotate: 0,
   id: 'JTP5'
 })
 // imu.ic
@@ -217,12 +217,12 @@ const JU6 = board.add(Bosch_LGA_14_3x2_5mm_P0_5mm, {
 })
 // imu.vdd_cap.cap
 const JC8 = board.add(C_0603_1608Metric, {
-  translate: pt(0.718, 1.496), rotate: 0,
+  translate: pt(0.719, 1.496), rotate: 0,
   id: 'JC8'
 })
 // imu.vddio_cap.cap
 const JC9 = board.add(C_0603_1608Metric, {
-  translate: pt(0.874, 1.496), rotate: 0,
+  translate: pt(0.875, 1.496), rotate: 0,
   id: 'JC9'
 })
 // mag.ic
@@ -232,7 +232,7 @@ const JU7 = board.add(LGA_16_3x3mm_P0_5mm, {
 })
 // mag.vdd_cap.cap
 const JC10 = board.add(C_0603_1608Metric, {
-  translate: pt(2.299, 1.042), rotate: 0,
+  translate: pt(2.300, 1.042), rotate: 0,
   id: 'JC10'
 })
 // mag.c1.cap
@@ -242,7 +242,7 @@ const JC11 = board.add(C_0805_2012Metric, {
 })
 // stick.conn.ext
 const JJ4 = board.add(Hirose_FH12_8S_0_5SH_1x08_1MP_P0_50mm_Horizontal, {
-  translate: pt(1.235, 1.029), rotate: 0,
+  translate: pt(1.236, 1.029), rotate: 0,
   id: 'JJ4'
 })
 // stick_gate.fet
@@ -252,7 +252,7 @@ const JQ4 = board.add(SOT_23, {
 })
 // trig.ic
 const JU9 = board.add(SOT_23, {
-  translate: pt(0.466, 1.369), rotate: 0,
+  translate: pt(0.467, 1.369), rotate: 0,
   id: 'JU9'
 })
 // trig.cbyp.cap
@@ -262,19 +262,19 @@ const JC12 = board.add(C_0603_1608Metric, {
 })
 // trig_gate.fet
 const JQ5 = board.add(SOT_23, {
-  translate: pt(0.345, 1.717), rotate: 0,
+  translate: pt(0.346, 1.717), rotate: 0,
   id: 'JQ5'
 })
 // btns.conn.ext
 const JJ7 = board.add(Hirose_FH12_8S_0_5SH_1x08_1MP_P0_50mm_Horizontal, {
-  translate: pt(1.751, 1.029), rotate: 0,
+  translate: pt(1.752, 1.029), rotate: 0,
   id: 'JJ7'
 })
 
 board.setNetlist([
   {name: "vbat", pads: [["JJ1", "2"], ["JR4", "1"], ["JQ1", "2"], ["JU4", "3"], ["JC5", "1"]]},
   {name: "vusb", pads: [["JJ2", "A4"], ["JJ2", "A9"], ["JJ2", "B4"], ["JJ2", "B9"], ["JTP1", "1"], ["JU4", "4"], ["JC4", "1"], ["JU5", "22"], ["JC7", "1"]]},
-  {name: "gnd", pads: [["JJ1", "1"], ["JJ2", "A1"], ["JJ2", "A12"], ["JJ2", "B1"], ["JJ2", "B12"], ["JJ2", "S1"], ["JU1", "3"], ["JR1", "1"], ["JR2", "1"], ["JTP2", "1"], ["JU2", "3"], ["JU2", "7"], ["JU2", "8"], ["JC1", "2"], ["JR5", "1"], ["JQ2", "2"], ["JU3", "1"], ["JC2", "2"], ["JC3", "2"], ["JD3", "2"], ["JU4", "2"], ["JC4", "2"], ["JC5", "2"], ["JQ3", "2"], ["JU5", "1"], ["JU5", "25"], ["JU5", "37"], ["JC6", "2"], ["JJ3", "5"], ["JC7", "2"], ["JR9", "2"], ["JSW1", "2"], ["JU6", "1"], ["JU6", "2"], ["JU6", "3"], ["JU6", "6"], ["JU6", "7"], ["JC8", "2"], ["JC9", "2"], ["JU7", "11"], ["JU7", "9"], ["JC10", "2"], ["JC11", "2"], ["JJ4", "1"], ["JJ4", "8"], ["JU9", "3"], ["JC12", "2"], ["JJ7", "1"], ["JJ7", "6"]]},
+  {name: "gnd", pads: [["JJ1", "1"], ["JJ2", "A1"], ["JJ2", "A12"], ["JJ2", "B1"], ["JJ2", "B12"], ["JJ2", "SH"], ["JU1", "3"], ["JR1", "1"], ["JR2", "1"], ["JTP2", "1"], ["JU2", "3"], ["JU2", "7"], ["JU2", "8"], ["JC1", "2"], ["JR5", "1"], ["JQ2", "2"], ["JU3", "1"], ["JC2", "2"], ["JC3", "2"], ["JD3", "2"], ["JU4", "2"], ["JC4", "2"], ["JC5", "2"], ["JQ3", "2"], ["JU5", "1"], ["JU5", "25"], ["JU5", "37"], ["JC6", "2"], ["JJ3", "5"], ["JC7", "2"], ["JR9", "2"], ["JSW1", "2"], ["JU6", "1"], ["JU6", "2"], ["JU6", "3"], ["JU6", "6"], ["JU6", "7"], ["JC8", "2"], ["JC9", "2"], ["JU7", "11"], ["JU7", "9"], ["JC10", "2"], ["JC11", "2"], ["JJ4", "1"], ["JJ4", "8"], ["JU9", "3"], ["JC12", "2"], ["JJ7", "1"], ["JJ7", "6"]]},
   {name: "vbat_gated", pads: [["JU2", "2"], ["JR3", "2"], ["JU3", "3"], ["JC2", "1"], ["JJ7", "7"], ["JJ7", "8"]]},
   {name: "v3v3", pads: [["JU2", "4"], ["JC1", "1"], ["JU3", "2"], ["JC3", "1"], ["JTP3", "1"], ["JD3", "1"], ["JU5", "14"], ["JC6", "1"], ["JJ3", "1"], ["JR10", "1"], ["JR11", "1"], ["JU6", "12"], ["JU6", "5"], ["JU6", "8"], ["JC8", "1"], ["JC9", "1"], ["JU7", "2"], ["JC10", "1"], ["JQ4", "2"], ["JQ5", "2"], ["JJ7", "2"]]},
   {name: "usb.usb.dp", pads: [["JJ2", "A6"], ["JJ2", "B6"], ["JU1", "2"], ["JR7", "1"]]},
@@ -315,7 +315,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(2.4755905511811025, 1.9023622047244095);
+const limit1 = pt(2.4763779527559056, 1.9023622047244095);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

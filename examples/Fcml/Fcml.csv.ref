@@ -33,7 +33,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 32,U12,Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.3x5.3mm,1,,,C2678152,Lattice Semiconductor Corporation,ICE40UP5K-SG48,,,
 33,U13,Package_TO_SOT_SMD:SOT-23-5,1,,,C73478,Texas Instruments,LP5907MFX-1.2/NOPB,180.0,,
 34,"R13,R14",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 10kΩ 0603 Chip Resistor - Surface Mount ROHS,,C25804,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,,,
-35,"U14,U17",Package_SO:SOIC-8_5.23x5.23mm_P1.27mm,2,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
+35,"U14,U17",Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,2,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
 36,"J5,J6",Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD,2,,,C2962219,Generic,PinHeader1.27 Shrouded 2x5,-90.0,,
 37,JP1,Jumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm,1,,,,,,,,
 38,R15,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±200ppm/℃ -55℃~+155℃ 100Ω 0603 Chip Resistor - Surface Mount ROHS,,C22775,UNI-ROYAL(Uniroyal Elec),0603WAF1000T5E,,,

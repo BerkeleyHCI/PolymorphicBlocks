@@ -782,7 +782,7 @@
   (tstamps "1b62047e"))
 (comp (ref "RU9")
   (value "mcu_test.mem.ic")
-  (footprint "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm")
+  (footprint "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm")
   (property (name "Sheetname") (value "mem"))
   (property (name "Sheetfile") (value "edg.parts.logic.SpiMemory_W25q.W25q"))
   (property (name "edg_path") (value "mcu_test.mem.ic"))

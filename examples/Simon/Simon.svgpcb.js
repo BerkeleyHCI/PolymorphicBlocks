@@ -72,7 +72,7 @@ const R6 = board.add(R_0603_1608Metric, {
 })
 // btn[0]
 const J2 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(1.395, 0.937), rotate: 0,
+  translate: pt(1.394, 0.937), rotate: 0,
   id: 'J2'
 })
 // btn_pull[0].res
@@ -82,7 +82,7 @@ const R7 = board.add(R_0603_1608Metric, {
 })
 // btn[1]
 const J3 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(1.576, 0.937), rotate: 0,
+  translate: pt(1.573, 0.937), rotate: 0,
   id: 'J3'
 })
 // btn_pull[1].res
@@ -92,7 +92,7 @@ const R8 = board.add(R_0603_1608Metric, {
 })
 // btn[2]
 const J4 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(1.757, 0.937), rotate: 0,
+  translate: pt(1.752, 0.937), rotate: 0,
   id: 'J4'
 })
 // btn_pull[2].res
@@ -102,7 +102,7 @@ const R9 = board.add(R_0603_1608Metric, {
 })
 // btn[3]
 const J5 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(1.939, 0.937), rotate: 0,
+  translate: pt(1.930, 0.937), rotate: 0,
   id: 'J5'
 })
 // btn_pull[3].res
@@ -112,37 +112,37 @@ const R10 = board.add(R_0603_1608Metric, {
 })
 // pwr.ic
 const U3 = board.add(SOT_23_5, {
-  translate: pt(2.130, 0.634), rotate: 0,
+  translate: pt(2.120, 0.634), rotate: 0,
   id: 'U3'
 })
 // pwr.fb.div.top_res
 const R11 = board.add(R_0603_1608Metric, {
-  translate: pt(2.284, 0.769), rotate: 0,
+  translate: pt(2.275, 0.769), rotate: 0,
   id: 'R11'
 })
 // pwr.fb.div.bottom_res
 const R12 = board.add(R_0603_1608Metric, {
-  translate: pt(2.107, 0.875), rotate: 0,
+  translate: pt(2.098, 0.875), rotate: 0,
   id: 'R12'
 })
 // pwr.power_path.inductor
 const L1 = board.add(L_0805_2012Metric, {
-  translate: pt(2.118, 0.774), rotate: 0,
+  translate: pt(2.108, 0.774), rotate: 0,
   id: 'L1'
 })
 // pwr.power_path.in_cap.cap
 const C4 = board.add(C_0603_1608Metric, {
-  translate: pt(2.263, 0.875), rotate: 0,
+  translate: pt(2.254, 0.875), rotate: 0,
   id: 'C4'
 })
 // pwr.power_path.out_cap.cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(2.419, 0.875), rotate: 0,
+  translate: pt(2.409, 0.875), rotate: 0,
   id: 'C5'
 })
 // pwr.rect
 const D2 = board.add(D_SOD_323, {
-  translate: pt(2.313, 0.604), rotate: 0,
+  translate: pt(2.304, 0.604), rotate: 0,
   id: 'D2'
 })
 // btn_drv[0].pre
@@ -152,7 +152,7 @@ const Q1 = board.add(SOT_23, {
 })
 // btn_drv[0].pull
 const R13 = board.add(R_0603_1608Metric, {
-  translate: pt(1.018, 0.344), rotate: 0,
+  translate: pt(1.019, 0.344), rotate: 0,
   id: 'R13'
 })
 // btn_drv[0].drv
@@ -167,7 +167,7 @@ const Q3 = board.add(SOT_23, {
 })
 // btn_drv[1].pull
 const R14 = board.add(R_0603_1608Metric, {
-  translate: pt(1.573, 0.344), rotate: 0,
+  translate: pt(1.574, 0.344), rotate: 0,
   id: 'R14'
 })
 // btn_drv[1].drv
@@ -177,12 +177,12 @@ const Q4 = board.add(TO_252_2, {
 })
 // btn_drv[2].pre
 const Q5 = board.add(SOT_23, {
-  translate: pt(1.955, 0.382), rotate: 0,
+  translate: pt(1.956, 0.382), rotate: 0,
   id: 'Q5'
 })
 // btn_drv[2].pull
 const R15 = board.add(R_0603_1608Metric, {
-  translate: pt(2.128, 0.344), rotate: 0,
+  translate: pt(2.129, 0.344), rotate: 0,
   id: 'R15'
 })
 // btn_drv[2].drv
@@ -197,7 +197,7 @@ const Q7 = board.add(SOT_23, {
 })
 // btn_drv[3].pull
 const R16 = board.add(R_0603_1608Metric, {
-  translate: pt(1.018, 0.911), rotate: 0,
+  translate: pt(1.019, 0.911), rotate: 0,
   id: 'R16'
 })
 // btn_drv[3].drv

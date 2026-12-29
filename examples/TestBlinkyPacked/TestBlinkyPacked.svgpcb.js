@@ -62,32 +62,32 @@ const U2 = board.add(ESP32_WROOM_32, {
 })
 // mcu.vcc_cap0.cap
 const C5 = board.add(C_1206_3216Metric, {
-  translate: pt(2.020, 0.789), rotate: 0,
+  translate: pt(2.198, 0.309), rotate: 0,
   id: 'C5'
 })
 // mcu.vcc_cap1.cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(2.208, 0.773), rotate: 0,
+  translate: pt(1.987, 0.507), rotate: 0,
   id: 'C6'
 })
 // mcu.prog.conn
 const J2 = board.add(PinHeader_1x04_P2_54mm_Vertical, {
-  translate: pt(2.000, 0.370), rotate: 0,
+  translate: pt(1.999, 0.370), rotate: 0,
   id: 'J2'
 })
 // mcu.boot.package
 const SW1 = board.add(SW_SPST_SKQG_WithoutStem, {
-  translate: pt(2.096, 0.593), rotate: 0,
+  translate: pt(2.275, 0.112), rotate: 0,
   id: 'SW1'
 })
 // mcu.en_pull.rc.r
 const R5 = board.add(R_0603_1608Metric, {
-  translate: pt(2.364, 0.773), rotate: 0,
+  translate: pt(2.143, 0.507), rotate: 0,
   id: 'R5'
 })
 // mcu.en_pull.rc.c
 const C7 = board.add(C_0603_1608Metric, {
-  translate: pt(1.987, 0.903), rotate: 0,
+  translate: pt(2.299, 0.507), rotate: 0,
   id: 'C7'
 })
 // sw.package
@@ -123,7 +123,7 @@ const RN1 = board.add(R_Array_Concave_4x0603, {
 
 board.setNetlist([
   {name: "usb.pwr", pads: [["J1", "A4"], ["J1", "A9"], ["J1", "B4"], ["J1", "B9"], ["U1", "3"], ["U1", "5"], ["C1", "1"], ["C3", "1"]]},
-  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "S1"], ["R1", "1"], ["R2", "1"], ["U1", "1"], ["R4", "2"], ["C1", "2"], ["C3", "2"], ["C4", "2"], ["U2", "1"], ["U2", "15"], ["U2", "38"], ["U2", "39"], ["C5", "2"], ["C6", "2"], ["J2", "4"], ["SW1", "2"], ["C7", "2"], ["SW2", "2"], ["RN1", "5"], ["RN1", "6"], ["RN1", "7"], ["RN1", "8"]]},
+  {name: "usb.gnd", pads: [["J1", "A1"], ["J1", "A12"], ["J1", "B1"], ["J1", "B12"], ["J1", "SH"], ["R1", "1"], ["R2", "1"], ["U1", "1"], ["R4", "2"], ["C1", "2"], ["C3", "2"], ["C4", "2"], ["U2", "1"], ["U2", "15"], ["U2", "38"], ["U2", "39"], ["C5", "2"], ["C6", "2"], ["J2", "4"], ["SW1", "2"], ["C7", "2"], ["SW2", "2"], ["RN1", "5"], ["RN1", "6"], ["RN1", "7"], ["RN1", "8"]]},
   {name: "usb.usb.dp", pads: [["J1", "A6"], ["J1", "B6"]]},
   {name: "usb.usb.dm", pads: [["J1", "A7"], ["J1", "B7"]]},
   {name: "usb.conn.cc.cc1", pads: [["J1", "A5"], ["R1", "2"]]},
@@ -149,7 +149,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(2.5401574803149614, 2.308661417322835);
+const limit1 = pt(2.5606299212598422, 2.308661417322835);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

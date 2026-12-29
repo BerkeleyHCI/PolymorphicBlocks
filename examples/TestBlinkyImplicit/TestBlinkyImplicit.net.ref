@@ -591,7 +591,7 @@
   (node (ref J1) (pin A12))
   (node (ref J1) (pin B1))
   (node (ref J1) (pin B12))
-  (node (ref J1) (pin S1))
+  (node (ref J1) (pin SH))
   (node (ref U1) (pin 3))
   (node (ref R1) (pin 1))
   (node (ref R2) (pin 1))

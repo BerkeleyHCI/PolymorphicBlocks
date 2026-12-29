@@ -2,7 +2,7 @@ const board = new PCB();
 
 // pwr_conn
 const J1 = board.add(Molex_DuraClik_vert_3pin, {
-  translate: pt(3.758, 2.356), rotate: 0,
+  translate: pt(3.758, 2.357), rotate: 0,
   id: 'J1'
 })
 // usb_conn.conn
@@ -12,7 +12,7 @@ const J2 = board.add(USB_C_Receptacle_XKB_U262_16XN_4BVC11, {
 })
 // usb_conn.esd
 const U1 = board.add(SOT_23, {
-  translate: pt(3.213, 1.770), rotate: 0,
+  translate: pt(3.214, 1.770), rotate: 0,
   id: 'U1'
 })
 // usb_conn.cc_pull.cc1
@@ -132,37 +132,37 @@ const U6 = board.add(LQFP_64_10x10mm_P0_5mm, {
 })
 // mcu.swd_pull.swdio.res
 const R8 = board.add(R_0603_1608Metric, {
-  translate: pt(2.003, 0.202), rotate: 0,
+  translate: pt(2.003, 0.206), rotate: 0,
   id: 'R8'
 })
 // mcu.swd_pull.swclk.res
 const R9 = board.add(R_0603_1608Metric, {
-  translate: pt(1.830, 0.319), rotate: 0,
+  translate: pt(1.830, 0.322), rotate: 0,
   id: 'R9'
 })
 // mcu.pwr_cap[0].cap
 const C9 = board.add(C_0603_1608Metric, {
-  translate: pt(1.986, 0.319), rotate: 0,
+  translate: pt(1.986, 0.322), rotate: 0,
   id: 'C9'
 })
 // mcu.pwr_cap[1].cap
 const C10 = board.add(C_0603_1608Metric, {
-  translate: pt(2.142, 0.319), rotate: 0,
+  translate: pt(2.142, 0.322), rotate: 0,
   id: 'C10'
 })
 // mcu.pwr_cap[2].cap
 const C11 = board.add(C_0603_1608Metric, {
-  translate: pt(1.830, 0.415), rotate: 0,
+  translate: pt(1.830, 0.419), rotate: 0,
   id: 'C11'
 })
 // mcu.pwr_cap[3].cap
 const C12 = board.add(C_0603_1608Metric, {
-  translate: pt(1.986, 0.415), rotate: 0,
+  translate: pt(1.986, 0.419), rotate: 0,
   id: 'C12'
 })
 // mcu.pwr_cap[4].cap
 const C13 = board.add(C_0603_1608Metric, {
-  translate: pt(2.142, 0.415), rotate: 0,
+  translate: pt(2.142, 0.419), rotate: 0,
   id: 'C13'
 })
 // mcu.pwr_cap[5].cap
@@ -197,12 +197,12 @@ const C19 = board.add(C_0603_1608Metric, {
 })
 // mcu.vref_cap[2].cap
 const C20 = board.add(C_0805_2012Metric, {
-  translate: pt(1.839, 0.212), rotate: 0,
+  translate: pt(1.839, 0.216), rotate: 0,
   id: 'C20'
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(1.854, 0.067), rotate: 0,
+  translate: pt(1.854, 0.069), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
@@ -217,17 +217,17 @@ const C22 = board.add(C_0603_1608Metric, {
 })
 // swd.conn
 const J3 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
-  translate: pt(3.576, 1.848), rotate: 0,
+  translate: pt(3.577, 1.848), rotate: 0,
   id: 'J3'
 })
 // can.conn
 const J4 = board.add(Molex_DuraClik_vert_5pin, {
-  translate: pt(0.000, 2.238), rotate: 0,
+  translate: pt(0.000, 2.239), rotate: 0,
   id: 'J4'
 })
 // can.can_fuse.fuse
 const F1 = board.add(R_0603_1608Metric, {
-  translate: pt(0.231, 2.150), rotate: 0,
+  translate: pt(0.231, 2.151), rotate: 0,
   id: 'F1'
 })
 // can.reg.ic
@@ -237,17 +237,17 @@ const U7 = board.add(SOT_23_5, {
 })
 // can.reg.in_cap.cap
 const C23 = board.add(C_0603_1608Metric, {
-  translate: pt(0.387, 2.150), rotate: 0,
+  translate: pt(0.387, 2.151), rotate: 0,
   id: 'C23'
 })
 // can.reg.out_cap.cap
 const C24 = board.add(C_0805_2012Metric, {
-  translate: pt(0.067, 2.160), rotate: 0,
+  translate: pt(0.067, 2.161), rotate: 0,
   id: 'C24'
 })
 // can.esd
 const U8 = board.add(SOT_23, {
-  translate: pt(0.583, 1.943), rotate: 0,
+  translate: pt(0.584, 1.943), rotate: 0,
   id: 'U8'
 })
 // can.transceiver.ic
@@ -257,12 +257,12 @@ const U9 = board.add(SOP_8_6_62x9_15mm_P2_54mm, {
 })
 // can.transceiver.logic_cap.cap
 const C25 = board.add(C_0603_1608Metric, {
-  translate: pt(0.543, 2.150), rotate: 0,
+  translate: pt(0.543, 2.151), rotate: 0,
   id: 'C25'
 })
 // can.transceiver.can_cap.cap
 const C26 = board.add(C_0603_1608Metric, {
-  translate: pt(0.699, 2.150), rotate: 0,
+  translate: pt(0.699, 2.151), rotate: 0,
   id: 'C26'
 })
 // sd
@@ -272,32 +272,32 @@ const J5 = board.add(SD_Kyocera_145638009511859+, {
 })
 // cd_pull.res
 const R10 = board.add(R_0603_1608Metric, {
-  translate: pt(3.112, 2.385), rotate: 0,
+  translate: pt(3.112, 2.386), rotate: 0,
   id: 'R10'
 })
 // xbee.ic
 const U10 = board.add(XBEE, {
-  translate: pt(1.562, 2.453), rotate: 0,
+  translate: pt(1.562, 2.454), rotate: 0,
   id: 'U10'
 })
 // xbee.vdd_cap_0.cap
 const C27 = board.add(C_0603_1608Metric, {
-  translate: pt(1.465, 2.385), rotate: 0,
+  translate: pt(1.465, 2.386), rotate: 0,
   id: 'C27'
 })
 // xbee.vdd_cap_1.cap
 const C28 = board.add(C_0603_1608Metric, {
-  translate: pt(1.465, 2.482), rotate: 0,
+  translate: pt(1.465, 2.483), rotate: 0,
   id: 'C28'
 })
 // xbee_assoc.package
 const D2 = board.add(LED_0603_1608Metric, {
-  translate: pt(1.230, 2.385), rotate: 0,
+  translate: pt(1.230, 2.386), rotate: 0,
   id: 'D2'
 })
 // xbee_assoc.res
 const R11 = board.add(R_0603_1608Metric, {
-  translate: pt(1.230, 2.482), rotate: 0,
+  translate: pt(1.230, 2.483), rotate: 0,
   id: 'R11'
 })
 // rtc.ic
@@ -382,7 +382,7 @@ const L2 = board.add(L_1210_3225Metric, {
 })
 // eink.boost.sense
 const R13 = board.add(R_0603_1608Metric, {
-  translate: pt(2.658, 1.452), rotate: 0,
+  translate: pt(2.657, 1.452), rotate: 0,
   id: 'R13'
 })
 // eink.boost.in_cap.cap
@@ -402,7 +402,7 @@ const D4 = board.add(D_SOD_323, {
 })
 // eink.boost.boot_gnd_diode
 const D5 = board.add(D_SOD_323, {
-  translate: pt(2.856, 1.344), rotate: 0,
+  translate: pt(2.855, 1.344), rotate: 0,
   id: 'D5'
 })
 // eink.boost.boot_cap
@@ -427,17 +427,17 @@ const R14 = board.add(R_0603_1608Metric, {
 })
 // ext
 const U12 = board.add(PinHeader_1x06_P2_54mm_Vertical, {
-  translate: pt(3.476, 1.410), rotate: 0,
+  translate: pt(3.475, 1.409), rotate: 0,
   id: 'U12'
 })
 // rgb1.package
 const D6 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(0.041, 2.411), rotate: 0,
+  translate: pt(0.041, 2.412), rotate: 0,
   id: 'D6'
 })
 // rgb1.red_res
 const R15 = board.add(R_0603_1608Metric, {
-  translate: pt(0.180, 2.385), rotate: 0,
+  translate: pt(0.180, 2.386), rotate: 0,
   id: 'R15'
 })
 // rgb1.green_res
@@ -452,12 +452,12 @@ const R17 = board.add(R_0603_1608Metric, {
 })
 // rgb2.package
 const D7 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(0.432, 2.411), rotate: 0,
+  translate: pt(0.432, 2.412), rotate: 0,
   id: 'D7'
 })
 // rgb2.red_res
 const R18 = board.add(R_0603_1608Metric, {
-  translate: pt(0.571, 2.385), rotate: 0,
+  translate: pt(0.571, 2.386), rotate: 0,
   id: 'R18'
 })
 // rgb2.green_res
@@ -472,12 +472,12 @@ const R20 = board.add(R_0603_1608Metric, {
 })
 // rgb3.package
 const D8 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(0.822, 2.411), rotate: 0,
+  translate: pt(0.822, 2.412), rotate: 0,
   id: 'D8'
 })
 // rgb3.red_res
 const R21 = board.add(R_0603_1608Metric, {
-  translate: pt(0.961, 2.385), rotate: 0,
+  translate: pt(0.961, 2.386), rotate: 0,
   id: 'R21'
 })
 // rgb3.green_res
@@ -492,57 +492,57 @@ const R23 = board.add(R_0603_1608Metric, {
 })
 // sw1.package
 const SW1 = board.add(SW_Push_SPST_NO_Alps_SKRK, {
-  translate: pt(2.493, 2.423), rotate: 0,
+  translate: pt(2.493, 2.424), rotate: 0,
   id: 'SW1'
 })
 // sw1_pull.res
 const R24 = board.add(R_0603_1608Metric, {
-  translate: pt(3.347, 2.385), rotate: 0,
+  translate: pt(3.347, 2.386), rotate: 0,
   id: 'R24'
 })
 // sw2.package
 const SW2 = board.add(SW_Push_SPST_NO_Alps_SKRK, {
-  translate: pt(2.827, 2.423), rotate: 0,
+  translate: pt(2.827, 2.424), rotate: 0,
   id: 'SW2'
 })
 // sw2_pull.res
 const R25 = board.add(R_0603_1608Metric, {
-  translate: pt(3.581, 2.385), rotate: 0,
+  translate: pt(3.581, 2.386), rotate: 0,
   id: 'R25'
 })
 // v12sense.div.top_res
 const R26 = board.add(R_0603_1608Metric, {
-  translate: pt(1.739, 2.385), rotate: 0,
+  translate: pt(1.739, 2.386), rotate: 0,
   id: 'R26'
 })
 // v12sense.div.bottom_res
 const R27 = board.add(R_0603_1608Metric, {
-  translate: pt(1.739, 2.482), rotate: 0,
+  translate: pt(1.739, 2.483), rotate: 0,
   id: 'R27'
 })
 // v5sense.div.top_res
 const R28 = board.add(R_0603_1608Metric, {
-  translate: pt(1.973, 2.385), rotate: 0,
+  translate: pt(1.973, 2.386), rotate: 0,
   id: 'R28'
 })
 // v5sense.div.bottom_res
 const R29 = board.add(R_0603_1608Metric, {
-  translate: pt(1.973, 2.482), rotate: 0,
+  translate: pt(1.973, 2.483), rotate: 0,
   id: 'R29'
 })
 // vscsense.div.top_res
 const R30 = board.add(R_0603_1608Metric, {
-  translate: pt(2.208, 2.385), rotate: 0,
+  translate: pt(2.208, 2.386), rotate: 0,
   id: 'R30'
 })
 // vscsense.div.bottom_res
 const R31 = board.add(R_0603_1608Metric, {
-  translate: pt(2.208, 2.482), rotate: 0,
+  translate: pt(2.208, 2.483), rotate: 0,
   id: 'R31'
 })
 
 board.setNetlist([
-  {name: "gnd", pads: [["J1", "1"], ["J1", "3"], ["J2", "A1"], ["J2", "A12"], ["J2", "B1"], ["J2", "B12"], ["J2", "S1"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "2"], ["U3", "1"], ["R4", "2"], ["C1", "2"], ["C3", "2"], ["C4", "2"], ["R7", "2"], ["U4", "2"], ["C5", "2"], ["C6", "2"], ["U5", "1"], ["C7", "2"], ["C8", "2"], ["U6", "14"], ["U6", "21"], ["U6", "26"], ["U6", "27"], ["U6", "55"], ["U6", "56"], ["R9", "1"], ["C9", "2"], ["C10", "2"], ["C11", "2"], ["C12", "2"], ["C13", "2"], ["C14", "2"], ["C15", "2"], ["C16", "2"], ["C17", "2"], ["C18", "2"], ["C19", "2"], ["C20", "2"], ["X1", "2"], ["X1", "4"], ["C21", "2"], ["C22", "2"], ["J3", "3"], ["J3", "5"], ["J3", "9"], ["U9", "4"], ["C25", "2"], ["J5", "3"], ["J5", "6"], ["J5", "SH"], ["U10", "10"], ["U10", "14"], ["C27", "2"], ["C28", "2"], ["R11", "2"], ["U11", "5"], ["U11", "8"], ["C29", "2"], ["C30", "2"], ["C31", "2"], ["C32", "2"], ["J6", "17"], ["J6", "8"], ["C33", "2"], ["C34", "2"], ["C35", "2"], ["C36", "2"], ["C37", "2"], ["C38", "2"], ["C39", "2"], ["R13", "2"], ["C40", "2"], ["D5", "1"], ["C42", "2"], ["C43", "2"], ["R14", "1"], ["U12", "3"], ["SW1", "2"], ["SW2", "2"], ["R27", "2"], ["R29", "2"], ["R31", "2"]]},
+  {name: "gnd", pads: [["J1", "1"], ["J1", "3"], ["J2", "A1"], ["J2", "A12"], ["J2", "B1"], ["J2", "B12"], ["J2", "SH"], ["U1", "3"], ["R1", "1"], ["R2", "1"], ["U2", "2"], ["U3", "1"], ["R4", "2"], ["C1", "2"], ["C3", "2"], ["C4", "2"], ["R7", "2"], ["U4", "2"], ["C5", "2"], ["C6", "2"], ["U5", "1"], ["C7", "2"], ["C8", "2"], ["U6", "14"], ["U6", "21"], ["U6", "26"], ["U6", "27"], ["U6", "55"], ["U6", "56"], ["R9", "1"], ["C9", "2"], ["C10", "2"], ["C11", "2"], ["C12", "2"], ["C13", "2"], ["C14", "2"], ["C15", "2"], ["C16", "2"], ["C17", "2"], ["C18", "2"], ["C19", "2"], ["C20", "2"], ["X1", "2"], ["X1", "4"], ["C21", "2"], ["C22", "2"], ["J3", "3"], ["J3", "5"], ["J3", "9"], ["U9", "4"], ["C25", "2"], ["J5", "3"], ["J5", "6"], ["J5", "SH"], ["U10", "10"], ["U10", "14"], ["C27", "2"], ["C28", "2"], ["R11", "2"], ["U11", "5"], ["U11", "8"], ["C29", "2"], ["C30", "2"], ["C31", "2"], ["C32", "2"], ["J6", "17"], ["J6", "8"], ["C33", "2"], ["C34", "2"], ["C35", "2"], ["C36", "2"], ["C37", "2"], ["C38", "2"], ["C39", "2"], ["R13", "2"], ["C40", "2"], ["D5", "1"], ["C42", "2"], ["C43", "2"], ["R14", "1"], ["U12", "3"], ["SW1", "2"], ["SW2", "2"], ["R27", "2"], ["R29", "2"], ["R31", "2"]]},
   {name: "vin", pads: [["J1", "2"], ["U3", "3"], ["U3", "5"], ["C1", "1"], ["C3", "1"], ["R26", "1"]]},
   {name: "v5", pads: [["J2", "A4"], ["J2", "A9"], ["J2", "B4"], ["J2", "B9"], ["R3", "1"], ["L1", "2"], ["C4", "1"], ["R5", "1"], ["D1", "1"], ["R6", "1"], ["U4", "5"], ["U4", "6"], ["C5", "1"], ["U5", "3"], ["C7", "1"], ["R28", "1"]]},
   {name: "v3v3", pads: [["U5", "2"], ["C8", "1"], ["U6", "13"], ["U6", "18"], ["U6", "20"], ["U6", "22"], ["U6", "37"], ["U6", "41"], ["U6", "52"], ["U6", "57"], ["R8", "1"], ["C9", "1"], ["C10", "1"], ["C11", "1"], ["C12", "1"], ["C13", "1"], ["C14", "1"], ["C15", "1"], ["C16", "1"], ["C17", "1"], ["C18", "1"], ["C19", "1"], ["C20", "1"], ["J3", "1"], ["U9", "1"], ["C25", "1"], ["J5", "4"], ["R10", "1"], ["U10", "1"], ["C27", "1"], ["C28", "1"], ["R12", "1"], ["J6", "15"], ["J6", "16"], ["C33", "1"], ["L2", "1"], ["C40", "1"], ["U12", "2"], ["D6", "2"], ["D7", "2"], ["D8", "2"], ["R24", "1"], ["R25", "1"]]},
@@ -640,7 +640,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(3.863779527559055, 2.6814960629921263);
+const limit1 = pt(3.863779527559055, 2.68228346456693);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

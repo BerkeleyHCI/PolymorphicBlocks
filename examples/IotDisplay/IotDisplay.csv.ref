@@ -44,7 +44,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 43,TP9,edg:TestPoint_TE_RCT_0805,1,cs,,C5199798,Keystone,5015,,,
 44,TP10,edg:TestPoint_TE_RCT_0805,1,bsy,,C5199798,Keystone,5015,,,
 45,J5,Connector_Card:microSD_HC_Molex_104031-0811,1,,,C585350,Molex,104031-0811,180.0,,
-46,U6,Package_SO:SOIC-8_5.23x5.23mm_P1.27mm,1,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
+46,U6,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,1,,,C97521,Winbond Electronics,W25Q128JVSIQ,-90.0,,
 47,TP11,edg:TestPoint_TE_RCT_0805,1,sd.sck,,C5199798,Keystone,5015,,,
 48,TP12,edg:TestPoint_TE_RCT_0805,1,sd.mosi,,C5199798,Keystone,5015,,,
 49,TP13,edg:TestPoint_TE_RCT_0805,1,sd.miso,,C5199798,Keystone,5015,,,

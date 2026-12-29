@@ -671,7 +671,7 @@
   (node (ref JJ2) (pin A12))
   (node (ref JJ2) (pin B1))
   (node (ref JJ2) (pin B12))
-  (node (ref JJ2) (pin S1))
+  (node (ref JJ2) (pin SH))
   (node (ref JU1) (pin 3))
   (node (ref JR1) (pin 1))
   (node (ref JR2) (pin 1))

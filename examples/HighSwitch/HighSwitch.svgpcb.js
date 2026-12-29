@@ -2,7 +2,7 @@ const board = new PCB();
 
 // pwr_conn
 const J1 = board.add(Molex_DuraClik_vert_3pin, {
-  translate: pt(2.916, 1.764), rotate: 0,
+  translate: pt(2.915, 1.764), rotate: 0,
   id: 'J1'
 })
 // pwr.ic
@@ -47,107 +47,107 @@ const C4 = board.add(C_0805_2012Metric, {
 })
 // mcu.ic
 const U2 = board.add(LQFP_48_7x7mm_P0_5mm, {
-  translate: pt(1.694, 1.085), rotate: 0,
+  translate: pt(1.696, 1.085), rotate: 0,
   id: 'U2'
 })
 // mcu.swd_pull.swdio.res
 const R3 = board.add(R_0603_1608Metric, {
-  translate: pt(2.168, 1.084), rotate: 0,
+  translate: pt(2.169, 1.088), rotate: 0,
   id: 'R3'
 })
 // mcu.swd_pull.swclk.res
 const R4 = board.add(R_0603_1608Metric, {
-  translate: pt(1.994, 1.200), rotate: 0,
+  translate: pt(1.996, 1.204), rotate: 0,
   id: 'R4'
 })
 // mcu.pwr_cap[0].cap
 const C5 = board.add(C_0603_1608Metric, {
-  translate: pt(2.150, 1.200), rotate: 0,
+  translate: pt(2.152, 1.204), rotate: 0,
   id: 'C5'
 })
 // mcu.pwr_cap[1].cap
 const C6 = board.add(C_0603_1608Metric, {
-  translate: pt(2.306, 1.200), rotate: 0,
+  translate: pt(2.308, 1.204), rotate: 0,
   id: 'C6'
 })
 // mcu.pwr_cap[2].cap
 const C7 = board.add(C_0603_1608Metric, {
-  translate: pt(1.550, 1.356), rotate: 0,
+  translate: pt(1.551, 1.356), rotate: 0,
   id: 'C7'
 })
 // mcu.pwr_cap[3].cap
 const C8 = board.add(C_0603_1608Metric, {
-  translate: pt(1.706, 1.356), rotate: 0,
+  translate: pt(1.707, 1.356), rotate: 0,
   id: 'C8'
 })
 // mcu.pwr_cap[4].cap
 const C9 = board.add(C_0603_1608Metric, {
-  translate: pt(1.861, 1.356), rotate: 0,
+  translate: pt(1.863, 1.356), rotate: 0,
   id: 'C9'
 })
 // mcu.pwr_cap[5].cap
 const C10 = board.add(C_0603_1608Metric, {
-  translate: pt(2.017, 1.356), rotate: 0,
+  translate: pt(2.019, 1.356), rotate: 0,
   id: 'C10'
 })
 // mcu.vbat_cap.cap
 const C11 = board.add(C_0603_1608Metric, {
-  translate: pt(2.173, 1.356), rotate: 0,
+  translate: pt(2.175, 1.356), rotate: 0,
   id: 'C11'
 })
 // mcu.pwra_cap[0].cap
 const C12 = board.add(C_0603_1608Metric, {
-  translate: pt(1.550, 1.452), rotate: 0,
+  translate: pt(1.551, 1.452), rotate: 0,
   id: 'C12'
 })
 // mcu.pwra_cap[1].cap
 const C13 = board.add(C_0805_2012Metric, {
-  translate: pt(2.208, 0.920), rotate: 0,
+  translate: pt(2.209, 0.920), rotate: 0,
   id: 'C13'
 })
 // mcu.vref_cap[0].cap
 const C14 = board.add(C_0603_1608Metric, {
-  translate: pt(1.706, 1.452), rotate: 0,
+  translate: pt(1.707, 1.452), rotate: 0,
   id: 'C14'
 })
 // mcu.vref_cap[1].cap
 const C15 = board.add(C_0603_1608Metric, {
-  translate: pt(1.861, 1.452), rotate: 0,
+  translate: pt(1.863, 1.452), rotate: 0,
   id: 'C15'
 })
 // mcu.vref_cap[2].cap
 const C16 = board.add(C_0805_2012Metric, {
-  translate: pt(2.003, 1.094), rotate: 0,
+  translate: pt(2.005, 1.098), rotate: 0,
   id: 'C16'
 })
 // mcu.crystal.package
 const X1 = board.add(Crystal_SMD_3225_4Pin_3_2x2_5mm, {
-  translate: pt(2.019, 0.949), rotate: 0,
+  translate: pt(2.020, 0.951), rotate: 0,
   id: 'X1'
 })
 // mcu.crystal.cap_a
 const C17 = board.add(C_0603_1608Metric, {
-  translate: pt(2.017, 1.452), rotate: 0,
+  translate: pt(2.019, 1.452), rotate: 0,
   id: 'C17'
 })
 // mcu.crystal.cap_b
 const C18 = board.add(C_0603_1608Metric, {
-  translate: pt(2.173, 1.452), rotate: 0,
+  translate: pt(2.175, 1.452), rotate: 0,
   id: 'C18'
 })
 // swd.conn
 const J2 = board.add(PinHeader_2x05_P1_27mm_Vertical_SMD, {
-  translate: pt(1.613, 1.909), rotate: 0,
+  translate: pt(1.612, 1.909), rotate: 0,
   id: 'J2'
 })
 // can.conn
 const J3 = board.add(Molex_DuraClik_vert_5pin, {
-  translate: pt(0.000, 2.299), rotate: 0,
+  translate: pt(0.000, 2.300), rotate: 0,
   id: 'J3'
 })
 // can.can_fuse.fuse
 const F1 = board.add(R_0603_1608Metric, {
-  translate: pt(0.231, 2.211), rotate: 0,
+  translate: pt(0.231, 2.212), rotate: 0,
   id: 'F1'
 })
 // can.reg.ic
@@ -157,17 +157,17 @@ const U3 = board.add(SOT_23_5, {
 })
 // can.reg.in_cap.cap
 const C19 = board.add(C_0603_1608Metric, {
-  translate: pt(0.387, 2.211), rotate: 0,
+  translate: pt(0.387, 2.212), rotate: 0,
   id: 'C19'
 })
 // can.reg.out_cap.cap
 const C20 = board.add(C_0805_2012Metric, {
-  translate: pt(0.067, 2.221), rotate: 0,
+  translate: pt(0.067, 2.222), rotate: 0,
   id: 'C20'
 })
 // can.esd
 const U4 = board.add(SOT_23, {
-  translate: pt(0.583, 2.004), rotate: 0,
+  translate: pt(0.584, 2.004), rotate: 0,
   id: 'U4'
 })
 // can.transceiver.ic
@@ -177,12 +177,12 @@ const U5 = board.add(SOP_8_6_62x9_15mm_P2_54mm, {
 })
 // can.transceiver.logic_cap.cap
 const C21 = board.add(C_0603_1608Metric, {
-  translate: pt(0.543, 2.211), rotate: 0,
+  translate: pt(0.543, 2.212), rotate: 0,
   id: 'C21'
 })
 // can.transceiver.can_cap.cap
 const C22 = board.add(C_0603_1608Metric, {
-  translate: pt(0.699, 2.211), rotate: 0,
+  translate: pt(0.699, 2.212), rotate: 0,
   id: 'C22'
 })
 // vsense.div.top_res
@@ -207,37 +207,37 @@ const R7 = board.add(R_0603_1608Metric, {
 })
 // rgb1.green_res
 const R8 = board.add(R_0603_1608Metric, {
-  translate: pt(1.958, 1.942), rotate: 0,
+  translate: pt(1.957, 1.942), rotate: 0,
   id: 'R8'
 })
 // rgb1.blue_res
 const R9 = board.add(R_0603_1608Metric, {
-  translate: pt(2.114, 1.942), rotate: 0,
+  translate: pt(2.113, 1.942), rotate: 0,
   id: 'R9'
 })
 // rgb2.package
 const D2 = board.add(LED_LiteOn_LTST_C19HE1WT, {
-  translate: pt(2.332, 1.819), rotate: 0,
+  translate: pt(2.331, 1.819), rotate: 0,
   id: 'D2'
 })
 // rgb2.red_res
 const R10 = board.add(R_0603_1608Metric, {
-  translate: pt(2.471, 1.793), rotate: 0,
+  translate: pt(2.470, 1.793), rotate: 0,
   id: 'R10'
 })
 // rgb2.green_res
 const R11 = board.add(R_0603_1608Metric, {
-  translate: pt(2.349, 1.942), rotate: 0,
+  translate: pt(2.348, 1.942), rotate: 0,
   id: 'R11'
 })
 // rgb2.blue_res
 const R12 = board.add(R_0603_1608Metric, {
-  translate: pt(2.505, 1.942), rotate: 0,
+  translate: pt(2.504, 1.942), rotate: 0,
   id: 'R12'
 })
 // light[0].conn
 const J4 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(0.502, 0.630), rotate: 0,
+  translate: pt(0.503, 0.630), rotate: 0,
   id: 'J4'
 })
 // light[0].drv[0].pre
@@ -247,7 +247,7 @@ const Q1 = board.add(SOT_23, {
 })
 // light[0].drv[0].pull
 const R13 = board.add(R_0603_1608Metric, {
-  translate: pt(0.249, 0.659), rotate: 0,
+  translate: pt(0.250, 0.659), rotate: 0,
   id: 'R13'
 })
 // light[0].drv[0].drv
@@ -262,7 +262,7 @@ const Q3 = board.add(SOT_23, {
 })
 // light[0].drv[1].pull
 const R14 = board.add(R_0603_1608Metric, {
-  translate: pt(0.405, 0.659), rotate: 0,
+  translate: pt(0.406, 0.659), rotate: 0,
   id: 'R14'
 })
 // light[0].drv[1].drv
@@ -272,112 +272,112 @@ const Q4 = board.add(TO_252_2, {
 })
 // light[1].conn
 const J5 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(1.248, 0.630), rotate: 0,
+  translate: pt(1.250, 0.630), rotate: 0,
   id: 'J5'
 })
 // light[1].drv[0].pre
 const Q5 = board.add(SOT_23, {
-  translate: pt(1.298, 0.382), rotate: 0,
+  translate: pt(1.299, 0.382), rotate: 0,
   id: 'Q5'
 })
 // light[1].drv[0].pull
 const R15 = board.add(R_0603_1608Metric, {
-  translate: pt(0.994, 0.659), rotate: 0,
+  translate: pt(0.996, 0.659), rotate: 0,
   id: 'R15'
 })
 // light[1].drv[0].drv
 const Q6 = board.add(TO_252_2, {
-  translate: pt(0.997, 0.138), rotate: 0,
+  translate: pt(0.998, 0.138), rotate: 0,
   id: 'Q6'
 })
 // light[1].drv[1].pre
 const Q7 = board.add(SOT_23, {
-  translate: pt(0.821, 0.697), rotate: 0,
+  translate: pt(0.822, 0.697), rotate: 0,
   id: 'Q7'
 })
 // light[1].drv[1].pull
 const R16 = board.add(R_0603_1608Metric, {
-  translate: pt(1.150, 0.659), rotate: 0,
+  translate: pt(1.152, 0.659), rotate: 0,
   id: 'R16'
 })
 // light[1].drv[1].drv
 const Q8 = board.add(TO_252_2, {
-  translate: pt(0.997, 0.453), rotate: 0,
+  translate: pt(0.998, 0.453), rotate: 0,
   id: 'Q8'
 })
 // light[2].conn
 const J6 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(1.994, 0.630), rotate: 0,
+  translate: pt(1.996, 0.630), rotate: 0,
   id: 'J6'
 })
 // light[2].drv[0].pre
 const Q9 = board.add(SOT_23, {
-  translate: pt(2.043, 0.382), rotate: 0,
+  translate: pt(2.045, 0.382), rotate: 0,
   id: 'Q9'
 })
 // light[2].drv[0].pull
 const R17 = board.add(R_0603_1608Metric, {
-  translate: pt(1.740, 0.659), rotate: 0,
+  translate: pt(1.743, 0.659), rotate: 0,
   id: 'R17'
 })
 // light[2].drv[0].drv
 const Q10 = board.add(TO_252_2, {
-  translate: pt(1.743, 0.138), rotate: 0,
+  translate: pt(1.744, 0.138), rotate: 0,
   id: 'Q10'
 })
 // light[2].drv[1].pre
 const Q11 = board.add(SOT_23, {
-  translate: pt(1.567, 0.697), rotate: 0,
+  translate: pt(1.569, 0.697), rotate: 0,
   id: 'Q11'
 })
 // light[2].drv[1].pull
 const R18 = board.add(R_0603_1608Metric, {
-  translate: pt(1.896, 0.659), rotate: 0,
+  translate: pt(1.898, 0.659), rotate: 0,
   id: 'R18'
 })
 // light[2].drv[1].drv
 const Q12 = board.add(TO_252_2, {
-  translate: pt(1.743, 0.453), rotate: 0,
+  translate: pt(1.744, 0.453), rotate: 0,
   id: 'Q12'
 })
 // light[3].conn
 const J7 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(2.739, 0.630), rotate: 0,
+  translate: pt(2.743, 0.630), rotate: 0,
   id: 'J7'
 })
 // light[3].drv[0].pre
 const Q13 = board.add(SOT_23, {
-  translate: pt(2.789, 0.382), rotate: 0,
+  translate: pt(2.792, 0.382), rotate: 0,
   id: 'Q13'
 })
 // light[3].drv[0].pull
 const R19 = board.add(R_0603_1608Metric, {
-  translate: pt(2.486, 0.659), rotate: 0,
+  translate: pt(2.489, 0.659), rotate: 0,
   id: 'R19'
 })
 // light[3].drv[0].drv
 const Q14 = board.add(TO_252_2, {
-  translate: pt(2.489, 0.138), rotate: 0,
+  translate: pt(2.491, 0.138), rotate: 0,
   id: 'Q14'
 })
 // light[3].drv[1].pre
 const Q15 = board.add(SOT_23, {
-  translate: pt(2.313, 0.697), rotate: 0,
+  translate: pt(2.315, 0.697), rotate: 0,
   id: 'Q15'
 })
 // light[3].drv[1].pull
 const R20 = board.add(R_0603_1608Metric, {
-  translate: pt(2.642, 0.659), rotate: 0,
+  translate: pt(2.645, 0.659), rotate: 0,
   id: 'R20'
 })
 // light[3].drv[1].drv
 const Q16 = board.add(TO_252_2, {
-  translate: pt(2.489, 0.453), rotate: 0,
+  translate: pt(2.491, 0.453), rotate: 0,
   id: 'Q16'
 })
 // light[4].conn
 const J8 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(0.502, 1.512), rotate: 0,
+  translate: pt(0.503, 1.512), rotate: 0,
   id: 'J8'
 })
 // light[4].drv[0].pre
@@ -387,7 +387,7 @@ const Q17 = board.add(SOT_23, {
 })
 // light[4].drv[0].pull
 const R21 = board.add(R_0603_1608Metric, {
-  translate: pt(0.249, 1.541), rotate: 0,
+  translate: pt(0.250, 1.541), rotate: 0,
   id: 'R21'
 })
 // light[4].drv[0].drv
@@ -402,7 +402,7 @@ const Q19 = board.add(SOT_23, {
 })
 // light[4].drv[1].pull
 const R22 = board.add(R_0603_1608Metric, {
-  translate: pt(0.405, 1.541), rotate: 0,
+  translate: pt(0.406, 1.541), rotate: 0,
   id: 'R22'
 })
 // light[4].drv[1].drv
@@ -412,37 +412,37 @@ const Q20 = board.add(TO_252_2, {
 })
 // light[5].conn
 const J9 = board.add(Molex_DuraClik_vert_4pin, {
-  translate: pt(1.248, 1.512), rotate: 0,
+  translate: pt(1.250, 1.512), rotate: 0,
   id: 'J9'
 })
 // light[5].drv[0].pre
 const Q21 = board.add(SOT_23, {
-  translate: pt(1.298, 1.264), rotate: 0,
+  translate: pt(1.299, 1.264), rotate: 0,
   id: 'Q21'
 })
 // light[5].drv[0].pull
 const R23 = board.add(R_0603_1608Metric, {
-  translate: pt(0.994, 1.541), rotate: 0,
+  translate: pt(0.996, 1.541), rotate: 0,
   id: 'R23'
 })
 // light[5].drv[0].drv
 const Q22 = board.add(TO_252_2, {
-  translate: pt(0.997, 1.020), rotate: 0,
+  translate: pt(0.998, 1.020), rotate: 0,
   id: 'Q22'
 })
 // light[5].drv[1].pre
 const Q23 = board.add(SOT_23, {
-  translate: pt(0.821, 1.579), rotate: 0,
+  translate: pt(0.822, 1.579), rotate: 0,
   id: 'Q23'
 })
 // light[5].drv[1].pull
 const R24 = board.add(R_0603_1608Metric, {
-  translate: pt(1.150, 1.541), rotate: 0,
+  translate: pt(1.152, 1.541), rotate: 0,
   id: 'R24'
 })
 // light[5].drv[1].drv
 const Q24 = board.add(TO_252_2, {
-  translate: pt(0.997, 1.335), rotate: 0,
+  translate: pt(0.998, 1.335), rotate: 0,
   id: 'Q24'
 })
 
@@ -522,7 +522,7 @@ board.setNetlist([
 ])
 
 const limit0 = pt(-0.07874015748031496, -0.07874015748031496);
-const limit1 = pt(2.9826771653543305, 2.4173228346456694);
+const limit1 = pt(2.9858267716535436, 2.4181102362204725);
 const xMin = Math.min(limit0[0], limit1[0]);
 const xMax = Math.max(limit0[0], limit1[0]);
 const yMin = Math.min(limit0[1], limit1[1]);

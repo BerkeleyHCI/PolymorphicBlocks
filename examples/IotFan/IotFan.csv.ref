@@ -10,7 +10,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 9,"FU2,FU3",Package_TO_SOT_SMD:SOT-23-6,2,,,C527684,Texas Instruments,TPS54202H,-90.0,,
 10,FR2,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 11kΩ 0603 Chip Resistor - Surface Mount ROHS,,C25950,UNI-ROYAL(Uniroyal Elec),0603WAF1102T5E,,,
 11,"FR3,FR6",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 1.5kΩ 0603 Chip Resistor - Surface Mount ROHS,,C22843,UNI-ROYAL(Uniroyal Elec),0603WAF1501T5E,,,
-12,FL1,Inductor_SMD:L_Taiyo-Yuden_NR-50xx,1,1.4A 22uH ±20% 126mΩ SMD Power Inductors ROHS,,C223068,Taiyo Yuden,NR5040T220M,,,
+12,FL1,Inductor_SMD:L_Sunlord_SWPA5040S,1,1.5A 22uH ±20% 168mΩ SMD Power Inductors ROHS,,C68434,Sunlord,SWPA5040S220MT,,,
 13,FC4,Capacitor_SMD:C_0805_2012Metric,1,50V 10uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C440198,Murata Electronics,GRM21BR61H106KE43L,,,
 14,"FC5,FC8,FC9",Capacitor_SMD:C_0805_2012Metric,3,X5R 25V ±10% 10uF 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C15850,Samsung Electro-Mechanics,CL21A106KAYNNNE,,,
 15,"FR4,FR7",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 510kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23192,UNI-ROYAL(Uniroyal Elec),0603WAF5103T5E,,,
