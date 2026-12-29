@@ -36,7 +36,7 @@ class Sn74lvc1g74_Device(InternalSubcircuit, FootprintBlock, JlcPart):
         super().contents()
         self.footprint(
             "U",
-            "Package_SO:VSSOP-8_2.4x2.1mm_P0.5mm",
+            "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
             {
                 "1": self.clk,
                 "2": self.d,

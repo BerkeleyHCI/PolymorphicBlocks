@@ -128,7 +128,6 @@ class CapacitorStandardFootprint(StandardFootprint[Capacitor]):
             "Capacitor_SMD:C_1206_3216Metric",
             "Capacitor_SMD:C_1210_3225Metric",
             "Capacitor_SMD:C_1812_4532Metric",
-            "Capacitor_SMD:C_2512_6332Metric",
             "Capacitor_SMD:CP_Elec_3x5.3",
             "Capacitor_SMD:CP_Elec_3x5.4",
             "Capacitor_SMD:CP_Elec_4x3",
@@ -176,7 +175,7 @@ class CapacitorStandardFootprint(StandardFootprint[Capacitor]):
             "Capacitor_SMD:CP_Elec_10x14.3",
             "Capacitor_SMD:CP_Elec_16x17.5",
             "Capacitor_SMD:CP_Elec_16x22",
-            "Capacitor_SMD:CP_Elec_18x7.5",
+            "Capacitor_SMD:CP_Elec_18x17.5",
             "Capacitor_SMD:CP_Elec_18x22",
         ): lambda block: {
             "1": block.pos,
