@@ -28,7 +28,7 @@ class Molex_105057_Device(InternalSubcircuit, FootprintBlock):
                 "4": self.gnd,
                 "2": self.usb.dm,
                 "3": self.usb.dp,
-                "5": self.shield,  # shield
+                "SH": self.shield,
             },
             mfr="Molex",
             part="105057",
@@ -96,7 +96,7 @@ class UsbCReceptacle_Device(InternalSubcircuit, FootprintBlock, JlcPart):
                 # 'B8': sbu2
                 "A5": self.cc.cc1,
                 "B5": self.cc.cc2,
-                "S1": self.shield,
+                "SH": self.shield,
             },
             part="USB-C Receptacle",
             pnp_rot=0,
@@ -175,7 +175,7 @@ class Molex_105017_0001_Device(InternalSubcircuit, FootprintBlock):
                 "2": self.usb.dm,
                 "3": self.usb.dp,
                 # '4': TODO: ID pin
-                "6": self.shield,
+                "SH": self.shield,
             },
             mfr="Molex",
             part="105017-0001",
