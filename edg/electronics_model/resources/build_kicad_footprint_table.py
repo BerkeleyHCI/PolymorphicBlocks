@@ -147,7 +147,7 @@ if __name__ == "__main__":
                     continue
                 fp_filename = file.split(".kicad_mod")[0]
 
-                with open(os.path.join(kicad_dir, subdir, file)) as f:
+                with open(os.path.join(kicad_dir, subdir, file), encoding="utf-8") as f:
                     fp_data = f.read()
                 fp_area = calculate_area(fp_data)
                 fp_bbox = calculate_bbox(fp_data)
