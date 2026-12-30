@@ -18,6 +18,7 @@ class TvsDiode(BaseDiode):
     Clamping voltage is the voltage the diode clamps to (technically at some specified current).
     Clamping voltage specified as 0 to +V requires a unidirectional diode, while -V to V may generate either.
     Typically, this is specified low enough to protect components during a transient.
+
     Current is the operating clamping current range. This should always be a positive range.
 
     This app note lists capacitances for common data buses:

@@ -157,7 +157,24 @@ class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, T
             },
         ),
         (
-            re.compile(r"\S+W \S+μA (\S+A) (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
+            re.compile(r"\S+W \S+[nμ]A (\S+A) (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
+            lambda match: {
+                TableTvsDiode.WORKING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(3), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(3), "V"))
+                ),
+                TableTvsDiode.CLAMPING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(2), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(2), "V"))
+                ),
+                TableTvsDiode.CURRENT_RATING: Range.zero_to_upper(PartParserUtil.parse_value(match.group(1), "A")),
+                TableTvsDiode.CAPACITANCE: Range.all(),  # worst case assumption when unlisted
+            },
+        ),
+        (
+            re.compile(r"\S+W (\S+A) \S+[nμ]A (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
             lambda match: {
                 TableTvsDiode.WORKING_VOLTAGE: (
                     Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(3), "V"))
