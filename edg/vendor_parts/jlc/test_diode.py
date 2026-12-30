@@ -23,6 +23,13 @@ class JlcTvsTestCase(unittest.TestCase):
         self.assertEqual(elt[TableTvsDiode.CURRENT_RATING], Range(0, 23.1))
         self.assertEqual(elt[TableTvsDiode.CAPACITANCE], Range.all())
 
+        # bidirectional, third format
+        elt = table.filter(lambda row: row[JlcTableBase.PART_NUMBER_COL] == "SMBJ6.8CA").first()
+        self.assertEqual(elt[TableTvsDiode.WORKING_VOLTAGE], Range(-5.8, 5.8))
+        self.assertEqual(elt[TableTvsDiode.CLAMPING_VOLTAGE], Range(-10.5, 10.5))
+        self.assertEqual(elt[TableTvsDiode.CURRENT_RATING], Range(0, 58.1))
+        self.assertEqual(elt[TableTvsDiode.CAPACITANCE], Range.all())
+
         # unidirectional, first format
         elt = table.filter(lambda row: row[JlcTableBase.PART_NUMBER_COL] == "SMAJ45A").first()
         self.assertEqual(elt[TableTvsDiode.WORKING_VOLTAGE], Range(0, 45))
