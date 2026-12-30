@@ -22,7 +22,3 @@ from .Jacdac import JacdacDataPort, JacdacPassivePort
 from .Jacdac import JacdacEdgeConnector, JacdacDataInterface, Rclamp0521p, JacdacRclamp0521p
 from .Jacdac import JacdacMountingData1, JacdacMountingGnd2, JacdacMountingGnd4, JacdacMountingPwr3
 from .Jacdac import JacdacDeviceTop
-
-# compatibility shims
-from typing_extensions import deprecated as __deprecated  # not to be exported
-from ..abstract_parts import DeprecatedBlock

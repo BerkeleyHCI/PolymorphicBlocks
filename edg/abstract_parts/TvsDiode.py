@@ -19,7 +19,8 @@ class TvsDiode(BaseDiode):
     Clamping voltage specified as 0 to +V requires a unidirectional diode, while -V to V may generate either.
     Typically, this is specified low enough to protect components during a transient.
 
-    Current is the operating clamping current range. This should always be a positive range.
+    Current is the operating clamping current range and is checked against the maximum current rating.
+    This should always be a positive range.
 
     This app note lists capacitances for common data buses:
     https://fscdn.rohm.com/en/products/databook/applinote/discrete/diodes/selection_method_and_usage_of_tvs_diodes_an-e.pdf
