@@ -5,7 +5,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 4,"R1,R2",Resistor_SMD:R_0603_1608Metric,2,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 5.1kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23186,UNI-ROYAL(Uniroyal Elec),0603WAF5101T5E,,,
 5,J2,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1,,,,JST,B2B-PH-K,,,
 6,TP1,edg:TestPoint_TE_RCT_0805,1,gnd,,C5199798,Keystone,5015,,,
-7,F1,Resistor_SMD:R_1206_3216Metric,1,6V 2A 100A 4A 1206 Resettable Fuses ROHS,,C89656,BOURNS,MF-NSMF200-2,,,
+7,F1,Resistor_SMD:R_1206_3216Metric,1,6V 2.5A 100A 5A 1206 Resettable Fuses ROHS,,C20803,RUILON(Shenzhen Ruilongyuan Elec),SMD1206P250TF,,,
 8,"R3,R4,R5,R8,R16,R17,R18",Resistor_SMD:R_0603_1608Metric,7,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 10kΩ 0603 Chip Resistor - Surface Mount ROHS,,C25804,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,,,
 9,Q1,Package_TO_SOT_SMD:SOT-23,1,"20V 3.1A 860mW 112mΩ@4.5V,2.8A 1V@250μA P Channel SOT-23(SOT-23-3) MOSFETs ROHS",,C10487,Vishay Intertech,SI2301CDS-T1-GE3,,,
 10,Q2,Package_TO_SOT_SMD:SOT-23,1,"60V 115mA 200mW 7.5Ω@10V,500mA 2.5V@250μA N Channel SOT-23(SOT-23-3) MOSFETs ROHS",,C8545,Changjiang Electronics Tech (CJ),2N7002,,,
