@@ -54,7 +54,7 @@ class JacdacKeyswitch(JacdacDeviceTop, JlcBoardTop):
                 (["reg_3v3"], Xc6209),  # up to 10V input, more robust in case of transients
             ],
             class_refinements=[
-                (TvsDiode, Rclamp0521p),
+                (TvsDiode, JacdacRclamp0521p),
                 (Switch, KailhSocket),
                 (SwdCortexTargetHeader, SwdCortexTargetTagConnect),
                 (TagConnect, TagConnectNonLegged),

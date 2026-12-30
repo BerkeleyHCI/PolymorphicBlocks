@@ -72,7 +72,7 @@ class TableTvsDiode(PartsTableSelector, TvsDiode):
         super()._row_generate(row)
         self.assign(self.actual_working_voltage, row[self.WORKING_VOLTAGE])
         self.assign(self.actual_clamping_voltage, row[self.CLAMPING_VOLTAGE])
-        self.assign(self.actual_breakdown_voltage, RangeExpr.ALL)
+        self.assign(self.actual_breakdown_voltage, row[self.WORKING_VOLTAGE])  # deprecated, uses a stricter limit
         self.assign(self.actual_current_rating, row[self.CURRENT_RATING])
         self.assign(self.actual_capacitance, row[self.CAPACITANCE])
 

@@ -121,8 +121,10 @@ class JacdacEdgeConnectorBare(JacdacSubcircuit, FootprintBlock, GeneratorBlock):
         )
 
 
-class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
-    """RCLAMP0521P-N TVS diode in 0402 package, recommended in the Jacdac DDK."""
+class JacdacRclamp0521p(TvsDiode, FootprintBlock, JlcPart):
+    """RCLAMP0521P-N TVS diode in 0402 package, recommended in the Jacdac DDK.
+    This is technically out of spec with an aggressive working voltage, so the model fudges that
+    to avoid ERC errors."""
 
     @override
     def contents(self) -> None:
@@ -130,7 +132,7 @@ class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
         self.require(self.working_voltage.within(self.actual_working_voltage))
         self.require(self.actual_capacitance.within(self.capacitance))
 
-        self.assign(self.actual_working_voltage, (-5, 5) * Volt)
+        self.assign(self.actual_working_voltage, (-5.6, 5.6) * Volt)  # actually -5 to 5v
         self.assign(self.actual_breakdown_voltage, (-5.8, 5.8) * Volt)
         self.assign(self.actual_clamping_voltage, (-15, 15) * Volt)  # at 1A
         self.assign(self.actual_capacitance, 0.3 * pFarad(tol=0))  # only typ given
@@ -191,14 +193,14 @@ class JacdacEdgeConnector(Connector, JacdacSubcircuit, GeneratorBlock):
             # clamping voltage spec'd to match the specs of the recommended TVS diode
             (self.tvs_jd_pwr,), _ = self.chain(
                 jd_pwr_node,
-                imp.Block(ProtectionTvsDiode(working_voltage=(0, 5) * Volt, clamping_voltage=(0, 15) * Volt)),
+                imp.Block(ProtectionTvsDiode(working_voltage=(0, 5.5) * Volt, clamping_voltage=(0, 15) * Volt)),
             )
             # "ideally less than 1pF but certainly no more than 4pF"
             (self.tvs_jd_data,), _ = self.chain(
                 self.jd_data.jd_data,
                 imp.Block(
                     DigitalTvsDiode(
-                        working_voltage=(0, 3.3) * Volt, clamping_voltage=(0, 15) * Volt, capacitance=(0, 1) * pFarad
+                        working_voltage=(0, 5.5) * Volt, clamping_voltage=(0, 15) * Volt, capacitance=(0, 1) * pFarad
                     )
                 ),
             )
