@@ -1,7 +1,10 @@
+from typing import Any
 from typing_extensions import override
 
 from ..electronics_interfaces import *
 from .Diode import BaseDiode
+from .PartsTable import PartsTableColumn, PartsTableRow
+from .PartsTablePart import PartsTableSelector
 
 
 @abstract_block
@@ -43,8 +46,40 @@ class TvsDiode(BaseDiode):
         self.actual_capacitance = self.Parameter(RangeExpr())
 
 
+@non_library
+class TableTvsDiode(PartsTableSelector, TvsDiode):
+    WORKING_VOLTAGE = PartsTableColumn(Range)
+    CLAMPING_VOLTAGE = PartsTableColumn(Range)
+    CURRENT_RATING = PartsTableColumn(Range)
+    CAPACITANCE = PartsTableColumn(Range)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.generator_param(self.working_voltage, self.clamping_voltage, self.current, self.capacitance)
+
+    @override
+    def _row_filter(self, row: PartsTableRow) -> bool:
+        return (
+            self.get(self.working_voltage).fuzzy_in(row[self.WORKING_VOLTAGE])
+            and row[self.CLAMPING_VOLTAGE].fuzzy_in(self.get(self.clamping_voltage))
+            and self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
+            and self.get(self.capacitance).fuzzy_in(row[self.CAPACITANCE])
+            and super()._row_filter(row)
+        )
+
+    @override
+    def _row_generate(self, row: PartsTableRow) -> None:
+        super()._row_generate(row)
+        self.assign(self.actual_working_voltage, row[self.WORKING_VOLTAGE])
+        self.assign(self.actual_clamping_voltage, row[self.CLAMPING_VOLTAGE])
+        self.assign(self.actual_breakdown_voltage, RangeExpr.ALL)
+        self.assign(self.actual_current_rating, row[self.CURRENT_RATING])
+        self.assign(self.actual_capacitance, row[self.CAPACITANCE])
+
+
 class ProtectionTvsDiode(Protection):
-    """TVS diode across a power rail"""
+    """TVS diode across a power rail.
+    See TvsDiode for parameter descriptions."""
 
     def __init__(
         self,
@@ -81,7 +116,8 @@ class ProtectionTvsDiode(Protection):
 
 
 class DigitalTvsDiode(Protection):
-    """TVS diode protecting a signal line"""
+    """TVS diode protecting a signal line.
+    See TvsDiode for parameter descriptions."""
 
     def __init__(
         self,

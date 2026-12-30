@@ -63,7 +63,7 @@ from .Resettable import Resettable
 
 from .Diode import BaseDiode, Diode, DiodeStandardFootprint, TableDiode
 from .ZenerDiode import ZenerDiode, TableZenerDiode, ProtectionZenerDiode, AnalogClampZenerDiode
-from .TvsDiode import TvsDiode, ProtectionTvsDiode, DigitalTvsDiode
+from .TvsDiode import TvsDiode, TableTvsDiode, ProtectionTvsDiode, DigitalTvsDiode
 from .Led import Led, LedStandardFootprint, TableLed, RgbLedCommonAnode, LedColor, LedColorLike
 from .Led import (
     IndicatorLed,
