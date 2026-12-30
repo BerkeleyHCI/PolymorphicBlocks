@@ -137,7 +137,7 @@ class JlcZenerDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode,
         return cls._jlc_table().map_new_columns(parse_row)
 
 
-class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, TableZenerDiode):
+class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, TableTvsDiode):
     DESCRIPTION_PARSERS: List[DescriptionParser] = [
         (
             re.compile(r"(\S+A) (\S+V) \S+V (\S+V) (Bi-Directional|Unidirectional)? .* TVS .*"),

@@ -12,7 +12,7 @@ class TvsDiode(BaseDiode):
     """Base class for TVS diodes with TVS specific parameters
     Cathode should be connected to the signal, and anode to ground.
 
-    Working voltage is the voltage within which non-negligible conduction occurs.
+    Working voltage is the voltage within which negligible conduction occurs.
     Working voltage specified as -V to +V requires a bidirectional diode, while 0 to +V may generate either.
     Typically, this is set beyond the normal operating range of the line.
     Clamping voltage is the voltage the diode clamps to (technically at some specified current).
@@ -63,7 +63,7 @@ class TableTvsDiode(PartsTableSelector, TvsDiode):
             self.get(self.working_voltage).fuzzy_in(row[self.WORKING_VOLTAGE])
             and row[self.CLAMPING_VOLTAGE].fuzzy_in(self.get(self.clamping_voltage))
             and self.get(self.current).fuzzy_in(row[self.CURRENT_RATING])
-            and self.get(self.capacitance).fuzzy_in(row[self.CAPACITANCE])
+            and row[self.CAPACITANCE].fuzzy_in(self.get(self.capacitance))
             and super()._row_filter(row)
         )
 
@@ -110,7 +110,7 @@ class ProtectionTvsDiode(Protection):
         self.connect(self.pwr.net, self.diode.cathode)
         self.connect(self.gnd.net, self.diode.anode)
         self.require(
-            self.pwr.link().voltage.within(self.working_voltage), "working voltage should be within line voltage"
+            self.pwr.link().voltage.within(self.working_voltage), "line voltage should be within working voltage"
         )
         self.assign(self.pwr.voltage_limits, self.diode.actual_working_voltage)
 
@@ -151,6 +151,6 @@ class DigitalTvsDiode(Protection):
         self.connect(self.io.net, self.diode.cathode)
         self.connect(self.gnd.net, self.diode.anode)
         self.require(
-            self.io.link().voltage.within(self.working_voltage), "working voltage should be within signal voltage"
+            self.io.link().voltage.within(self.working_voltage), "signal voltage should be within working voltage"
         )
         self.assign(self.io.voltage_limits, self.diode.actual_working_voltage)

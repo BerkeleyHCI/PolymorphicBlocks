@@ -134,6 +134,7 @@ class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
         self.assign(self.actual_breakdown_voltage, (-5.8, 5.8) * Volt)
         self.assign(self.actual_clamping_voltage, (-15, 15) * Volt)  # at 1A
         self.assign(self.actual_capacitance, 0.3 * pFarad(tol=0))  # only typ given
+        self.assign(self.actual_current_rating, (0, 4) * Amp)  # only typ given
 
         self.footprint(
             "D",

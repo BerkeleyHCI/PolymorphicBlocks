@@ -134,7 +134,7 @@ class TableFuse(PartsTableSelector, Fuse):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            self.get(self.hold_current).fuzzy_in(row[self.HOLD_CURRENT])
+            row[self.HOLD_CURRENT].fuzzy_in(self.get(self.hold_current))
             and row[self.TRIP_CURRENT].fuzzy_in(self.get(self.trip_current))
             and self.get(self.voltage).fuzzy_in(row[self.VOLTAGE_RATING])
             and super()._row_filter(row)
