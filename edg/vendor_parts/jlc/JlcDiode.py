@@ -137,4 +137,61 @@ class JlcZenerDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode,
         return cls._jlc_table().map_new_columns(parse_row)
 
 
-lambda: JlcDiode(), JlcZenerDiode  # ensure class is instantiable (non-abstract)
+class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, TableZenerDiode):
+    DESCRIPTION_PARSERS: List[DescriptionParser] = [
+        (
+            re.compile(r"(\S+A) (\S+V) \S+V (\S+V) (Bi-Directional|Unidirectional)? .* TVS .*"),
+            lambda match: {
+                TableTvsDiode.WORKING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(3), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(3), "V"))
+                ),
+                TableTvsDiode.CLAMPING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(2), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(2), "V"))
+                ),
+                TableTvsDiode.CURRENT_RATING: Range.zero_to_upper(PartParserUtil.parse_value(match.group(1), "A")),
+            },
+        ),
+        (
+            re.compile(r"\S+W \S+A (\S+A) (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
+            lambda match: {
+                TableTvsDiode.WORKING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(3), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(3), "V"))
+                ),
+                TableTvsDiode.CLAMPING_VOLTAGE: (
+                    Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(2), "V"))
+                    if match.group(4) == "Bi-Directional"
+                    else Range.zero_to_upper(PartParserUtil.parse_value(match.group(2), "V"))
+                ),
+                TableTvsDiode.CURRENT_RATING: Range.zero_to_upper(PartParserUtil.parse_value(match.group(1), "A")),
+            },
+        ),
+    ]
+
+    @classmethod
+    @override
+    def _make_table(cls) -> PartsTable:
+        def parse_row(row: PartsTableRow) -> Optional[Dict[PartsTableColumn, Any]]:
+            if row["Second Category"] != "TVS":
+                return None
+            footprint = cls.PACKAGE_FOOTPRINT_MAP.get(row[cls._PACKAGE_HEADER])
+            if footprint is None:
+                return None
+
+            new_cols = cls.parse_full_description(row[cls.DESCRIPTION_COL], cls.DESCRIPTION_PARSERS)
+            if new_cols is None:
+                return None
+
+            new_cols[cls.KICAD_FOOTPRINT] = footprint
+            new_cols.update(cls._parse_jlcpcb_common(row))
+            return new_cols
+
+        return cls._jlc_table().map_new_columns(parse_row)
+
+
+lambda: JlcDiode(), JlcZenerDiode(), JlcTvsDiode()  # ensure class is instantiable (non-abstract)
