@@ -187,13 +187,19 @@ class JacdacEdgeConnector(Connector, JacdacSubcircuit, GeneratorBlock):
             self.connect(self.jd_data.jd_data, self.conn.jd_data)
 
             (self.status_led,), _ = self.chain(self.jd_status, imp.Block(IndicatorLed(Led.Orange)))
+            # clamping voltage spec'd to match the specs of the recommended TVS diode
             (self.tvs_jd_pwr,), _ = self.chain(
-                jd_pwr_node, imp.Block(ProtectionTvsDiode(working_voltage=(0, 5) * Volt))
+                jd_pwr_node,
+                imp.Block(ProtectionTvsDiode(working_voltage=(0, 5) * Volt, clamping_voltage=(0, 15) * Volt)),
             )
             # "ideally less than 1pF but certainly no more than 4pF"
             (self.tvs_jd_data,), _ = self.chain(
                 self.jd_data.jd_data,
-                imp.Block(DigitalTvsDiode(working_voltage=(0, 3.3) * Volt, capacitance=(0, 1) * pFarad)),
+                imp.Block(
+                    DigitalTvsDiode(
+                        working_voltage=(0, 3.3) * Volt, clamping_voltage=(0, 15) * Volt, capacitance=(0, 1) * pFarad
+                    )
+                ),
             )
 
 
