@@ -156,7 +156,7 @@ class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, T
             },
         ),
         (
-            re.compile(r"\S+W \S+A (\S+A) (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
+            re.compile(r"\S+W \S+μA (\S+A) (\S+V) \S+V (\S+V) \S+V (Bi-Directional|Unidirectional)? .* TVS .*"),
             lambda match: {
                 TableTvsDiode.WORKING_VOLTAGE: (
                     Range.from_abs_tolerance(0, PartParserUtil.parse_value(match.group(3), "V"))
