@@ -27,6 +27,7 @@ class BaseBoardTop(DesignTop):
                 (RotaryEncoder, Ec11j15WithSwitch),
                 (Diode, JlcDiode),  # TODO: replace with non-distributor parts list
                 (ZenerDiode, JlcZenerDiode),  # TODO: replace with non-distributor parts list
+                (TvsDiode, JlcTvsDiode),  # TODO: replace with non-distributor parts list
                 (Bjt, JlcBjt),  # TODO: replace with non-distributor parts list
                 (Fet, JlcFet),  # TODO: replace with non-distributor parts list
                 (SwitchFet, JlcSwitchFet),  # TODO: replace with non-distributor parts list
@@ -96,6 +97,7 @@ class JlcTopRefinements(BaseBoardTop):
                 (Switch, JlcSwitch),
                 (Led, JlcLed),
                 (ZenerDiode, JlcZenerDiode),
+                (TvsDiode, JlcTvsDiode),
                 (Diode, JlcDiode),
                 (Bjt, JlcBjt),
                 (Fet, JlcFet),

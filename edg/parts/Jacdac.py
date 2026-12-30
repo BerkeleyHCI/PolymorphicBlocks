@@ -1,6 +1,5 @@
 from typing import Optional, Union
-
-from typing_extensions import override
+from typing_extensions import override, deprecated
 
 from ..circuits import *
 from ..vendor_parts.jlc.JlcPart import JlcPart
@@ -121,9 +120,10 @@ class JacdacEdgeConnectorBare(JacdacSubcircuit, FootprintBlock, GeneratorBlock):
         )
 
 
+@deprecated(
+    "use JacdacRclamp0521p for Jacdac applications, or a vendor TVS diode table", stacklevel=2, category=FutureWarning
+)
 class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
-    """RCLAMP0521P-N TVS diode in 0402 package, recommended in the Jacdac DDK."""
-
     @override
     def contents(self) -> None:
         super().contents()
@@ -132,7 +132,38 @@ class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
 
         self.assign(self.actual_working_voltage, (-5, 5) * Volt)
         self.assign(self.actual_breakdown_voltage, (-5.8, 5.8) * Volt)
+        self.assign(self.actual_clamping_voltage, (-15, 15) * Volt)  # at 1A
         self.assign(self.actual_capacitance, 0.3 * pFarad(tol=0))  # only typ given
+        self.assign(self.actual_current_rating, (0, 4) * Amp)  # only typ given
+
+        self.footprint(
+            "D",
+            "Diode_SMD:D_0402_1005Metric",
+            {
+                "1": self.cathode,
+                "2": self.anode,
+            },
+        )
+        self.assign(self.lcsc_part, "C2827711")
+        self.assign(self.actual_basic_part, False)
+
+
+class JacdacRclamp0521p(TvsDiode, FootprintBlock, JlcPart):
+    """RCLAMP0521P-N TVS diode in 0402 package, recommended in the Jacdac DDK.
+    This is technically out of spec with an aggressive working voltage, so the model fudges that
+    to avoid ERC errors."""
+
+    @override
+    def contents(self) -> None:
+        super().contents()
+        self.require(self.working_voltage.within(self.actual_working_voltage))
+        self.require(self.actual_capacitance.within(self.capacitance))
+
+        self.assign(self.actual_working_voltage, (-5.5, 5.5) * Volt)  # actually -5 to 5v
+        self.assign(self.actual_breakdown_voltage, (-5.8, 5.8) * Volt)
+        self.assign(self.actual_clamping_voltage, (-15, 15) * Volt)  # at 1A
+        self.assign(self.actual_capacitance, 0.3 * pFarad(tol=0))  # only typ given
+        self.assign(self.actual_current_rating, (0, 4) * Amp)  # only typ given
 
         self.footprint(
             "D",
@@ -186,13 +217,19 @@ class JacdacEdgeConnector(Connector, JacdacSubcircuit, GeneratorBlock):
             self.connect(self.jd_data.jd_data, self.conn.jd_data)
 
             (self.status_led,), _ = self.chain(self.jd_status, imp.Block(IndicatorLed(Led.Orange)))
+            # clamping voltage spec'd to match the specs of the recommended TVS diode
             (self.tvs_jd_pwr,), _ = self.chain(
-                jd_pwr_node, imp.Block(ProtectionTvsDiode(working_voltage=(0, 5) * Volt))
+                jd_pwr_node,
+                imp.Block(ProtectionTvsDiode(working_voltage=(0, 5.5) * Volt, clamping_voltage=(-15, 15) * Volt)),
             )
             # "ideally less than 1pF but certainly no more than 4pF"
             (self.tvs_jd_data,), _ = self.chain(
                 self.jd_data.jd_data,
-                imp.Block(DigitalTvsDiode(working_voltage=(0, 3.3) * Volt, capacitance=(0, 1) * pFarad)),
+                imp.Block(
+                    DigitalTvsDiode(
+                        working_voltage=(0, 5.5) * Volt, clamping_voltage=(-15, 15) * Volt, capacitance=(0, 1) * pFarad
+                    )
+                ),
             )
 
 

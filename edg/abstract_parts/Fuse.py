@@ -20,10 +20,10 @@ class Fuse(DiscreteComponent, HasStandardFootprint):
         self.a = self.Port(Passive())
         self.b = self.Port(Passive())
 
-        self.trip_current = self.ArgParameter(trip_current)  # current at which this will trip
-        self.actual_trip_current = self.Parameter(RangeExpr())
         self.hold_current = self.ArgParameter(hold_current)  # current within at which this will NOT trip
         self.actual_hold_current = self.Parameter(RangeExpr())
+        self.trip_current = self.ArgParameter(trip_current)  # current at which this will trip
+        self.actual_trip_current = self.Parameter(RangeExpr())
         self.voltage = self.ArgParameter(voltage)  # operating voltage
         self.actual_voltage_rating = self.Parameter(RangeExpr())
 
@@ -134,8 +134,8 @@ class TableFuse(PartsTableSelector, Fuse):
     @override
     def _row_filter(self, row: PartsTableRow) -> bool:
         return (
-            row[self.TRIP_CURRENT].fuzzy_in(self.get(self.trip_current))
-            and row[self.HOLD_CURRENT].fuzzy_in(self.get(self.hold_current))
+            row[self.HOLD_CURRENT].fuzzy_in(self.get(self.hold_current))
+            and row[self.TRIP_CURRENT].fuzzy_in(self.get(self.trip_current))
             and self.get(self.voltage).fuzzy_in(row[self.VOLTAGE_RATING])
             and super()._row_filter(row)
         )

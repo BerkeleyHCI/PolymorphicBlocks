@@ -115,4 +115,6 @@ class Tps2378(Interface, GeneratorBlock):
             ImplicitConnect(self.ic.vdd, [Power]),
         ) as imp:
             self.vdd_cap = imp.Block(DecouplingCapacitor(0.1 * uFarad(tol=0.1)))
-            self.prot = imp.Block(ProtectionZenerDiode((57, 66) * Volt))  # based on SMAJ58A as recommended in datasheet
+            self.prot = imp.Block(
+                ProtectionTvsDiode((0, 58) * Volt, (0, 94) * Volt)
+            )  # based on SMAJ58A as recommended in datasheet

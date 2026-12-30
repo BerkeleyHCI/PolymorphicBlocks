@@ -1,3 +1,5 @@
+import os.path
+
 KEEP_CATEGORIES = [
     "Chip Resistor - Surface Mount",
     "Current Sense Resistors/Shunt Resistors",
@@ -21,6 +23,7 @@ KEEP_CATEGORIES = [
     "Switching Diode",
     "Zener Diodes",
     "Inductors (SMD)",
+    "TVS",
     "Power Inductors",
     "Through Hole Inductors",
     "Ferrite Beads",
@@ -34,11 +37,12 @@ KEEP_CATEGORIES = [
 
 MIN_STOCK = 100  # arbitrary cutoff to prune rare parts
 
-FILE = "JLCPCB SMT Parts Library(20220419).csv"
+FILE = os.path.join(os.path.dirname(__file__), "JLCPCB SMT Parts Library(20220419).csv")
+OUTPUT_FILE = os.path.join(os.path.dirname(__file__), f"Pruned_{os.path.basename(FILE)}")
 
 if __name__ == "__main__":
     # Not using a standard CSV parser to preserve the original formatting as much as possible
-    with open(f"{FILE}", "rb") as full_file, open(f"Pruned_{FILE}", "wb") as out_file:
+    with open(f"{FILE}", "rb") as full_file, open(OUTPUT_FILE, "wb") as out_file:
         header = full_file.readline()
         out_file.writelines([header])
         rows = str(header.decode("gb2312").strip()).split(",")

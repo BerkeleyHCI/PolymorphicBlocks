@@ -9,7 +9,7 @@ from .JlcInductor import JlcInductor
 from .JlcFerriteBead import JlcFerriteBead
 
 from .JlcLed import JlcLed
-from .JlcDiode import JlcDiode, JlcZenerDiode
+from .JlcDiode import JlcDiode, JlcZenerDiode, JlcTvsDiode
 from .JlcBjt import JlcBjt
 from .JlcFet import JlcFet, JlcSwitchFet
 
