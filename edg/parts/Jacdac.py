@@ -121,7 +121,7 @@ class JacdacEdgeConnectorBare(JacdacSubcircuit, FootprintBlock, GeneratorBlock):
 
 
 @deprecated(
-    "use JacdacRclamp0521p for Jacdac applications for a vendor TVS diode table", stacklevel=2, category=FutureWarning
+    "use JacdacRclamp0521p for Jacdac applications, or a vendor TVS diode table", stacklevel=2, category=FutureWarning
 )
 class Rclamp0521p(TvsDiode, FootprintBlock, JlcPart):
     @override
