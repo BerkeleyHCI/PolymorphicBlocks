@@ -206,6 +206,11 @@ class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, T
             if new_cols is None:
                 return None
 
+            if new_cols[cls.CURRENT_RATING].upper < 0.1:  # likely misinterpreted leakage current as current rating
+                return None
+            if new_cols[cls.CLAMPING_VOLTAGE].upper < new_cols[cls.WORKING_VOLTAGE].upper:  # potentially reversed order
+                return None
+
             new_cols[cls.KICAD_FOOTPRINT] = footprint
             new_cols.update(cls._parse_jlcpcb_common(row))
             return new_cols

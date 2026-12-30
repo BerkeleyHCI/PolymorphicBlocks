@@ -29,3 +29,5 @@ class JlcTvsTestCase(unittest.TestCase):
         self.assertEqual(elt[TableTvsDiode.CLAMPING_VOLTAGE], Range(0, 72.7))
         self.assertEqual(elt[TableTvsDiode.CURRENT_RATING], Range(0, 5.5))
         self.assertEqual(elt[TableTvsDiode.CAPACITANCE], Range.all())
+
+        self.assertEqual(len(table.filter(lambda row: row[JlcTableBase.LCSC_PART_HEADER] == "C2904854")), 0)
