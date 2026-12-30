@@ -63,8 +63,8 @@ class TableZenerDiode(PartsTableSelector, ZenerDiode):
 
 
 class ProtectionZenerDiode(Protection):
-    """Zener diode reversed across a power rail to provide transient overvoltage protection (and become an incandescent
-    indicator on a reverse voltage)"""
+    """Zener diode reversed across a power rail to provide limited overvoltage protection
+    (and become an incandescent indicator on a reverse voltage)"""
 
     def __init__(self, voltage: RangeLike):
         super().__init__()

@@ -9,7 +9,7 @@ Id,Designator,Footprint,Quantity,Designation,Supplier and Ref,JLCPCB Part #,Manu
 8,TR3,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 270Ω 0603 Chip Resistor - Surface Mount ROHS,,C22966,UNI-ROYAL(Uniroyal Elec),0603WAF2700T5E,,,
 9,TR4,Resistor_SMD:R_0603_1608Metric,1,±1% 1/10W Thick Film Resistors 75V ±100ppm/℃ -55℃~+155℃ 24kΩ 0603 Chip Resistor - Surface Mount ROHS,,C23352,UNI-ROYAL(Uniroyal Elec),0603WAF2402T5E,,,
 10,"TC2,TC3",Capacitor_SMD:C_0805_2012Metric,2,100V 100nF X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,,C28233,Samsung Electro-Mechanics,CL21B104KCFNNNE,,,
-11,TD1,Diode_SMD:D_SMA,1,1μA@47V 125Ω Single 58.9V~65.6V 1W 62V SMA Zener Diodes ROHS,,C438377,Shandong Jingdao Microelectronics,1SMA4759A,,,
+11,TD1,Diode_SMD:D_SMA,1,4.3A 93.6V 64.4V 58V Unidirectional SMA TVS ROHS,,C353436,Shandong Jingdao Microelectronics,SMAJ58A,,,
 12,"TJP1,TJP2",Jumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm,2,,,,,,,,
 13,TTP1,edg:TestPoint_TE_RCT_0805,1,gnd,,C5199798,Keystone,5015,,,
 14,TTP2,edg:TestPoint_TE_RCT_0805,1,_poe_pwr_out_link,,C5199798,Keystone,5015,,,
