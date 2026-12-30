@@ -153,6 +153,7 @@ class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, T
                     else Range.zero_to_upper(PartParserUtil.parse_value(match.group(2), "V"))
                 ),
                 TableTvsDiode.CURRENT_RATING: Range.zero_to_upper(PartParserUtil.parse_value(match.group(1), "A")),
+                TableTvsDiode.CAPACITANCE: Range.all(),  # worst case assumption when unlisted
             },
         ),
         (
@@ -169,6 +170,7 @@ class JlcTvsDiode(PartsTableSelectorFootprint, JlcTableSelector, JlcBaseDiode, T
                     else Range.zero_to_upper(PartParserUtil.parse_value(match.group(2), "V"))
                 ),
                 TableTvsDiode.CURRENT_RATING: Range.zero_to_upper(PartParserUtil.parse_value(match.group(1), "A")),
+                TableTvsDiode.CAPACITANCE: Range.all(),  # worst case assumption when unlisted
             },
         ),
     ]
