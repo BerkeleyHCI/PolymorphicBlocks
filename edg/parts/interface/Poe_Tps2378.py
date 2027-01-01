@@ -116,5 +116,5 @@ class Tps2378(Interface, GeneratorBlock):
         ) as imp:
             self.vdd_cap = imp.Block(DecouplingCapacitor(0.1 * uFarad(tol=0.1)))
             self.prot = imp.Block(
-                ProtectionTvsDiode((0, 58) * Volt, (0, 94) * Volt)
+                ProtectionTvsDiode(clamping_voltage=(0, 94) * Volt)
             )  # based on SMAJ58A as recommended in datasheet

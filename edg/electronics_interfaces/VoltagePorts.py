@@ -4,7 +4,7 @@ from typing import *
 from typing_extensions import deprecated, override
 
 from ..electronics_model import *
-from .GroundPort import GroundLink, GroundReference
+from .GroundPort import GroundLink, Ground, GroundReference
 from ..util import deprecated_param_remap
 
 if TYPE_CHECKING:
@@ -199,8 +199,6 @@ class VoltageSourceBridge(PortBridge):  # basic passthrough port, sources look t
 class VoltageBase(Port[VoltageLink]):
     link_type = VoltageLink
 
-    # TODO: support isolation domains and offset grounds
-
     # these are here (instead of in VoltageSource) since the port may be on the other side of a bridge
     def as_ground(self, current_draw: RangeLike = RangeExpr.ZERO) -> GroundReference:
         """Adapts this port to a ground. Current draw is the current draw from this port, and is required
@@ -213,6 +211,10 @@ class VoltageBase(Port[VoltageLink]):
 
     def as_analog_source(self) -> AnalogSource:
         return self._convert(VoltageSinkAdapterAnalogSource())
+
+    def voltage_from(self, gnd: Union[Ground, GroundReference]) -> RangeExpr:
+        """Returns the expression for the bus voltage difference from a gnd port."""
+        return self.link().voltage - gnd.link().voltage
 
 
 class VoltageSink(HasPassivePort, VoltageBase):

@@ -1,3 +1,4 @@
+import warnings
 from typing import Any
 from typing_extensions import override
 
@@ -80,20 +81,29 @@ class TableTvsDiode(PartsTableSelector, TvsDiode):
 
 
 class ProtectionTvsDiode(Protection):
-    """TVS diode across a power rail.
-    See TvsDiode for parameter descriptions."""
+    """TVS diode across a power rail. See TvsDiode for parameter descriptions.
+
+    By default, this specifies a TVS diode with working voltage spec as the bus voltage.
+    Clamping voltage must be specified, clamping current is unspecified (unrestricted) by default."""
 
     def __init__(
         self,
-        working_voltage: RangeLike,
-        clamping_voltage: RangeLike,
+        working_voltage: RangeLike = RangeExpr.EMPTY,
         *,
+        clamping_voltage: RangeLike = RangeExpr.ALL,  # compatibility behavior only
         current: RangeLike = RangeExpr.ZERO,
     ):
         super().__init__()
 
         self.pwr = self.Port(VoltageSink(voltage_limits=RangeExpr()), [Power, InOut])
         self.gnd = self.Port(Ground(), [Common])
+
+        if clamping_voltage is RangeExpr.ALL:
+            warnings.warn(
+                "clamping_voltage is now required, working_voltage is (optionally) auto-derived",
+                FutureWarning,
+                stacklevel=2,
+            )
 
         self.working_voltage = self.ArgParameter(working_voltage)
         self.clamping_voltage = self.ArgParameter(clamping_voltage)
@@ -104,7 +114,9 @@ class ProtectionTvsDiode(Protection):
         super().contents()
         self.diode = self.Block(
             TvsDiode(
-                working_voltage=self.working_voltage,
+                working_voltage=(self.working_voltage == RangeExpr.EMPTY).then_else(
+                    self.pwr.voltage_from(self.gnd), self.working_voltage
+                ),
                 clamping_voltage=self.clamping_voltage,
                 current=self.current,
             )
@@ -118,14 +130,16 @@ class ProtectionTvsDiode(Protection):
 
 
 class DigitalTvsDiode(Protection):
-    """TVS diode protecting a signal line.
-    See TvsDiode for parameter descriptions."""
+    """TVS diode protecting a signal line. See TvsDiode for parameter descriptions.
+
+    By default, this specifies a TVS diode with working voltage spec as the bus voltage.
+    Clamping voltage must be specified, clamping current is unspecified (unrestricted) by default."""
 
     def __init__(
         self,
-        working_voltage: RangeLike,
-        clamping_voltage: RangeLike,
+        working_voltage: RangeLike = RangeExpr.EMPTY,
         *,
+        clamping_voltage: RangeLike = RangeExpr.ALL,  # compatibility behavior only
         current: RangeLike = RangeExpr.ZERO,
         capacitance: RangeLike = Range.all(),
     ):
@@ -139,12 +153,21 @@ class DigitalTvsDiode(Protection):
         self.current = self.ArgParameter(current)
         self.capacitance = self.ArgParameter(capacitance)
 
+        if clamping_voltage is RangeExpr.ALL:
+            warnings.warn(
+                "clamping_voltage is now required, working_voltage is (optionally) auto-derived",
+                FutureWarning,
+                stacklevel=2,
+            )
+
     @override
     def contents(self) -> None:
         super().contents()
         self.diode = self.Block(
             TvsDiode(
-                working_voltage=self.working_voltage,
+                working_voltage=(self.working_voltage == RangeExpr.EMPTY).then_else(
+                    self.io.link().voltage - self.gnd.link().voltage, self.working_voltage
+                ),
                 clamping_voltage=self.clamping_voltage,
                 current=self.current,
                 capacitance=self.capacitance,
