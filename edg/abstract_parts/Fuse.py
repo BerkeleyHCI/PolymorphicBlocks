@@ -115,7 +115,7 @@ class SeriesPowerFuse(Protection):
 
         self.assign(self.pwr_in.voltage_limits, self.fuse.actual_voltage_rating + self.gnd.link().voltage)
         self.assign(self.pwr_in.current_draw, self.pwr_out.link().current_draw)
-        self.assign(self.pwr_out.current_limits, (0, self.fuse.actual_hold_current.lower()))
+        self.assign(self.pwr_out.current_limits, self.fuse.actual_hold_current)
 
     def connected(
         self, pwr_in: Optional[Port[VoltageLink]] = None, pwr_out: Optional[Port[VoltageLink]] = None
