@@ -20,9 +20,9 @@ class Fuse(DiscreteComponent, HasStandardFootprint):
         self.a = self.Port(Passive())
         self.b = self.Port(Passive())
 
-        self.hold_current = self.ArgParameter(hold_current)  # current within at which this will NOT trip
+        self.hold_current = self.ArgParameter(hold_current)  # current within which this will NOT trip
         self.actual_hold_current = self.Parameter(RangeExpr())
-        self.trip_current = self.ArgParameter(trip_current)  # current at which this will trip
+        self.trip_current = self.ArgParameter(trip_current)  # current within (and outside hold) which this will trip
         self.actual_trip_current = self.Parameter(RangeExpr())
         self.voltage = self.ArgParameter(voltage)  # operating voltage
         self.actual_voltage_rating = self.Parameter(RangeExpr())
@@ -75,11 +75,14 @@ class FuseStandardFootprint(StandardFootprint[Fuse]):
 
 
 class SeriesPowerFuse(Protection):
-    """Series fuse for power applications"""
+    """Series fuse for power applications.
+
+    Defaults to a hold_current of the actual current draw, and standoff voltage of the actual rail voltage.
+    Specify either to give wider ranges."""
 
     _FUSE_TYPE: ClassVar[Type[Fuse]] = Fuse
 
-    def __init__(self, trip_current: RangeLike) -> None:
+    def __init__(self, trip_current: RangeLike, *, hold_current=RangeExpr.EMPTY, voltage=RangeExpr.EMPTY) -> None:
         super().__init__()
 
         self.pwr_in = self.Port(
@@ -90,18 +93,21 @@ class SeriesPowerFuse(Protection):
             VoltageSource(voltage=self.pwr_in.link().voltage, current_limits=RangeExpr()),  # ignore voltage drop
             [Output],
         )
+        self.gnd = self.Port(Ground(), [Common])  # used as a voltage reference only, not connected
 
         self.fuse = self.Block(
             self._FUSE_TYPE(
                 trip_current=trip_current,
-                hold_current=(self.pwr_out.link().current_draw.upper(), float("inf")),
-                voltage=self.pwr_in.link().voltage,
+                hold_current=(hold_current == RangeExpr.EMPTY).then_else(
+                    self.pwr_out.link().current_draw, hold_current
+                ),
+                voltage=(voltage == RangeExpr.EMPTY).then_else(self.pwr_in.voltage_from(self.gnd), voltage),
             )
         )
         self.connect(self.pwr_in.net, self.fuse.a)
         self.connect(self.pwr_out.net, self.fuse.b)
 
-        self.assign(self.pwr_in.voltage_limits, self.fuse.actual_voltage_rating)  # TODO: eventually needs a ground ref
+        self.assign(self.pwr_in.voltage_limits, self.fuse.actual_voltage_rating + self.gnd.link().voltage)
         self.assign(self.pwr_in.current_draw, self.pwr_out.link().current_draw)
         self.assign(self.pwr_out.current_limits, (0, self.fuse.actual_hold_current.lower()))
 

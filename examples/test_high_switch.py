@@ -34,6 +34,7 @@ class CalSolCanBlock(Block):
 
         self.can_fuse = self.Block(SeriesPowerFuse(150 * mAmp(tol=0.1)))
         self.connect(self.conn.pwr, self.can_fuse.pwr_in)
+        self.connect(self.conn.gnd, self.can_fuse.gnd)
 
         with self.implicit_connect(
             ImplicitConnect(self.can_fuse.pwr_out, [Power]),

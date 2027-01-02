@@ -81,7 +81,7 @@ class IotRollerBlinds(JlcBoardTop):
         ) as imp:
             (self.fuse, self.ferrite, self.tp_vin), _ = self.chain(
                 self.vin_raw,
-                self.Block(SeriesPowerFuse(trip_current=(500, 1000) * mAmp)),
+                imp.Block(SeriesPowerFuse(trip_current=(500, 1000) * mAmp)),
                 self.Block(SeriesPowerFerriteBead()),
                 self.Block(VoltageTestPoint()),
             )
@@ -225,7 +225,7 @@ class IotCurtainCrawler(JlcBoardTop):
         ) as imp:
             (self.fuse, self.ferrite, self.tp_vin), _ = self.chain(
                 self.vin_raw,
-                self.Block(SeriesPowerFuse(trip_current=(300, 600) * mAmp)),
+                imp.Block(SeriesPowerFuse(trip_current=(300, 600) * mAmp)),
                 self.Block(SeriesPowerFerriteBead()),
                 self.Block(VoltageTestPoint()),
             )

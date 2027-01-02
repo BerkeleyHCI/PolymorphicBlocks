@@ -542,7 +542,7 @@ class UsbSourceMeasure(JlcBoardTop):
             # input filtering and protection
             (self.fuse_vusb, self.filt_vusb, self.prot_vusb), _ = self.chain(
                 self.usb.pwr,
-                self.Block(SeriesPowerFuse(trip_current=(7, 8) * Amp)),
+                imp.Block(SeriesPowerFuse(trip_current=(7, 8) * Amp)),
                 self.Block(SeriesPowerFerriteBead()),
                 imp.Block(ProtectionZenerDiode(voltage=(32, 40) * Volt)),  # for parts commonality w/ the Vconv zener
                 self.vusb_sense.sense_pwr_in,
