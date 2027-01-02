@@ -82,7 +82,13 @@ class SeriesPowerFuse(Protection):
 
     _FUSE_TYPE: ClassVar[Type[Fuse]] = Fuse
 
-    def __init__(self, trip_current: RangeLike, *, hold_current=RangeExpr.EMPTY, voltage=RangeExpr.EMPTY) -> None:
+    def __init__(
+        self,
+        trip_current: RangeLike,
+        *,
+        hold_current: RangeLike = RangeExpr.EMPTY,
+        voltage: RangeLike = RangeExpr.EMPTY,
+    ) -> None:
         super().__init__()
 
         self.pwr_in = self.Port(
