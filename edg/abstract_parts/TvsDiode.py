@@ -100,7 +100,7 @@ class ProtectionTvsDiode(Protection):
 
         if clamping_voltage is RangeExpr.ALL:
             warnings.warn(
-                "clamping_voltage is now required, working_voltage is (optionally) auto-derived",
+                "clamping_voltage will be required, working_voltage is (optionally) auto-derived",
                 FutureWarning,
                 stacklevel=2,
             )
@@ -156,7 +156,7 @@ class DigitalTvsDiode(Protection):
 
         if clamping_voltage is RangeExpr.ALL:
             warnings.warn(
-                "clamping_voltage is now required, working_voltage is (optionally) auto-derived",
+                "clamping_voltage will be required, working_voltage is (optionally) auto-derived",
                 FutureWarning,
                 stacklevel=2,
             )
