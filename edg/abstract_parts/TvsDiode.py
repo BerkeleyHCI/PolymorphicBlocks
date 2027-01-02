@@ -124,7 +124,8 @@ class ProtectionTvsDiode(Protection):
         self.connect(self.pwr.net, self.diode.cathode)
         self.connect(self.gnd.net, self.diode.anode)
         self.require(
-            self.pwr.link().voltage.within(self.working_voltage), "line voltage should be within working voltage"
+            self.pwr.link().voltage.within(self.working_voltage) | (self.working_voltage == RangeExpr.EMPTY),
+            "line voltage should be within working voltage",
         )
         self.assign(self.pwr.voltage_limits, self.diode.actual_working_voltage)
 
@@ -176,6 +177,7 @@ class DigitalTvsDiode(Protection):
         self.connect(self.io.net, self.diode.cathode)
         self.connect(self.gnd.net, self.diode.anode)
         self.require(
-            self.io.link().voltage.within(self.working_voltage), "signal voltage should be within working voltage"
+            self.io.link().voltage.within(self.working_voltage) | (self.working_voltage == RangeExpr.EMPTY),
+            "signal voltage should be within working voltage",
         )
         self.assign(self.io.voltage_limits, self.diode.actual_working_voltage)
